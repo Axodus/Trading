@@ -14,6 +14,7 @@ export * from './governance/types.js';
 export * from './marketplace/types.js';
 export * from './market-data/MarketDataProvider.js';
 export * from './market-data/types.js';
+export * from './market-data/acquisition.js';
 export * from './observability/types.js';
 export * from './portfolio/types.js';
 export * from './product/types.js';

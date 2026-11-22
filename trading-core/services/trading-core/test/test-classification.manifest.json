@@ -451,6 +451,20 @@
       "network": "none-or-local",
       "externalMutation": false,
       "reason": "Independent safety supervisor lifecycle, lease, reconciliation, and fail-closed tests using local fixtures and mock venue adapters"
+    },
+    {
+      "file": "binance-market-data-dev.test.mjs",
+      "classification": "SAFE",
+      "network": "none-or-local",
+      "externalMutation": false,
+      "reason": "Binance public market-data adapter, scanner, collector, coverage planning and dataset fixtures use injected local transports only"
+    },
+    {
+      "file": "binance-public-market-data-pilot-hardening.test.mjs",
+      "classification": "SAFE",
+      "network": "none-or-local",
+      "externalMutation": false,
+      "reason": "Pilot supervisor, artifact confinement, resource controls and recovery use local files and injected transports only"
     }
   ]
 }
