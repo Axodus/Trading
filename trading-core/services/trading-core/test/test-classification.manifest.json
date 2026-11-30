@@ -465,6 +465,20 @@
       "network": "none-or-local",
       "externalMutation": false,
       "reason": "Pilot supervisor, artifact confinement, resource controls and recovery use local files and injected transports only"
+    },
+    {
+      "file": "binance-dev-runtime-contract.test.mjs",
+      "classification": "SAFE",
+      "network": "none",
+      "externalMutation": false,
+      "reason": "Offline DEV profile, local session ledger, endpoint policy and artifact watchdog; no transport or worker launch"
+    },
+    {
+      "file": "binance-dev-runtime-integration.test.mjs",
+      "classification": "SAFE",
+      "network": "none",
+      "externalMutation": false,
+      "reason": "Gateway handlers, injected HTTPS, local ledger/watchdog with mock Docker, no public network or Docker launch"
     }
   ]
 }

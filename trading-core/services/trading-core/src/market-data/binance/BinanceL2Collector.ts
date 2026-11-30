@@ -65,31 +65,9 @@ export class BinanceL2Collector {
     this.state = 'BOOTSTRAPPED';
     const pending = this.buffered.splice(0);
     const events: BinanceCollectorEvent[] = [];
-    let initialBridgeEstablished = false;
     for (const update of pending) {
-      if (this.lastUpdateId === undefined) break;
-      if (!initialBridgeEstablished) {
-        if (update.u <= this.lastUpdateId) {
-          events.push({ type: 'DEPTH_STALE_DROPPED', updateId: update.u });
-          continue;
-        }
-        const expected = this.lastUpdateId + 1;
-        if (update.U > expected || update.u < expected) {
-          events.push(...this.invalidate(`initial-sequence-bridge-failed:expected=${expected}:received=${update.U}-${update.u}`, 'GAP_DETECTED'));
-          break;
-        }
-        applyLevels(this.bids, update.b); applyLevels(this.asks, update.a);
-        if (crossed(this.bids, this.asks)) {
-          events.push(...this.invalidate('depth-crossed-book'));
-          break;
-        }
-        this.lastUpdateId = update.u;
-        this.state = 'LIVE';
-        initialBridgeEstablished = true;
-        events.push({ type: 'DEPTH_APPLIED', updateId: update.u });
-        continue;
-      }
       events.push(...this.ingestDepth(update));
+      if (this.getState() === 'INVALIDATED') break;
     }
     return events;
   }
@@ -103,9 +81,14 @@ export class BinanceL2Collector {
     }
     if (this.state === 'INVALIDATED' || this.state === 'CLOSED') return [];
     if (this.lastUpdateId === undefined) return this.invalidate('missing-bootstrap');
-    if (update.u <= this.lastUpdateId) return [];
-    const expected = this.lastUpdateId + 1;
-    if (update.U > expected || update.u < expected || update.pu !== this.lastUpdateId) return this.invalidate(`sequence-gap:expected=${expected}:received=${update.U}-${update.u}:pu=${update.pu}:previous=${this.lastUpdateId}`, 'GAP_DETECTED');
+    if (this.state === 'BOOTSTRAPPED') {
+      if (update.u < this.lastUpdateId) return [{ type: 'DEPTH_STALE_DROPPED', updateId: update.u }];
+      // USD-M bridges the snapshot ID itself, irrespective of the first pu.
+      if (update.U > this.lastUpdateId) return this.invalidate(`initial-sequence-bridge-failed:snapshot=${this.lastUpdateId}:received=${update.U}-${update.u}`, 'GAP_DETECTED');
+    } else {
+      if (update.u <= this.lastUpdateId) return [{ type: 'DEPTH_STALE_DROPPED', updateId: update.u }];
+      if (update.pu !== this.lastUpdateId) return this.invalidate(`sequence-gap:pu=${update.pu}:previous=${this.lastUpdateId}`, 'GAP_DETECTED');
+    }
     applyLevels(this.bids, update.b); applyLevels(this.asks, update.a);
     if (crossed(this.bids, this.asks)) return this.invalidate('depth-crossed-book');
     this.lastUpdateId = update.u;

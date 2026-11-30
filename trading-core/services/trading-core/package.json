@@ -20,7 +20,7 @@
     "db:reset-local": "npm run build && node --experimental-strip-types scripts/reset-local-db.ts",
     "trading:local:e2e": "npm run build && node --experimental-strip-types scripts/trading-local-e2e.ts",
     "jev:stage0": "npm run build && node scripts/jev-stage0-characterization.mjs",
-    "test:safe": "tsc -p tsconfig.test.json && node scripts/run-classified-tests.mjs SAFE",
+    "test:safe": "tsc -p tsconfig.json && tsc -p tsconfig.test.json && node scripts/run-classified-tests.mjs SAFE",
     "test:testnet:acceptance": "tsc -p tsconfig.test.json && node scripts/run-classified-tests.mjs TESTNET_MUTATING"
   },
   "dependencies": {

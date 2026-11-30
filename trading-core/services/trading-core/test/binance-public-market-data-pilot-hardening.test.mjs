@@ -79,8 +79,8 @@ describe('Binance public market-data pilot hardening', () => {
 
   it('establishes the native snapshot bridge before requiring pu continuity and fails closed on later gaps', () => {
     const collector = new BinanceL2Collector(4);
-    collector.ingestDepth({ U: 98, u: 100, pu: 10, E: 1, b: [], a: [] });
-    collector.ingestDepth({ U: 101, u: 101, pu: 55, E: 2, b: [['100', '2']], a: [] });
+    collector.ingestDepth({ U: 98, u: 99, pu: 10, E: 1, b: [], a: [] });
+    collector.ingestDepth({ U: 100, u: 101, pu: 55, E: 2, b: [['100', '2']], a: [] });
     const bootstrap = collector.bootstrap({ lastUpdateId: 100, bids: [['99', '1']], asks: [['101', '1']] });
     assert.deepEqual(bootstrap.map((event) => event.type), ['DEPTH_STALE_DROPPED', 'DEPTH_APPLIED']);
     assert.equal(collector.getLastUpdateId(), 101);
@@ -145,11 +145,119 @@ describe('Binance public market-data pilot hardening', () => {
     assert.match(sink.receipt.terminationReason, /CONNECTION_RECOVERY_BUDGET_EXHAUSTED:MARKET/);
   });
 
+  it('uses the inclusive snapshot bridge before and after snapshot arrival, then native pu continuity', () => {
+    for (const buffered of [false, true]) {
+      const collector = new BinanceL2Collector();
+      const first = { U: 98, u: 100, pu: 4, E: 1, b: [['99', '2']], a: [] };
+      if (buffered) collector.ingestDepth(first);
+      collector.bootstrap({ lastUpdateId: 100, bids: [['99', '1']], asks: [['101', '1']] });
+      if (!buffered) collector.ingestDepth(first);
+      assert.equal(collector.getState(), 'LIVE');
+      assert.equal(collector.book().bids[0][1], '2');
+      assert.equal(collector.ingestDepth({ ...first, U: 105, u: 110, pu: 100 })[0].type, 'DEPTH_APPLIED');
+      assert.equal(collector.ingestDepth({ ...first, U: 111, u: 112, pu: 109 })[0].type, 'GAP_DETECTED');
+    }
+    const invalid = new BinanceL2Collector();
+    invalid.bootstrap({ lastUpdateId: 100, bids: [], asks: [] });
+    assert.equal(invalid.ingestDepth({ U: 101, u: 102, pu: 100, E: 1, b: [], a: [] })[0].type, 'GAP_DETECTED');
+  });
+
+  it('bounds admission, drains accepted work, and reconciles terminal queue accounting on saturation', async () => {
+    const sink = new MemorySink();
+    const transport = new FixtureTransport();
+    const pilot = new BinancePublicMarketDataPilot({
+      runId: 'queue-saturation', sink, client: new FixtureClient(), transport,
+      now: fixedNow, monotonicNow: () => 0, rssNow: () => 1,
+      setTimer: () => 1, clearTimer: () => {}, limits: resourceLimits({ maxPendingMessages: 2 }),
+    });
+    await pilot.start();
+    for (let id = 0; id < 3; id++) transport.emit('MARKET', tradeEvent('BTCUSDT', id));
+    await pilot.waitForStop();
+    const m = sink.receipt.resourceObservations;
+    assert.equal(m.arrivals, 3);
+    assert.equal(m.admitted, 2);
+    assert.equal(m.rejected, 1);
+    assert.equal(m.processed, 2);
+    assert.equal(m.pendingAtStop, 0);
+    assert.equal(m.queuePeak, 2);
+    assert.equal(m.admitted, m.processed + m.failed + m.discarded);
+    assert.equal(sink.receipt.integrity, 'PARTIAL');
+  });
+
+  it('admits exactly 4000 waiting events and rejects event 4001', async () => {
+    const sink = new MemorySink();
+    const transport = new FixtureTransport();
+    const pilot = new BinancePublicMarketDataPilot({
+      runId: 'queue-4000', sink, client: new FixtureClient(), transport,
+      now: fixedNow, monotonicNow: () => 0, rssNow: () => 1,
+      setTimer: () => 1, clearTimer: () => {},
+      limits: resourceLimits({ maxPendingMessages: 4000, maxNormalizedRecordsPerSecond: 10000, maxArtifactBytes: 10_000_000 }),
+    });
+    await pilot.start();
+    for (let id = 0; id < 4001; id++) transport.emit('MARKET', tradeEvent('BTCUSDT', id));
+    await pilot.waitForStop();
+    const m = sink.receipt.resourceObservations;
+    assert.equal(m.admitted, 4000);
+    assert.equal(m.processed, 4000);
+    assert.equal(m.rejected, 1);
+    assert.equal(m.queuePeak, 4000);
+    assert.equal(m.pendingAtStop, 0);
+    assert.equal(sink.receipt.terminationReason, 'PILOT_PENDING_QUEUE_LIMIT_EXCEEDED');
+  });
+
+  it('integrates queue occupancy and measures queue, persistence, normalization and apply costs', async () => {
+    let clock = 0;
+    const sink = new MemorySink();
+    const transport = new FixtureTransport();
+    const pilot = new BinancePublicMarketDataPilot({
+      runId: 'queue-timing', sink, client: new FixtureClient(), transport,
+      now: () => new Date('2026-11-22T18:00:01.000Z'), monotonicNow: () => clock++, rssNow: () => 1,
+      setTimer: () => 1, clearTimer: () => {}, limits: resourceLimits(),
+    });
+    await pilot.start();
+    transport.emit('PUBLIC', depthEvent('BTCUSDT', 101, 100));
+    transport.emit('MARKET', tradeEvent('BTCUSDT', 7));
+    await pilot.stop('OPERATOR_STOP');
+    const m = sink.receipt.resourceObservations;
+    for (const name of ['queueEventMilliseconds', 'queueWaitMs', 'queueWaitMaxMs', 'normalizationMs', 'persistenceMs', 'receiveToL2ApplyMs']) assert.ok(m[name] > 0, name);
+    assert.equal(m.l2Applications, 1);
+    assert.equal(sink.receipt.symbolValidity.BTCUSDT, 'LIVE');
+    assert.equal(sink.receipt.symbolValidity.ETHUSDT, 'BOOTSTRAPPED');
+  });
+
+  it('accounts failed and discarded events without continuing persistence after a sink failure', async () => {
+    const sink = new MemorySink();
+    const transport = new FixtureTransport();
+    const pilot = pilotFixture('queue-fault', sink, new FixtureClient(), transport);
+    await pilot.start();
+    sink.append = async () => { throw new Error('fixture-disk-failure'); };
+    for (let id = 0; id < 3; id++) transport.emit('MARKET', tradeEvent('BTCUSDT', id));
+    await pilot.waitForStop();
+    const m = sink.receipt.resourceObservations;
+    assert.equal(m.failed, 1);
+    assert.equal(m.discarded, 2);
+    assert.equal(m.pendingAtStop, 0);
+    assert.equal(m.admitted, m.processed + m.failed + m.discarded);
+    assert.equal(sink.receipt.integrity, 'PARTIAL');
+  });
+
+  it('keeps recovered interruptions incomplete even after an operator stop', async () => {
+    const sink = new MemorySink();
+    const transport = new FixtureTransport();
+    const pilot = pilotFixture('recovered-gap', sink, new FixtureClient(), transport);
+    await pilot.start();
+    transport.emit('MARKET', { type: 'CLOSE', group: 'MARKET' });
+    await waitUntil(() => transport.groups.length === 3);
+    await pilot.stop('OPERATOR_STOP');
+    assert.equal(sink.receipt.integrity, 'PARTIAL');
+    assert.equal(sink.receipt.resourceObservations.arrivals, sink.receipt.resourceObservations.admitted);
+  });
+
   it('uses a supervisor plan with an independent hard stop, cgroup memory limit, clean environment, and confined writable root', async () => {
     const script = new URL('../scripts/run-binance-public-md-pilot-supervised.sh', import.meta.url);
     const { stdout } = await execFileAsync('/usr/bin/bash', [script.pathname, '--print-plan', 'fixture-plan'], { cwd: new URL('..', import.meta.url).pathname });
     assert.match(stdout, /NETWORK_EXECUTION_NOT_PERFORMED/);
-    assert.match(stdout, /RuntimeMaxSec=2100s/);
+    assert.match(stdout, /RuntimeMaxSec=1920s/);
     assert.match(stdout, /MemoryMax=1G/);
     assert.match(stdout, /KillMode=control-group/);
     assert.match(stdout, /ReadWritePaths=\/var\/tmp\/axodus-binance-public-md-pilot/);
@@ -231,7 +339,7 @@ function pilotFixture(runId, sink, client, transport) {
   });
 }
 
-function depthEvent(symbol, updateId, previous) { return { type: 'DEPTH', symbol, receivedAt: '2026-11-22T18:00:00.100Z', rawPayload: '{}', data: { U: updateId, u: updateId, pu: previous, E: 1, b: [['100', '1']], a: [] } }; }
+function depthEvent(symbol, updateId, previous) { return { type: 'DEPTH', symbol, receivedAt: '2026-11-22T18:00:00.100Z', rawPayload: '{}', data: { U: previous, u: updateId, pu: previous, E: 1, b: [['100', '1']], a: [] } }; }
 function tradeEvent(symbol, id) { return { type: 'TRADE', symbol, receivedAt: '2026-11-22T18:00:00.200Z', rawPayload: '{}', data: { a: id, p: '100', q: '1', T: 1, m: false } }; }
 async function waitUntil(predicate, timeoutMs = 1000) {
   const started = Date.now();

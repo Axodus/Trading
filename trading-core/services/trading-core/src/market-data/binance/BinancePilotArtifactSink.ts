@@ -11,6 +11,7 @@ export interface BinancePilotArtifactSinkOptions {
   maxTotalBytes: number;
   maxFileBytes: number;
   maxRecordBytes: number;
+  diskWatchdogBytes?: number;
 }
 
 export interface PilotArtifactReceipt {
@@ -23,7 +24,7 @@ export interface PilotArtifactReceipt {
 export interface PilotSessionReceipt {
   schemaVersion: '1';
   runId: string;
-  source: { venue: 'BINANCE'; market: 'USD_M_FUTURES'; environment: 'MAINNET_PUBLIC_DATA' };
+  source: { venue: 'BINANCE'; market: 'USD_M_FUTURES'; environment: 'MAINNET_PUBLIC_DATA' | 'SYNTHETIC_OFFLINE' };
   startedAt: string;
   stoppedAt: string;
   terminationReason: string;
@@ -33,6 +34,7 @@ export interface PilotSessionReceipt {
   resourceObservations: Readonly<Record<string, number>>;
   artifacts: readonly PilotArtifactReceipt[];
   integrity: 'COMPLETE' | 'PARTIAL' | 'INVALID';
+  symbolValidity?: Readonly<Record<string, string>>;
 }
 
 export class BinancePilotArtifactSink {
@@ -73,6 +75,7 @@ export class BinancePilotArtifactSink {
     assertChildPath(this.runDir, target);
     const info = await lstatIfExists(target);
     if (info && (!info.isFile() || info.isSymbolicLink())) throw new Error('PILOT_ARTIFACT_TARGET_NOT_REGULAR_FILE');
+    if (this.options.diskWatchdogBytes !== undefined && (await this.totalRunBytes()) + recordBytes >= this.options.diskWatchdogBytes) throw new Error('PILOT_DISK_WATCHDOG_LIMIT');
     const flags = constants.O_WRONLY | constants.O_CREAT | constants.O_APPEND | (constants.O_NOFOLLOW ?? 0);
     const file = await open(target, flags, 0o600);
     try {
@@ -167,6 +170,7 @@ function validateOptions(options: BinancePilotArtifactSinkOptions): void {
   for (const [name, value] of Object.entries({ maxTotalBytes: options.maxTotalBytes, maxFileBytes: options.maxFileBytes, maxRecordBytes: options.maxRecordBytes })) {
     if (!Number.isSafeInteger(value) || value <= 0) throw new Error(`PILOT_${name.toUpperCase()}_INVALID`);
   }
+  if (options.diskWatchdogBytes !== undefined && (!Number.isSafeInteger(options.diskWatchdogBytes) || options.diskWatchdogBytes <= 0 || options.diskWatchdogBytes > options.maxTotalBytes)) throw new Error('PILOT_DISK_WATCHDOG_INVALID');
   if (options.maxRecordBytes > options.maxFileBytes || options.maxFileBytes > options.maxTotalBytes) throw new Error('PILOT_ARTIFACT_LIMIT_ORDER_INVALID');
 }
 function validateName(value: string, pattern: RegExp): void { if (!pattern.test(value)) throw new Error('PILOT_ARTIFACT_NAME_INVALID'); }

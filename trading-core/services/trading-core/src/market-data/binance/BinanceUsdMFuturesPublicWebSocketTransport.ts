@@ -34,6 +34,7 @@ export class BinanceUsdMFuturesPublicWebSocketTransport {
   constructor(
     private readonly factory: BinancePublicSocketFactory = new NativeBinancePublicSocketFactory(),
     private readonly now: () => Date = () => new Date(),
+    private readonly includeBookTicker = true,
   ) {}
 
   connect(symbol: string, onEvent: (event: BinancePublicStreamEvent) => void): { url: string; close(): void } {
@@ -45,7 +46,7 @@ export class BinanceUsdMFuturesPublicWebSocketTransport {
     if (normalizedSymbols.length === 0 || normalizedSymbols.some((symbol) => !/^[A-Z0-9]+$/.test(symbol))) {
       throw new Error('Binance public stream symbols are invalid');
     }
-    const url = streamUrl(normalizedSymbols, group);
+    const url = streamUrl(normalizedSymbols, group, this.includeBookTicker);
     const socket = this.factory.connect(url);
     socket.addEventListener('open', () => onEvent({ type: 'OPEN', group }));
     socket.addEventListener('message', (event) => {
@@ -70,9 +71,9 @@ class NativeBinancePublicSocketFactory implements BinancePublicSocketFactory {
   }
 }
 
-function streamUrl(symbols: readonly string[], group: BinancePublicStreamGroup): string {
+function streamUrl(symbols: readonly string[], group: BinancePublicStreamGroup, includeBookTicker: boolean): string {
   const streams = symbols.flatMap((symbol) => group === 'PUBLIC'
-    ? [`${symbol.toLowerCase()}@depth@100ms`, `${symbol.toLowerCase()}@bookTicker`]
+    ? [`${symbol.toLowerCase()}@depth@100ms`, ...(includeBookTicker ? [`${symbol.toLowerCase()}@bookTicker`] : [])]
     : [`${symbol.toLowerCase()}@aggTrade`]);
   const route = group === 'PUBLIC' ? 'public' : 'market';
   return `wss://fstream.binance.com/${route}/stream?streams=${streams.join('/')}`;

@@ -1,4 +1,5 @@
 declare module 'node:crypto' {
+  export function randomUUID(): string;
   interface Hash {
     update(value: Uint8Array | string): Hash;
     digest(encoding: 'hex'): string;
@@ -8,6 +9,8 @@ declare module 'node:crypto' {
 
 declare module 'node:fs' {
   export const constants: Readonly<{
+    O_RDONLY: number;
+    O_DIRECTORY?: number;
     O_WRONLY: number;
     O_CREAT: number;
     O_APPEND: number;
@@ -30,6 +33,7 @@ declare module 'node:fs/promises' {
     isSymbolicLink(): boolean;
   }
   export interface FileHandle {
+    readFile(): Promise<Uint8Array>;
     stat(): Promise<Stats>;
     writeFile(value: string | Uint8Array, options?: { encoding?: string }): Promise<void>;
     sync(): Promise<void>;
@@ -43,6 +47,8 @@ declare module 'node:fs/promises' {
   export function readdir(target: string, options: { withFileTypes: true }): Promise<Dirent[]>;
   export function realpath(target: string): Promise<string>;
   export function rename(source: string, target: string): Promise<void>;
+  export function link(source: string, target: string): Promise<void>;
+  export function unlink(target: string): Promise<void>;
   export function stat(target: string): Promise<Stats>;
 }
 

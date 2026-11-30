@@ -1,3 +1,4 @@
+import { assertBinanceDevRuntimeNetworkAdmission, binanceDevArtifactSinkOptions } from './BinanceDevRuntimeContract.js';
 import { BinancePilotArtifactSink } from './BinancePilotArtifactSink.js';
 import { BinancePublicMarketDataPilot } from './BinancePublicMarketDataPilot.js';
 import { assertBinanceUsdMPublicNetworkContractReady } from './BinanceUsdMOfficialContract.js';
@@ -15,14 +16,9 @@ if (args[0] !== '--capture' || args[1] !== '--run-id' || args.length !== 3) {
   } else {
     try {
       assertBinanceUsdMPublicNetworkContractReady();
-      const sink = await BinancePilotArtifactSink.create({
-        artifactRoot: root,
-        runId,
-        maxTotalBytes: 2 * 1024 * 1024 * 1024,
-        maxFileBytes: 128 * 1024 * 1024,
-        maxRecordBytes: 4 * 1024 * 1024,
-      });
-      const pilot = new BinancePublicMarketDataPilot({ runId, sink });
+      assertBinanceDevRuntimeNetworkAdmission();
+      const sink = await BinancePilotArtifactSink.create(binanceDevArtifactSinkOptions(root, runId));
+      const pilot = new BinancePublicMarketDataPilot({ runId, sink, includeBookTicker: false });
       process.once('SIGINT', () => { void pilot.stop('SIGINT'); });
       process.once('SIGTERM', () => { void pilot.stop('SIGTERM'); });
       await pilot.start();
