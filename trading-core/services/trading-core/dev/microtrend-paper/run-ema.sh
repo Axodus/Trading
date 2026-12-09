@@ -9,12 +9,16 @@ python3 -B - "$scratch/input.json" <<'PY'
 import json
 import sys
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 
 base = datetime(2026, 9, 30, tzinfo=timezone.utc)
-prices = ["100"] * 22 + ["101", "102", "103", "104", "105"]
+prices = ["100"] * 22 + ["101", "101", "101", "101", "101"]
+quantity = str(Decimal("100") / Decimal("101"))
 candles = [{"closedAt": (base + timedelta(minutes=i)).isoformat().replace("+00:00", "Z"),
-            "close": price, "low": "99", "high": "102", "closed": True,
-            "timeframe": "1m"} for i, price in enumerate(prices)]
+            "close": price, "low": "99" if i == 22 else "100.9",
+            "high": "102" if i == 22 else "101.1", "closed": True,
+            "timeframe": "1m", "positionQuantity": quantity if i >= 23 else "0"}
+           for i, price in enumerate(prices)]
 with open(sys.argv[1], "w", encoding="utf-8") as output:
     json.dump({"candles": candles}, output)
 PY
@@ -27,6 +31,8 @@ rows = json.load(open(sys.argv[1], encoding="utf-8"))["decisions"]
 assert len(rows) == 27
 assert all(row["action"] == "NO_ACTION" for row in rows[:22])
 assert rows[22]["action"] == "ENTER" and rows[22]["side"] == "BUY"
+assert sum(row["action"] == "ENTER" for row in rows) == 1
+assert all(row["action"] != "EXIT" for row in rows)
 PY
 docker run --rm --network none --read-only --tmpfs /tmp \
   --mount "type=bind,src=$proof_dir/paper-core.mjs,dst=/proof/paper-core.mjs,readonly" \

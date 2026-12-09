@@ -46,3 +46,27 @@ distinct `trend.ema.9x21.pullback.scalper.dev` / `ema-9x21-dev-v1`, with both
 source fields recorded. This is an isolated one-shot paper proof, not promotion
 or replacement of the original 5/9 strategy. The optimization engine and
 `optuna` are unnecessary for evaluating this exact research adapter.
+
+`run-worker-paper.sh` exercises the worker interface in a separate Compose
+project, `axodus-core-strategy-paper`, with its own PostgreSQL volume. The
+host-side pinned Python adapter evaluates the closed fixture; the worker accepts
+only the two exact strategy/revision/source pins and closed 1m candles. The
+worker loads each identity, starts a Core paper session, evaluates risk, uses
+only `SimulationProvider`, journals observations, and pauses the runtime. A
+repeat verifies prior hashes and produces no duplicate fill. Stop this profile
+with `docker compose -p axodus-core-strategy-paper -f docker-compose.core-dev.yml
+down`; omit `-v` to retain its isolated test journal.
+
+Verified worker commands from the checkout root:
+
+```bash
+bash trading-core/services/trading-core/dev/microtrend-paper/run-worker-paper.sh microtrend
+bash trading-core/services/trading-core/dev/microtrend-paper/run-worker-paper.sh ema
+```
+
+Observed on the isolated worker: Microtrend loaded and started, evaluated 55
+closed candles, produced one simulation fill, and paused with its runtime row
+`PAUSED`. EMA 9/21 loaded and started, evaluated 27 closed candles, produced
+one simulation fill, and paused with its runtime row `PAUSED`. Both outputs
+reported `realOrderGate=CLOSED`. The isolated worker stays available and does
+not modify or restart `axodus-core-dev`.

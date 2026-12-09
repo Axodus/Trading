@@ -2,10 +2,12 @@ import { createServer } from 'node:http';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import {
   DatabaseConnectionManager, DatabaseHealthService, MigrationRunner,
   PostgresBootstrapService, PostgresTradingEventRepository,
   SimulationProvider, RiskGateway,
+  ExecutionProviderRegistry, PaperTradingSessionService, PaperRiskDecisionService, RuntimeLifecycleService,
 } from '../../../../dist/services/trading-core/trading-core/services/trading-core/src/index.js';
 import { createLocalTradingDatabaseConfig } from '../../../../dist/services/trading-core/trading-core/services/trading-core/src/config/TradingDatabaseConfig.js';
 import { createNodePostgresEnvConfig } from '../../../../dist/services/trading-core/trading-core/services/trading-core/src/config/PostgresEnvConfig.js';
@@ -29,6 +31,15 @@ const bootstrap = new PostgresBootstrapService(connection, migrationRunner, heal
 const provider = new SimulationProvider({ deterministicPrice: '100' });
 const risk = new RiskGateway(false);
 const repository = new PostgresTradingEventRepository(client);
+const lifecycle = new RuntimeLifecycleService();
+const paperRisk = new PaperRiskDecisionService();
+const strategyPins = new Map([
+  ['trend.microtrend.scalper', { revision: 'microtrend-v3', sourceHash: 'dc6e398865a942500c55393d099a61f5ed5b1eee0ad3bfbe4c515edb92e5a034' }],
+  ['trend.ema.9x21.pullback.scalper.dev', { revision: 'ema-9x21-dev-v1', sourceHash: '27b1f6e79019bec1f5c3ca592a1cd02216ae8f83c03ad93502b6f25bd4690768' }],
+]);
+const providerRegistry = new ExecutionProviderRegistry();
+providerRegistry.register(provider);
+const paperSessions = new PaperTradingSessionService({ registry: providerRegistry });
 let server;
 try {
   const initial = await bootstrap.bootstrap();
@@ -68,6 +79,132 @@ try {
           provider: 'simulation', syntheticFillCount: result.fills?.length ?? 0,
           syntheticCancel: true, durableReplayCount: replay.length, realOrderGate: 'CLOSED' });
       } catch { return send(503, { ok: false, realOrderGate: 'CLOSED' }); }
+    }
+    if (request.method === 'POST' && request.url === '/strategy-paper') {
+      let operationStage = 'request';
+      let operationRuntimeId;
+      try {
+        let raw = '';
+        for await (const chunk of request) {
+          raw += chunk;
+          if (raw.length > 2_000_000) throw new Error('DEV_STRATEGY_PAYLOAD_TOO_LARGE');
+        }
+        const bundle = JSON.parse(raw);
+        const pin = strategyPins.get(bundle.strategyId);
+        if (!pin || bundle.revision !== pin.revision || bundle.sourceHash !== pin.sourceHash
+          || !Array.isArray(bundle.candles) || !Array.isArray(bundle.decisions)
+          || bundle.candles.length !== bundle.decisions.length || !bundle.configHash) {
+          return send(400, { ok: false, code: 'DEV_STRATEGY_IDENTITY_OR_BUNDLE_INVALID' });
+        }
+        if (bundle.candles.some((candle, index) => candle.closed !== true || candle.timeframe !== '1m'
+          || candle.closedAt !== bundle.decisions[index].closedAt)
+          || bundle.decisions.some((item) => !['NO_ACTION', 'ENTER', 'EXIT'].includes(item.action))) {
+          return send(400, { ok: false, code: 'DEV_CLOSED_CANDLE_CONTRACT_INVALID' });
+        }
+        const runtimeId = `dev-paper:${bundle.strategyId}:${bundle.revision}`;
+        operationRuntimeId = runtimeId;
+        const context = { executionDomain: 'user', userId: 'dev-paper', strategyProductId: bundle.revision,
+          runtimeInstanceId: runtimeId, providerId: 'simulation', strategyId: bundle.strategyId };
+        const runTable = `CREATE TABLE IF NOT EXISTS core_dev_strategy_paper_runs (
+          runtime_id text PRIMARY KEY, strategy_id text NOT NULL, revision text NOT NULL,
+          source_hash text NOT NULL, config_hash text NOT NULL, status text NOT NULL,
+          position_qty numeric NOT NULL DEFAULT 0)`;
+        const eventTable = `CREATE TABLE IF NOT EXISTS core_dev_strategy_paper_events (
+          runtime_id text NOT NULL, seq integer NOT NULL, candle_hash text NOT NULL,
+          decision_hash text NOT NULL, action text NOT NULL, jev_result text, status text NOT NULL,
+          PRIMARY KEY(runtime_id, seq))`;
+        await client.query(runTable);
+        await client.query(eventTable);
+        operationStage = 'load';
+        await client.query(`INSERT INTO core_dev_strategy_paper_runs
+          (runtime_id,strategy_id,revision,source_hash,config_hash,status) VALUES($1,$2,$3,$4,$5,'PAUSED')
+          ON CONFLICT (runtime_id) DO NOTHING`, [runtimeId, bundle.strategyId, bundle.revision, bundle.sourceHash, bundle.configHash]);
+        const run = (await client.query('SELECT * FROM core_dev_strategy_paper_runs WHERE runtime_id=$1', [runtimeId])).rows[0];
+        if (run.strategy_id !== bundle.strategyId || run.revision !== bundle.revision
+          || run.source_hash !== bundle.sourceHash || run.config_hash !== bundle.configHash || run.status !== 'PAUSED') {
+          return send(409, { ok: false, code: 'DEV_STRATEGY_RUNTIME_BINDING_OR_STATE_MISMATCH' });
+        }
+        const oldRows = (await client.query('SELECT * FROM core_dev_strategy_paper_events WHERE runtime_id=$1 ORDER BY seq', [runtimeId])).rows;
+        const start = await client.query(`UPDATE core_dev_strategy_paper_runs SET status='ACTIVE'
+          WHERE runtime_id=$1 AND status='PAUSED'`, [runtimeId]);
+        if (start.rowCount !== 1) return send(409, { ok: false, code: 'DEV_STRATEGY_NOT_PAUSED' });
+        lifecycle.register({ id: runtimeId, userId: 'dev-paper', strategyProductId: bundle.revision,
+          providerId: 'simulation', executionDomain: 'user', status: 'active', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
+        operationStage = 'start';
+        const session = await paperSessions.requestSession({ id: `${runtimeId}:session`, correlationId: `${runtimeId}:session`,
+          tenantId: 'dev-paper', requestedBy: 'offline-dev', context,
+          connectorConfig: { providerId: 'simulation', providerType: 'simulation', mode: 'paper',
+            connectorName: 'simulation-paper', market: 'BTC-USDT' } });
+        if (session.status !== 'active') throw new Error('DEV_PAPER_SESSION_START_FAILED');
+        const digest = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+        let position = 0, evaluated = 0, replayed = 0, fills = 0, jev = 0;
+        for (let index = 0; index < bundle.candles.length; index += 1) {
+          operationStage = `evaluate-${index}`;
+          const candle = bundle.candles[index], decision = bundle.decisions[index];
+          const candleHash = digest(candle), decisionHash = digest(decision);
+          if (index < oldRows.length) {
+            const prior = oldRows[index];
+            if (prior.seq !== index || prior.candle_hash !== candleHash || prior.decision_hash !== decisionHash
+              || prior.status !== 'COMMITTED') throw new Error('DEV_DUPLICATE_REPLAY_MISMATCH');
+            if (prior.action === 'ENTER') position = Number(decision.quantity);
+            replayed += 1;
+            continue;
+          }
+          if (index !== oldRows.length + evaluated) throw new Error('DEV_CANDLE_GAP');
+          await client.query('BEGIN');
+          try {
+            await client.query(`INSERT INTO core_dev_strategy_paper_events
+              (runtime_id,seq,candle_hash,decision_hash,action,jev_result,status)
+              VALUES($1,$2,$3,$4,$5,$6,'RESERVED')`, [runtimeId,index,candleHash,decisionHash,decision.action,decision.jevResult ?? null]);
+            await client.query('COMMIT');
+          } catch (error) { await client.query('ROLLBACK'); throw error; }
+          if (decision.action === 'ENTER') {
+            operationStage = 'risk-and-simulate';
+            if (position !== 0) {
+              await client.query(`UPDATE core_dev_strategy_paper_events SET action='NO_ACTION'
+                WHERE runtime_id=$1 AND seq=$2 AND status='RESERVED'`, [runtimeId,index]);
+              await client.query(`UPDATE core_dev_strategy_paper_events SET status='COMMITTED'
+                WHERE runtime_id=$1 AND seq=$2 AND status='RESERVED'`,[runtimeId,index]);
+              evaluated += 1;
+              continue;
+            }
+            const result = await paperSessions.ingestOrder(session.id, { requestId: `${runtimeId}:${index}`,
+              clientOrderId: decision.id, providerId: 'simulation', market: 'BTC-USDT',
+              side: decision.side.toLowerCase(), orderType: 'market', quantity: decision.quantity });
+            if (result.fills?.length !== 1) throw new Error('DEV_SIMULATION_FILL_MISSING');
+            const riskResult = await paperRisk.evaluate({ correlationId: `${runtimeId}:${index}`, tenantId: 'dev-paper',
+              executionDomain: 'user', userId: 'dev-paper', providerId: 'simulation', strategyId: bundle.strategyId,
+              expectedPrice: result.fills[0].price, runtimeHealth: {state:'healthy'}, providerHealth: {state:'healthy'},
+              strategyHealth: {state:'healthy'}, telemetryIngestionQuality: {state:'healthy'},
+              fills: result.fills.map((fill) => ({ price:fill.price,quantity:fill.quantity,filledAt:fill.filledAt })) });
+            if (riskResult.some((item) => item.authorizedExecution)) throw new Error('DEV_REAL_EXECUTION_AUTHORIZED');
+            fills += 1; position = Number(decision.quantity);
+            await client.query('UPDATE core_dev_strategy_paper_runs SET position_qty=$2 WHERE runtime_id=$1',[runtimeId,position]);
+          } else if (decision.action !== 'NO_ACTION') throw new Error('DEV_STRATEGY_EXIT_REQUIRES_POSITION_RECONCILIATION');
+          await client.query(`UPDATE core_dev_strategy_paper_events SET status='COMMITTED'
+            WHERE runtime_id=$1 AND seq=$2 AND status='RESERVED'`,[runtimeId,index]);
+          if (decision.jevResult) jev += 1;
+          evaluated += 1;
+        }
+        await paperSessions.pause(session.id, 'operator pause after DEV evaluation');
+        operationStage = 'pause';
+        lifecycle.pause(runtimeId);
+        await provider.disconnect();
+        await client.query(`UPDATE core_dev_strategy_paper_runs SET status='PAUSED'
+          WHERE runtime_id=$1 AND status='ACTIVE'`,[runtimeId]);
+        return send(200,{ok:true,strategyId:bundle.strategyId,revision:bundle.revision,loaded:true,
+          started:session.status,evaluated,replayed,simulatedFills:fills,jevObserved:jev,positionQty:String(position),
+          paused:lifecycle.get(runtimeId).runtime.status,persistedStatus:'PAUSED',provider:'simulation',realOrderGate:'CLOSED'});
+      } catch (error) {
+        const safeReasons = new Set(['DEV_POSITION_ACK_MISMATCH','DEV_DUPLICATE_REPLAY_MISMATCH','DEV_CANDLE_GAP',
+          'DEV_DUPLICATE_POSITION_ENTRY','DEV_STRATEGY_EXIT_REQUIRES_POSITION_RECONCILIATION',
+          'DEV_SIMULATION_FILL_MISSING','DEV_REAL_EXECUTION_AUTHORIZED']);
+        const reason = safeReasons.has(error?.message) ? error.message : (error?.code ?? error?.name ?? 'UNKNOWN');
+        process.stderr.write(`CORE_DEV_STRATEGY_PAPER_FAILED stage=${operationStage} reason=${reason}\n`);
+        if (operationRuntimeId) await client.query(`UPDATE core_dev_strategy_paper_runs SET status='FAILED'
+          WHERE runtime_id=$1 AND status='ACTIVE'`, [operationRuntimeId]).catch(() => {});
+        return send(503,{ok:false,code:`DEV_STRATEGY_${operationStage.toUpperCase()}_FAILED`,realOrderGate:'CLOSED'});
+      }
     }
     return send(404, { error: 'NOT_FOUND' });
   });
