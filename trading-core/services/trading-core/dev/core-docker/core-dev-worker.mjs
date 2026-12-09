@@ -189,7 +189,6 @@ try {
         await paperSessions.pause(session.id, 'operator pause after DEV evaluation');
         operationStage = 'pause';
         lifecycle.pause(runtimeId);
-        await provider.disconnect();
         await client.query(`UPDATE core_dev_strategy_paper_runs SET status='PAUSED'
           WHERE runtime_id=$1 AND status='ACTIVE'`,[runtimeId]);
         return send(200,{ok:true,strategyId:bundle.strategyId,revision:bundle.revision,loaded:true,
