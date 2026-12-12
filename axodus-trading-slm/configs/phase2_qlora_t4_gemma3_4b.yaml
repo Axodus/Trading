@@ -1,0 +1,21 @@
+# Draft / PRE_RC_NON_PRODUCTION. Reference Studio field map, not an executable training command.
+model_name: ./local/approved-base
+method: QLoRA
+load_in_4bit: true
+finetune_vision_layers: false
+max_seq_length: 1024
+drop_over_tokens: 950
+learning_rate: 0.00005
+lr_scheduler_type: linear
+warmup_ratio: 0.05
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 4
+lora_rank: 16
+lora_alpha: 16
+max_steps: 160
+fp16: true
+bf16: false
+evaluation_strategy: steps
+eval_steps: 20
+train_file: data/processed/axodus_trading_phase2_train.jsonl
+eval_file: data/processed/axodus_trading_phase2_eval.jsonl

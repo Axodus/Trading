@@ -1,0 +1,5 @@
+# Replace with the path to an independently approved, already-local GGUF.
+FROM ./local/phase2-model.gguf
+
+PARAMETER temperature 0.1
+PARAMETER num_ctx 2048
