@@ -7,7 +7,7 @@ COPY packages /app/trading-core/packages
 COPY services/trading-core/src ./src
 COPY services/trading-core/migrations ./migrations
 COPY services/trading-core/scripts/local-db-utils.ts services/trading-core/scripts/smoke-local-postgres.ts ./scripts/
-COPY services/trading-core/dev/core-docker/core-dev-worker.mjs services/trading-core/dev/core-docker/core-dev-health.mjs services/trading-core/dev/core-docker/core-dev-smoke.mjs services/trading-core/dev/core-docker/core-dev-strategy-paper.mjs ./scripts/
+COPY services/trading-core/dev/core-docker/core-dev-worker.mjs services/trading-core/dev/core-docker/core-dev-health.mjs services/trading-core/dev/core-docker/core-dev-smoke.mjs services/trading-core/dev/core-docker/core-dev-strategy-paper.mjs services/trading-core/dev/core-docker/compass-paper-gate.mjs ./scripts/
 COPY services/trading-core/tsconfig.json ./
 RUN npm run build
 USER node
