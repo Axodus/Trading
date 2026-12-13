@@ -1,4 +1,4 @@
-import { compassEntryGate, SYMBOL } from './compass-paper-gate.mjs';
+import { compassEntryGate, compareCandidates } from './compass-paper-gate.mjs';
 import { createServer } from 'node:http';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -95,10 +95,8 @@ try {
         const bundle = JSON.parse(raw);
         const envelope = compassPilot ? bundle.compass : null;
         if (compassPilot && envelope?.purpose === 'LOCAL_READ_ONLY') {
-          if (typeof envelope.symbol !== 'string' || !SYMBOL.test(envelope.symbol)
-              || !['LONG', 'SHORT'].includes(envelope.side)) throw new Error('DEV_COMPASS_TARGET_INVALID');
-          return send(200, { ok: true, purpose: envelope.purpose, gate: compassEntryGate(
-            envelope, envelope.symbol, envelope.side), provider: 'simulation', realOrderGate: 'CLOSED',
+          return send(200, { ok: true, purpose: envelope.purpose, comparison: compareCandidates(envelope),
+            provider: 'simulation', realOrderGate: 'CLOSED',
             simulatedFills: 0 });
         }
         if (compassPilot && (envelope?.purpose !== 'FIXTURE_REPLAY' || envelope.symbol !== 'BTCUSDT'

@@ -67,16 +67,16 @@ function envelope(seriesId, state = 'HOT', variant = null) {
 }
 
 const feed = await readCompass();
-const rows = Array.isArray(feed?.results) ? feed.results : [];
-const targets = rows.filter(row => typeof row?.symbol === 'string' && /^[A-Z0-9]{2,20}USDT$/.test(row.symbol)
-  && ['LONG', 'SHORT'].includes(row.side));
-const target = targets.find(row => row.state === 'HOT') ?? targets[0] ?? { symbol, side: 'LONG' };
-const observed = paper({ compass: { schemaVersion: 1, purpose: 'LOCAL_READ_ONLY', receivedAt: iso(Date.now()),
-  symbol: target.symbol, side: target.side, feed } });
-assert.equal(observed.simulatedFills, 0);
+function compare(compass) {
+  const result = paper({ compass: { ...compass, purpose: 'LOCAL_READ_ONLY' } });
+  assert.equal(result.simulatedFills, 0);
+  return result.comparison;
+}
+
+const observed = compare({ schemaVersion: 1, receivedAt: iso(Date.now()), feed });
 console.log(JSON.stringify({ check: 'REAL_COMPASS_GET', model: feed?.modelVersion ?? null,
   status: feed?.status ?? null, counts: feed?.counts ?? null, closeAt: feed?.sentinelCloseAt ?? null,
-  target: target.symbol, side: target.side, gate: observed.gate, simulatedFills: observed.simulatedFills }));
+  ...observed, additionalCandidates: observed.candidates - observed.hotOnly, simulatedFills: 0 }));
 
 const firstEntry = fixture.decisions.findIndex(row => row.action === 'ENTER');
 assert.ok(firstEntry >= 0);
@@ -95,7 +95,7 @@ const followup = paper({ ...fixture, compass: envelope(seriesId, 'COLD') });
 assert.equal(followup.simulatedFills, 0);
 assert.equal(followup.simulatedExits, 1);
 assert.equal(followup.positionQty, '0');
-assert.equal(followup.entryGates[0].reason, 'PAIR_NOT_HOT');
+assert.equal(followup.entryGates[0].reason, 'PAIR_COLD');
 assert.equal(followup.paused, 'paused');
 console.log(JSON.stringify({ check: 'FIXTURE_HOT_THEN_COLD', entry: open, downgrade: followup }));
 for (const [variant, reason] of [
@@ -108,11 +108,32 @@ for (const [variant, reason] of [
   assert.equal(denied.simulatedFills, 0);
   assert.equal(denied.entryGates[0].reason, reason);
   assert.equal(denied.paused, 'paused');
-  console.log(JSON.stringify({ check: variant, gate: denied.entryGates[0], simulatedFills: 0 }));
+  console.log(JSON.stringify({ check: `FIXTURE_${variant}`, gate: denied.entryGates[0], simulatedFills: 0 }));
 }
-for (const state of ['OBSERVING', 'UNKNOWN']) {
-  const denied = paper({ ...prefix, compass: envelope(newSeries(), state) });
-  assert.equal(denied.simulatedFills, 0);
-  assert.equal(denied.entryGates[0].reason, 'PAIR_NOT_HOT');
-  console.log(JSON.stringify({ check: state, gate: denied.entryGates[0], simulatedFills: 0 }));
+const noSignal = { ...fixture, candles: fixture.candles.slice(0, firstEntry),
+  decisions: fixture.decisions.slice(0, firstEntry) };
+for (const state of ['HOT', 'OBSERVING']) {
+  const compass = envelope(newSeries(), state);
+  const control = compare(compass);
+  assert.equal(control.candidates, 1);
+  assert.equal(control.hotOnly, Number(state === 'HOT'));
+  const flat = paper({ ...noSignal, compass });
+  assert.equal(flat.simulatedFills, 0);
+  assert.deepEqual(flat.entryGates, []);
+  assert.equal(flat.paused, 'paused');
+  const entry = paper({ ...prefix, compass });
+  assert.equal(entry.simulatedFills, 1);
+  assert.equal(entry.entryGates[0].reason, 'CURRENT_ELIGIBLE_' + state);
+  const closed = paper({ ...fixture, compass: envelope(compass.seriesId, state, 'expired') });
+  assert.equal(closed.simulatedExits, 1);
+  assert.equal(closed.positionQty, '0');
+  assert.equal(closed.entryGates[0].reason, state + '_EVIDENCE_INVALID_OR_EXPIRED');
+  assert.equal(closed.simulatedFills, 0);
+  assert.equal(closed.paused, 'paused');
+  console.log(JSON.stringify({ check: 'FIXTURE_' + state, control, noSignalFills: flat.simulatedFills,
+    entryFills: entry.simulatedFills, expiredGate: closed.entryGates[0], exits: closed.simulatedExits }));
 }
+const unknown = paper({ ...prefix, compass: envelope(newSeries(), 'UNKNOWN') });
+assert.equal(unknown.simulatedFills, 0);
+assert.equal(unknown.entryGates[0].reason, 'PAIR_UNKNOWN');
+console.log(JSON.stringify({ check: 'FIXTURE_UNKNOWN', gate: unknown.entryGates[0], simulatedFills: 0 }));

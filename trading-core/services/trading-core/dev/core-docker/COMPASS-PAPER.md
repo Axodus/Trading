@@ -31,7 +31,11 @@ The separate fixture replays historical synthetic 1m candles into the
 unchanged Microtrend v3 implementation. The staged worker receives the
 strategy's proposals and checks the Compass gate immediately before
 processing new entries, then checks it again after the asynchronous Core
-risk boundary. HOT alone supplies no action, size or exit. The same
+risk boundary. Fresh HOT and OBSERVING rows qualify for evaluation. The read-only response
+compares all eligible rows against the HOT-only control at one decision time.
+Each row includes its state, acceptance, reason and control result. A rejected
+snapshot carries a separate rejection reason. Neither state supplies an action,
+size or exit. The same
 fixture first opens a simulation position under HOT, then sends its
 remaining closed candles to the same paper series under COLD. Microtrend's
 actual exit closes the acknowledged position while its next entry is
@@ -44,16 +48,17 @@ crash recovery, risk-stop generation or replay after stack removal.
 
 ## Observed on the IdeaPad
 
-- Real local API, close 2026-12-12 22:00 UTC (19:00 Brasília). Five eligible
-  results, with 0 HOT, 1 OBSERVING, 4 COLD. The worker rejected the sampled
-  SHORT as `PAIR_NOT_HOT` and produced zero fills.
-- Synthetic BTCUSDT LONG. First request evaluated 54 closed candles, produced
-  one simulated entry through Core risk/paper execution and paused. Second
-  request replayed 54 durable rows, evaluated three new candles, produced one
-  simulated exit, ended flat, blocked the next entry and paused.
+- Real local API, M30 close 2026-12-13 04:30 UTC, M5 close 04:50 UTC.
+  Seven eligible rows included three fresh OBSERVING and four COLD.
+  The same snapshot produced zero HOT-only candidates and three expanded
+  candidates. The read-only operation produced zero fills.
+- Synthetic Microtrend v3 replay for both HOT and OBSERVING produced zero
+  fills before an independent entry signal and one simulated entry after it.
+  Each expired feed allowed the strategy exit, blocked the next entry and
+  ended paused with zero position. HOT to COLD also preserved the exit.
 - Removal, wrong pair, wrong side, expiry, future evidence, conflicting
-  duplicate, wrong model, unavailable feed, OBSERVING and UNKNOWN each
-  blocked the new entry. The real-order gate was CLOSED throughout.
+  duplicate, wrong model, unavailable feed and UNKNOWN blocked entry.
+  The real-order gate was CLOSED throughout.
 - Compose verified an internal network as the sole network of each container
   with zero host port bindings. Both original Core workers and PostgreSQL
   containers were healthy after cleanup. The disposable project, network
