@@ -1,4 +1,16 @@
-# Compass v0.3 to Trading Core DEV paper
+# Sentinel V3 Compass read-only contract and Core DEV paper fixtures
+
+## Current Sentinel V3 read-only contract check
+
+The current local GET contract is handled by `compass-v3-readonly.mjs` and can be checked once with:
+
+```bash
+node trading-core/services/trading-core/dev/core-docker/compass-v3-readonly-probe.mjs
+```
+
+This validates the Sentinel V3 Rev.03 model identity, timestamps, eligibility/classification counts, state counts, rows and expiry. It always returns `entryAllowed: false`; it does not submit strategy proposals, fills, orders or collect M1 data. Its test is `node --test trading-core/services/trading-core/dev/core-docker/compass-v3-readonly.test.mjs`.
+
+The separate simulation pilot below consumes the older Compass v0.3 paper envelope and Microtrend v3 fixture. Its results do not establish compatibility with Sentinel V3 or trading eligibility.
 
 Run from the dedicated Trading worktree on the IdeaPad:
 
