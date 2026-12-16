@@ -1,0 +1,50 @@
+name: axodus-core-dev
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: axodus_core_dev
+      POSTGRES_USER: axodus_core_dev
+      POSTGRES_PASSWORD: local_simulation_only
+    volumes:
+      - core_dev_pg:/var/lib/postgresql/data
+    networks: [core_dev_internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U axodus_core_dev -d axodus_core_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  core:
+    build:
+      context: ./trading-core
+      dockerfile: services/trading-core/dev/core-docker/Dockerfile
+    environment:
+      TRADING_ENV: local
+      TRADING_DB_HOST: db
+      TRADING_DB_PORT: "5432"
+      TRADING_DB_NAME: axodus_core_dev
+      TRADING_DB_USER: axodus_core_dev
+      TRADING_DB_PASSWORD: local_simulation_only
+      TRADING_DB_SCHEMA: public
+      TRADING_DB_MIN_SCHEMA_VERSION: 0002_trading_events_tenant_id.sql
+      AXODUS_CORE_DEV_MODE: simulation_only
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [core_dev_internal]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "node", "scripts/core-dev-health.mjs"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+networks:
+  core_dev_internal:
+    internal: true
+volumes:
+  core_dev_pg:
