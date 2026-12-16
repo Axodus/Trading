@@ -12,6 +12,16 @@ This validates the Sentinel V3 Rev.03 model identity, timestamps, eligibility/cl
 
 The separate simulation pilot below consumes the older Compass v0.3 paper envelope and Microtrend v3 fixture. Its results do not establish compatibility with Sentinel V3 or trading eligibility.
 
+The paired snapshot checker validates the closed PAPER_M1 schema and joins its latest 50 closed bars to the same-symbol Sentinel V3 Compass row at the same M30 close. It is strictly read-only and never enables entries or runs the strategy:
+
+```bash
+node trading-core/services/trading-core/dev/core-docker/compass-m1-join.mjs \
+  /var/lib/axodus-public/sentinel-profile-watch-dev-v1/paper-m1-v1.json \
+  /tmp/compass-v3.json 2026-12-16T13:30:01.000Z
+```
+
+The third argument is the actual local receive time for the Compass file. The tool fails closed on expired M1, mismatched M30, malformed rows or stale Compass. Do not treat the current on-disk export as live without checking `validUntil`.
+
 Run from the dedicated Trading worktree on the IdeaPad:
 
 ```bash
