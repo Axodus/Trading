@@ -56,6 +56,47 @@ async function refresh(){
 refresh();setInterval(refresh,5000);
 </script></html>`;
 
+async function qualificationRoute(request,response,send) {
+    if (request.method === 'GET' && request.url === '/qualification') {
+      response.setHeader('cache-control','no-store');
+      try {
+        if (qualificationProfile === 'M15') {
+          await qualification.getCandidates();
+          send(200, await qualification.refresh());
+          return true;
+        }
+        const symbols = await qualification.getCandidates();
+        send(200, { status: qualification.status(), symbols, entryAllowed: false });
+        return true;
+      } catch {
+        send(503, { status: qualification.status(), entryAllowed: false });
+        return true;
+      }
+    }
+    if (request.method === 'GET' && request.url === '/qualification/view') {
+      response.writeHead(200, {'content-type':'text/html; charset=utf-8','cache-control':'no-store',
+        'content-security-policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'"});
+      response.end(qualificationView);
+      return true;
+    }
+  return false;
+}
+
+// Temporary loopback-only validation of the same dashboard routes. No DB or
+// execution initialization. The caller owns the process and its lifetime.
+if (process.argv.includes('--qualification-preview')) {
+  const preview=createServer(async (request,response)=>{
+    const send=(code,payload)=>{response.writeHead(code,{'content-type':'application/json'});
+      response.end(JSON.stringify(payload)+'\n');};
+    if (!await qualificationRoute(request,response,send)) send(404,{error:'NOT_FOUND'});
+  });
+  await new Promise(resolve=>preview.listen(0,'127.0.0.1',resolve));
+  console.log(JSON.stringify({qualificationPort:preview.address().port}));
+  await new Promise(resolve=>{process.once('SIGTERM',resolve);process.once('SIGINT',resolve);});
+  await new Promise(resolve=>preview.close(resolve));
+  process.exit();
+}
+
 // Read-only entry uses the same reader as GET /qualification, without starting
 // database, execution or market-data components.
 if (process.argv.includes('--qualification-readonly')) {
@@ -108,24 +149,7 @@ try {
   await provider.connect();
   server = createServer(async (request, response) => {
     const send = (code, payload) => { response.writeHead(code, { 'content-type': 'application/json' }); response.end(`${JSON.stringify(payload)}\n`); };
-    if (request.method === 'GET' && request.url === '/qualification') {
-      response.setHeader('cache-control','no-store');
-      try {
-        if (qualificationProfile === 'M15') {
-          await qualification.getCandidates();
-          return send(200, await qualification.refresh());
-        }
-        const symbols = await qualification.getCandidates();
-        return send(200, { status: qualification.status(), symbols, entryAllowed: false });
-      } catch {
-        return send(503, { status: qualification.status(), entryAllowed: false });
-      }
-    }
-    if (request.method === 'GET' && request.url === '/qualification/view') {
-      response.writeHead(200, {'content-type':'text/html; charset=utf-8','cache-control':'no-store',
-        'content-security-policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'"});
-      return response.end(qualificationView);
-    }
+    if (await qualificationRoute(request,response,send)) return;
     if (request.method === 'GET' && request.url === '/ready') {
       try {
         await connection.connect();

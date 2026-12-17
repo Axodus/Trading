@@ -11,13 +11,28 @@ const time=x=>{
 const check=(ok,code)=>{if(!ok) throw Error(code);};
 const floor=(n,step)=>Math.floor(n/step)*step;
 
+// The installed read model uses snapshotVersion 3 rather than the internal
+// multiprofile schema. Its publication time is the scheduled round's finish.
+function sentinelWire(s) {
+  if (s?.snapshotVersion!==3) return s;
+  const r=s.lastRound, close=time(r?.closeAt), collected=time(r?.collectedAt), finished=time(r?.finishedAt);
+  check(s.mode==='LIVE_DEV_PUBLIC' && s.source==='BINANCE_USDM_PUBLIC_REST' &&
+    s.health==='VALID_DATA' && s.trigger==='SCHEDULE' && s.dashboardResultSource==='AUTOMATIC' &&
+    r?.terminalState==='COMPLETED' && ['SUCCESS_WITH_CANDIDATES','SUCCESS_NO_ELIGIBLE_CANDIDATES'].includes(r.status) &&
+    close<=collected && collected<=finished && r.evaluatedCount===s.coverage?.evaluated &&
+    r.universeCount===s.coverage?.supported && digest(s.snapshotId), 'SENTINEL_M15_INVALID');
+  return {...s, wireVersion:3, terminalState:r.terminalState, freshness:'CURRENT',
+    closeAt:r.closeAt, availableAt:r.finishedAt, validUntil:new Date(close+M15).toISOString()};
+}
+
 // Producer contract: Sentinel multiprofile schema 1 and White Rabbit 1.1.0.
 export function qualifyM15(state, compass, receivedAt, now=receivedAt) {
-  const s=state, close=time(s?.closeAt), available=time(s?.availableAt);
-  check(s?.schemaVersion===1 && s.profileId==='M15' && s.trigger==='SCHEDULE' &&
+  const s=sentinelWire(state), close=time(s?.closeAt), available=time(s?.availableAt);
+  const identityValid=s?.wireVersion===3 ? digest(s.snapshotId) :
+    s?.schemaVersion===1 && digest(s.evidenceSha256) && s.snapshotId===sha(['M15','SCHEDULE',s.evidenceSha256]);
+  check(identityValid && s.profileId==='M15' && s.trigger==='SCHEDULE' &&
     s.terminalState==='COMPLETED' && s.freshness==='CURRENT' &&
-    s.operationallyActionable===false && digest(s.evidenceSha256) &&
-    s.snapshotId===sha(['M15','SCHEDULE',s.evidenceSha256]) &&
+    s.operationallyActionable===false &&
     close===floor(now,M15) && close<=available && available<=receivedAt && receivedAt<=now &&
     time(s.validUntil)===close+M15 && now<time(s.validUntil) &&
     Number.isSafeInteger(s.coverage?.supported) && s.coverage.supported>0 &&
@@ -44,12 +59,13 @@ export function qualifyM15(state, compass, receivedAt, now=receivedAt) {
   for(const row of rows) {
     check(eligible.get(row.symbol)===row.side,'COMPASS_M15_SIDE_MISMATCH');
     check(row.evidenceStatus!=='EXPIRED','COMPASS_M15_EVIDENCE_EXPIRED');
-    check(row.evidenceStatus!=='UNKNOWN','COMPASS_M15_EVIDENCE_UNAVAILABLE');
   }
   const symbols=rows.filter(r=>r.eligibility==='ELIGIBLE' && r.evidenceStatus==='CURRENT' &&
     r.directionM15==='VALID' && r.admission==='ADMITTED' && r.temperatureM5==='HOT')
     .map(r=>r.symbol).sort();
-  return {status:symbols.length?'QUALIFIED':'EMPTY',symbols,entryAllowed:false,
+  const unavailableCount=rows.filter(r=>r.evidenceStatus==='UNKNOWN').length;
+  return {status:symbols.length?'QUALIFIED':unavailableCount?'UNAVAILABLE':'EMPTY',
+    unavailableCount,symbols,entryAllowed:false,
     sentinel:{profile:'M15',snapshotId:s.snapshotId,closeAt:s.closeAt,availableAt:s.availableAt,
       validUntil:s.validUntil},compass:{profile:compass.profile,contractVersion:compass.contractVersion,
       snapshotSha256:compass.snapshotSha256,asOfAt:compass.asOfAt},

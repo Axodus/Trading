@@ -20,6 +20,11 @@ The worker refreshes every five seconds while enabled, coalescing reads.
 `GET /qualification/view` displays it without action controls. Neither route
 changes positions. The worker's existing position and execution paths are
 untouched. No transport, market data or paper capability is enabled.
+The installed Sentinel v3 wire envelope is also supported: the scheduled
+round's close and finish supply the cutoff and availability, and the Compass
+snapshot ID and availability must match. The temporary
+`--qualification-preview` entry serves only the same read-only routes on an
+ephemeral loopback port without initializing the database or execution.
 
 Focused offline check:
 
@@ -34,8 +39,7 @@ AXODUS_CORE_DEV_MODE=simulation_only TRADING_ENV=local AXODUS_WR_QUALIFICATION_R
   AXODUS_WR_QUALIFICATION_PROFILE=M15 node trading-core/services/trading-core/dev/core-docker/core-dev-worker.mjs --qualification-readonly
 ```
 
-Live acceptance requires the specific 1.1.0 producer endpoint and consecutive
-complete M15 closes. The currently observed endpoint returned
-`400 PROFILE_NOT_AVAILABLE`; generic Compass is not a substitute. No active
-service was changed. The dashboard view is a DEV worker surface, not a
-deployment to a separate product frontend.
+Operational validation requires the specific 1.1.0 endpoint and consecutive
+M5 closes against the current M15 snapshot. Generic Compass is not a substitute.
+The dashboard view is a DEV worker surface, not a deployment to a separate
+product frontend. No active service was changed.

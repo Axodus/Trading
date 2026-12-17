@@ -93,3 +93,15 @@ test('refresh follows qualification changes and clears an unavailable source',as
   await assert.rejects(()=>reader.getCandidates(),/SOURCE_UNAVAILABLE/);
   assert.equal(reader.status(),'UNAVAILABLE');
 });
+test('installed Sentinel v3 scheduled wire binds the same M15 identity',()=>{
+  const {state,compass}=pair('LONG',true);
+  const wire={snapshotVersion:3,mode:'LIVE_DEV_PUBLIC',source:'BINANCE_USDM_PUBLIC_REST',
+    health:'VALID_DATA',trigger:'SCHEDULE',dashboardResultSource:'AUTOMATIC',
+    operationallyActionable:false,profileId:'M15',snapshotId:state.snapshotId,
+    coverage:state.coverage,rows:state.rows,lastRound:{closeAt:state.closeAt,
+      collectedAt:state.availableAt,finishedAt:state.availableAt,terminalState:'COMPLETED',
+      status:'SUCCESS_WITH_CANDIDATES',evaluatedCount:1,universeCount:1}};
+  assert.deepEqual(qualifyM15(wire,compass,now).symbols,['BTCUSDT']);
+  assert.throws(()=>qualifyM15({...wire,trigger:'MANUAL'},compass,now),/SENTINEL_M15_INVALID/);
+  assert.throws(()=>qualifyM15({...wire,snapshotId:'0'.repeat(64)},compass,now),/SNAPSHOT_MISMATCH/);
+});
