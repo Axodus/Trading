@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import {
   DatabaseConnectionManager, DatabaseHealthService, MigrationRunner,
   PostgresBootstrapService, PostgresTradingEventRepository,
@@ -22,6 +23,14 @@ for (const key of Object.keys(process.env)) {
 }
 
 const compassPilot = process.env.AXODUS_CORE_COMPASS_PAPER === '1';
+// DEV read-only qualification; independent of paper execution and position state.
+const qualificationModule = new URL('./qualified-candidates.mjs', import.meta.url);
+const { createQualifiedCandidateReader } = await import(existsSync(qualificationModule)
+  ? qualificationModule.href : new URL('../white-rabbit/qualified-candidates.mjs', import.meta.url).href);
+const qualification = createQualifiedCandidateReader({
+  enabled: process.env.AXODUS_WR_QUALIFICATION_READS === '1',
+  readerPath: process.env.AXODUS_WR_READ_ONCE_PATH,
+});
 
 const migrations = readdirSync('migrations').filter(x => x.endsWith('.sql')).sort()
   .map(id => ({ id, sql: readFileSync(join('migrations', id), 'utf8') }));
@@ -53,6 +62,14 @@ try {
   await provider.connect();
   server = createServer(async (request, response) => {
     const send = (code, payload) => { response.writeHead(code, { 'content-type': 'application/json' }); response.end(`${JSON.stringify(payload)}\n`); };
+    if (request.method === 'GET' && request.url === '/qualification') {
+      try {
+        const symbols = await qualification.getCandidates();
+        return send(200, { status: qualification.status(), symbols, entryAllowed: false });
+      } catch {
+        return send(503, { status: qualification.status(), entryAllowed: false });
+      }
+    }
     if (request.method === 'GET' && request.url === '/ready') {
       try {
         await connection.connect();
