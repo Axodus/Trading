@@ -1,0 +1,45 @@
+{
+  "contractVersion": "1.1.0",
+  "snapshotSha256": "050ae76b569bbc7048ffe27bea1e27d5fb8ec564a6ff8cf711fa5eed87c39e5d",
+  "snapshotCutoffs": {
+    "m15CloseAt": "2026-12-17T12:00:00.000Z",
+    "m5CloseAt": "2026-12-17T12:00:00.000Z"
+  },
+  "strategy": "White Rabbit Strategies / MicroTrend Scalper",
+  "version": "1.0",
+  "profile": "MICROTREND_SCALPER_V1_0",
+  "sentinelProfile": "M15",
+  "sentinelSnapshotId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "sentinelAvailableAt": "2026-12-17T12:00:05.000Z",
+  "status": "CURRENT",
+  "asOfAt": "2026-12-17T12:00:30.000Z",
+  "operationallyActionable": false,
+  "rows": [
+    {
+      "symbol": "BTCUSDT",
+      "side": "LONG",
+      "eligibility": "ELIGIBLE",
+      "admission": "PENDING",
+      "directionM15": "VALID",
+      "ema21M5Reference": 108.49999999999999,
+      "temperatureM5": "PENDING_ADMISSION",
+      "recovery": 1,
+      "candleCloseAt": "2026-12-17T12:00:00.000Z",
+      "evidence": {
+        "sentinelCloseAt": "2026-12-17T12:00:00.000Z",
+        "sentinelSnapshotId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sentinelAvailableAt": "2026-12-17T12:00:05.000Z",
+        "m15CloseAt": "2026-12-17T12:00:00.000Z",
+        "m15AvailableAt": "2026-12-17T12:00:00.100Z",
+        "closeM15": 109.5,
+        "ema9M15": 108.29999999999998,
+        "m5AvailableAt": "2026-12-17T12:00:00.100Z",
+        "validUntil": "2026-12-17T12:05:00.000Z",
+        "m5InputSha256": "ad75feab40af5a782f29ae4944046af24871b1edce8cb8c38226452ae3c529c1",
+        "ref": null
+      },
+      "reason": "INITIAL_ADMISSION_PENDING",
+      "observationSha256": "aae2aa98b31b97594092e6e2ba34688b13a59c6a7ff64fed82a41ad5d4d235d3"
+    }
+  ]
+}
