@@ -1,6 +1,6 @@
 # Federated market data — DEV candidate record
 
-**Status:** `IMPLEMENTED_CANDIDATE / RUNTIME_INTEGRATION_UNVERIFIED / M1_GATE_CLOSED`
+**Status:** `OFFLINE_HTTP_INTEGRATION_PASS / OPERATIONAL_ACCESS_BLOCKED / M1_GATE_CLOSED`
 **Worktree:** `codex/trading-federated-market-data`
 **Scope:** FED-01–FED-05 implementation candidate and isolated offline checks. No external market access, active service changes, paper, orders, or capital.
 
@@ -8,11 +8,11 @@
 
 | Component | Fixed source baseline | Candidate delta |
 | --- | --- | --- |
-| Hummingbot API | `d171a714a709da44f5d0780f72bb323bf1b00617` | `41dbd360d15ade38efab86ed4a6e5414eba3d8c8` |
+| Hummingbot API | `d171a714a709da44f5d0780f72bb323bf1b00617` | `becdcd5e2baa88a4d77275161664c06d6defa161` |
 | Hummingbot API client | `dae015a3c513879ed06a55cf2b2c10e5772c0962` | unchanged |
 | Hummingbot Core (`tradingbot`) | `3a28e762b8a39cb5d57432e5eed9f50ec30b7425` | `8695d730b89f0ca16d62923b3765f2f90dac6326` |
 
-Trading's former server baseline `2494e847…` is superseded for this candidate by the authorized API gitlink `d171a714…`. The API's `environment.yml` still declares an unpinned `hummingbot` package. Consequently, source gitlinks establish candidate source provenance, but the installed Python package inside an API image has **not** been shown to match the Core gitlink or the candidate patch. No image was rebuilt or installed.
+Trading's former server baseline `2494e847…` is superseded for this candidate by the authorized API gitlink `d171a714…`. `hummingbot-api/environment.yml` now pins the Axodus Core VCS source to `8695d730…`. The isolated runner also verifies both submodule HEADs, builds the Core wheel from the local pinned source, and installs that wheel only into a disposable API container. The installed package's `20260729` version string is not treated as source identity; the runner reports the source commit and wheel digest separately.
 
 ## Candidate behavior
 
@@ -23,25 +23,45 @@ Trading's former server baseline `2494e847…` is superseded for this candidate 
 - A new scoped bearer credential is accepted only on `POST /market-data/candles`; the route further restricts it to `binance_perpetual` + `1m`. It does not grant Hummingbot order, account, connector, or other API access. Existing Basic Auth behavior remains available to existing API users.
 - Both Core and API require a hash-pinned, unexpired policy; exact base and candidate source revisions; one API worker; and `AXODUS_FED_M1_TRANSPORT_ENABLED=1`. Missing gate, token, policy, identity, revision, capacity, or valid timestamps fail closed. No operational policy or token is included in the repository.
 
-## Offline reproduction
+## Offline integration reproduction
 
-From the Trading repository root:
+Build the Trading TypeScript output, then run from the Trading repository root. The runner uses local images by immutable digest, `--network none` for the API/build containers, a read-only workspace mount, an ephemeral hash-pinned fixture policy, and no Docker socket inside either container:
+
+```sh
+(cd trading-core/services/trading-core && npm run build && npm run typecheck)
+trading-core/services/trading-core/dev/white-rabbit/federated-runtime/run-offline-http.sh
+```
+
+The runner compiles the `tradingbot` gitlink using the local `wp00-canonical-build` image, installs the resulting wheel into a disposable container based on the WP-00 locked runtime image, and serves the candidate Hummingbot API candle route over that container's loopback. A fixture REST assistant returns synthetic OHLCV and enters the candidate `FederatedPriorityAsyncThrottler`, which subclasses Hummingbot's installed native `AsyncThrottler`. The Node client shares only that disposable container's network namespace and runs the existing `createHummingbotM1Lifecycle` through `HummingbotHttpMarketDataProvider` and the real HTTP route. No public interface or external route is opened.
+
+Observed in the final run:
+
+- Core source: `8695d730b89f0ca16d62923b3765f2f90dac6326`; built wheel SHA-256 `40e84d083f1401f9f43d3d019806ff9c393dcfcb823a1f7825d9d5ebcfa7607c`.
+- API source: `becdcd5e2baa88a4d77275161664c06d6defa161`; runtime image: `wp00-canonical-market` digest `sha256:1b128be7da9b60866b06d4819ec6298578e435f8a1ee0ee431a18d7f6295864c`.
+- Lifecycle status `READY`; two P1 fixture candidates (`BTCUSDT`, `ETHUSDT`) each produced `AVAILABLE` with the latest closed M1 fixture candle.
+- Wrong bearer credential rejected with HTTP 401. Two feeds caused exactly two simulated REST calls through one shared `FederatedPriorityAsyncThrottler` instance.
+- API health reported `connectedToExternalNetwork=false`, `dockerSocketMounted=false`; the Node result reported no execution provider, orders, or capital.
+
+The fixture allocation (REST total 12, lanes 6/4/2 and WS test values) exists only inside the temporary policy used by this harness. It does not set an operational quota or authorize M1 egress.
+
+Focused source checks:
 
 ```sh
 python3 -m unittest hummingbot-api.test.test_federated_market_data -v
 node --test trading-core/services/trading-core/dev/white-rabbit/federated-market-data-authority.test.mjs trading-core/services/trading-core/dev/white-rabbit/wr-hummingbot-runtime.test.mjs
 python3 -m py_compile hummingbot-api/services/federated_market_data.py hummingbot-api/services/market_data_service.py hummingbot-api/routers/market_data.py hummingbot-api/models/market_data.py hummingbot-api/main.py tradingbot/hummingbot/core/api_throttler/federated_priority.py tradingbot/hummingbot/data_feed/candles_feed/candles_base.py tradingbot/hummingbot/core/web_assistant/connections/ws_connection.py
+(cd trading-core/services/trading-core && npm run typecheck)
 ```
 
-The Python checks use only the standard library and an in-memory fake throttler factory for admission behavior. The Node checks exercise the Core's actual M1 lifecycle and scoped client using fixture policies and transport stubs. These checks create no network sockets to market services and do not prove exchange capacity, live API readiness, or an actual Hummingbot REST/WS request.
+The focused results were 9/9 Node and 5/5 Python tests passing. `npm run build`, `npm run typecheck`, Python compile checks, shell syntax, and `git diff --check` also passed. The Python unit suite still uses an in-memory fake throttler factory for its isolated admission assertions; the integration runner separately exercised the built candidate Core throttler and candidate API route as described above.
 
 ## Unverified / blocked acceptance
 
-- `npm run typecheck` could not run: this clean worktree has no `node_modules` (`tsc: not found`). Dependencies were not installed.
-- The Python Hummingbot/FastAPI runtime is absent (`pandas`, FastAPI, and pytest are not installed); the pinned native throttler could not be imported for execution-level tests. Python syntax and the isolated policy/admission checks passed.
-- No API image or Compose service was built, started, or changed. The existing API Dockerfile does not copy the Trading `tradingbot` gitlink, while its environment file installs unpinned `hummingbot`; therefore the exact patched Core package has no verified image-build path yet.
-- No operational REST/WebSocket quotas, reserve, or per-lane weight split have been confirmed by the CTO/product owners. The conditional `1800` aggregate and the `600` maximum envelope are not treated as an actual allocation. No policy or transport token was provisioned.
-- The existing source Compose files do not provide a complete isolated Core + Hummingbot API candidate. No market egress or paper path was exercised. M1 remains blocked by default, and no candidate/live acceptance is claimed.
+- The isolated proof did not run the complete `main.py` lifespan, PostgreSQL, Docker Compose stack, controller strategy, RiskGateway, PositionExecutor, or dashboard together. The endpoint's `CandlesFactory`/Binance perpetual feed, candidate MarketDataService, native throttler subclass, and Trading M1 lifecycle were exercised; the exchange REST assistant and feed start were deliberately replaced by fixture transport/lifecycle hooks.
+- WebSocket network transport, external Binance behavior, aggregate Sentinel/Compass consumption, operational capacity, and external quota contention remain unverified. Existing isolated WS tests are not operational capacity evidence.
+- The VCS Core pin in `environment.yml` was not installed from GitHub during this no-egress task. The offline integration instead built the exact local submodule revision and installed that wheel. A clean source rebuild of all API transitive dependencies was not attempted; the runtime used the immutable WP-00 image digest.
+- No operational federated policy, numeric allocation, bearer token, or external authority was provisioned. The tested policy and credential were ephemeral fixtures. Market egress, paper, orders, and capital remain closed.
+- No active service, image, volume, database, quota, journal, or Compose stack was modified. This is a successful isolated HTTP integration candidate, not operational `DEV_PASS` for continuous market data.
 
 ## Rollback
 
@@ -50,11 +70,11 @@ This work exists only in the named worktree and its local submodule deltas. No i
 ## Global Coordination Handoff
 
 - **Workspace:** Axodus/Trading isolated worktree `codex/trading-federated-market-data`.
-- **Scope/status:** FED-01–FED-05 source candidate prepared; operational M1 gate remains closed; runtime acceptance is unverified.
-- **Validation:** 9 focused Node tests and 5 standard-library Python tests pass; Python compile checks pass. TypeScript typecheck and actual API/Core runtime tests were unavailable due missing local dependencies.
-- **Local records changed:** this validation record and the Trading provider baseline/contracts/tests; candidate API and Core submodule deltas.
-- **Dependencies:** product/CTO authority for numeric per-lane REST/WS allocations; a reproducible image build that binds the API patch and exact Core source; isolated API/Core runtime dependencies.
-- **Blockers/risks:** unpinned API `hummingbot` Python package and no build/Compose path for the patched Core; no operational allocation or scoped M1 token; no runtime evidence.
+- **Scope/status:** FED-01–FED-05 candidate with offline HTTP integration pass; operational M1 gate remains closed.
+- **Validation:** 9 focused Node tests, 5 Python tests, typecheck, build and offline HTTP integration pass. The Core wheel built from the exact source revision and was installed into a disposable WP-00 runtime container.
+- **Local records changed:** this validation record, integration runner/harness, Core provider/lifecycle code and tests, API Core VCS pin, and API/Core gitlink revisions.
+- **Dependencies:** CTO/Product numeric per-lane REST/WS allocation and external acquisition authority before any live access; publishability/reachability of pinned `Axodus/tradingbot@8695d73…` for future ordinary environment builds.
+- **Blockers/risks:** live capacity, external REST/WSS behavior, full service/Compose/PostgreSQL integration and paper lifecycle are not proven. The fixture policy is not an operational allocation.
 - **Priority impact:** M1 transport remains closed; Sentinel/Compass intelligence and dashboard are unaffected.
-- **Requested portfolio action:** CTO/Valfrido/Eurides to supply the authorized numeric allocation and confirm a reproducible pinned image build path before any runtime or egress validation; Tank can review the source candidate and offline evidence meanwhile.
+- **Requested portfolio action:** Tank may independently review the isolated HTTP integration candidate. CTO/Valfrido/Eurides must still provide an authorized numeric allocation and acquisition authority before market egress; no further offline WP-00/WP-04 retesting is requested.
 - **Preserved boundaries:** no active services, quotas, market access, credentials, paper, orders, capital, Shared Meter/WP-05, or publication were changed.
