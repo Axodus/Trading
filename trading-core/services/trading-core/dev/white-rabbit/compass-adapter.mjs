@@ -17,13 +17,20 @@ function check(ok, code) {
 }
 
 export function normalizeCompass(body, now) {
+  const m15Profile = body?.contractVersion === '1.1.0';
+  const version = m15Profile ? '1.1.0' : contractVersion;
+  const profileStep = m15Profile ? 3 * M5 : 6 * M5;
+  const sentinelClose = m15Profile ? body?.snapshotCutoffs?.m15CloseAt : body?.snapshotCutoffs?.m30CloseAt;
+  if (m15Profile) check(body.sentinelProfile === 'M15' && body.status === 'CURRENT' &&
+    isSha(body.sentinelSnapshotId) && timestamp(body.sentinelAvailableAt) <= timestamp(body.asOfAt) &&
+    timestamp(body.sentinelAvailableAt) >= timestamp(sentinelClose), 'COMPASS_M15_IDENTITY_INVALID');
   const asOf = timestamp(body?.asOfAt);
   check(body?.strategy === 'White Rabbit Strategies / MicroTrend Scalper' && body.version === '1.0' &&
-    body.contractVersion === contractVersion && body.profile === 'MICROTREND_SCALPER_V1_0' && body.operationallyActionable === false &&
+    body.contractVersion === version && body.profile === 'MICROTREND_SCALPER_V1_0' && body.operationallyActionable === false &&
     asOf <= now && floor(asOf, M5) === floor(now, M5) &&
     Array.isArray(body.rows) && body.rows.length <= 1000, 'COMPASS_ENVELOPE_INVALID');
   const cutoffs = body.snapshotCutoffs;
-  check(timestamp(cutoffs?.m30CloseAt) === floor(asOf, 6 * M5) &&
+  check(timestamp(sentinelClose) === floor(asOf, profileStep) &&
     timestamp(cutoffs?.m5CloseAt) === floor(asOf, M5), 'COMPASS_CUTOFF_INVALID');
   const observations = [];
   const seen = new Map();
@@ -55,28 +62,40 @@ export function normalizeCompass(body, now) {
       const expiry = timestamp(evidence?.validUntil);
       check(isSha(evidence?.m5InputSha256) && (evidence.ref === null || typeof evidence.ref === 'string') &&
         eligibility === 'ELIGIBLE' && side !== null &&
-        timestamp(evidence.m30CloseAt) === floor(asOf, 6 * M5) &&
+        (m15Profile ? evidence.sentinelCloseAt === sentinelClose &&
+          evidence.sentinelSnapshotId === body.sentinelSnapshotId &&
+          evidence.sentinelAvailableAt === body.sentinelAvailableAt &&
+          timestamp(evidence.sentinelAvailableAt) <= asOf : evidence.m30CloseAt === sentinelClose) &&
         close15 === floor(asOf, 3 * M5) && close15 <= available15 && available15 <= asOf &&
         close <= available5 && available5 <= asOf && asOf < expiry &&
-        expiry <= Math.min(close + M5, floor(asOf, 6 * M5) + 6 * M5),
+        expiry <= Math.min(close + M5, floor(asOf, profileStep) + profileStep),
       'COMPASS_EVIDENCE_INVALID');
       fresh = now < expiry;
-      m30CloseAt = evidence.m30CloseAt;
+      if (m15Profile && directionM15 === 'VALID') {
+        check(Number.isFinite(evidence.closeM15) && Number.isFinite(evidence.ema9M15) &&
+          evidence.closeM15 > 0 && evidence.ema9M15 > 0 &&
+          (side === 'LONG' ? evidence.closeM15 > evidence.ema9M15 : evidence.closeM15 < evidence.ema9M15),
+          'COMPASS_M15_DIRECTION_INVALID');
+      }
+      m30CloseAt = m15Profile ? null : evidence.m30CloseAt;
       m15 = { closeAt: evidence.m15CloseAt, availableAt: evidence.m15AvailableAt, expiresAt: evidence.validUntil };
       m5 = { closeAt: candleCloseAt, availableAt: evidence.m5AvailableAt, expiresAt: evidence.validUntil };
     } else {
       check(admission === 'PENDING' && directionM15 === 'UNKNOWN' && temperatureM5 === 'UNKNOWN' && recovery === 0, 'COMPASS_EVIDENCE_REQUIRED');
     }
-    const identity = sha([body.profile, contractVersion, symbol, side, candleCloseAt, eligibility,
+    const identity = sha([body.profile, version, symbol, side, candleCloseAt, eligibility,
       admission, directionM15, temperatureM5, recovery, reason, evidence === null ? null : [
-        evidence.m30CloseAt, evidence.m15CloseAt, evidence.m15AvailableAt, evidence.m5AvailableAt,
+        ...(m15Profile ? [evidence.sentinelCloseAt, evidence.sentinelSnapshotId, evidence.sentinelAvailableAt]
+          : [evidence.m30CloseAt]), evidence.m15CloseAt, evidence.m15AvailableAt, evidence.m5AvailableAt,
         evidence.validUntil, evidence.ref, evidence.m5InputSha256]]);
     check(observationSha256 === identity, 'COMPASS_OBSERVATION_HASH_INVALID');
     observations.push(identity);
     const observationKey = key(strategy.strategyId, strategy.revision, symbol, side, candleCloseAt);
+    if (m15Profile) check(!seen.has(observationKey), 'COMPASS_OBSERVATION_DUPLICATE');
     const record = { ...strategy, symbol, side, eligibility, m30CloseAt, m15, m5, fresh,
       directionM15, temperatureM5, recovery, reason, observationKey,
-      admission, contractVersion, observationSha256, snapshotSha256: body.snapshotSha256,
+      admission, contractVersion: version, observationSha256, snapshotSha256: body.snapshotSha256,
+      ...(m15Profile ? { sentinelProfile:'M15', sentinelCloseAt:sentinelClose, sentinelSnapshotId:body.sentinelSnapshotId } : {}),
       ema21M5Reference,
       evidenceStatus: !evidence ? 'UNKNOWN' : !fresh ? 'EXPIRED' : directionM15 === 'UNKNOWN' ? 'UNKNOWN' : 'CURRENT',
       proposedReservationKey: side && m5 ? key(strategy.strategyId, strategy.revision, symbol, candleCloseAt) : null,
@@ -87,7 +106,6 @@ export function normalizeCompass(body, now) {
       'COMPASS_OBSERVATION_CONFLICT');
     seen.set(observationKey, record);
   }
-  check(body.snapshotSha256 === sha([body.profile, contractVersion, cutoffs.m30CloseAt,
-    cutoffs.m5CloseAt, observations.sort()]), 'COMPASS_SNAPSHOT_HASH_INVALID');
+  check(body.snapshotSha256 === sha([body.profile, version, sentinelClose, cutoffs.m5CloseAt, ...(m15Profile ? [body.sentinelSnapshotId] : []), observations.sort()]), 'COMPASS_SNAPSHOT_HASH_INVALID');
   return [...seen.values()];
 }
