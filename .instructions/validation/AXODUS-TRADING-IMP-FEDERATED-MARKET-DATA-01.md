@@ -65,14 +65,14 @@ The focused results were 9/9 Node and 5/5 Python tests passing. `npm run build`,
 
 ## Rollback
 
-This work exists only in the named worktree and its local submodule deltas. No installed service, image, volume, journal, or shared worktree changed. Revert the local parent commit and the two local submodule commits, or discard this worktree after recording the SHAs. Do not change `AXODUS_FED_M1_TRANSPORT_ENABLED`, provision a policy/token, build an image, or connect to Binance as part of rollback.
+This work exists only in the named worktree and its local submodule deltas. No installed service, image, volume, journal, or shared worktree changed. To roll back this increment, revert Trading commit `d60dbd23485930e9e29e9e38b0167d6031adc1b1` (which restores the API gitlink to `41dbd360…`) and restore that API submodule revision in this isolated checkout. Preserve the pre-existing Core candidate `8695d730…`. Do not change `AXODUS_FED_M1_TRANSPORT_ENABLED`, provision a policy/token, build an image, or connect to Binance as part of rollback.
 
 ## Global Coordination Handoff
 
 - **Workspace:** Axodus/Trading isolated worktree `codex/trading-federated-market-data`.
 - **Scope/status:** FED-01–FED-05 candidate with offline HTTP integration pass; operational M1 gate remains closed.
 - **Validation:** 9 focused Node tests, 5 Python tests, typecheck, build and offline HTTP integration pass. The Core wheel built from the exact source revision and was installed into a disposable WP-00 runtime container.
-- **Local records changed:** this validation record, integration runner/harness, Core provider/lifecycle code and tests, API Core VCS pin, and API/Core gitlink revisions.
+- **Local records changed:** this validation record, offline integration runner/harness, API Core VCS pin and API gitlink; the existing Core provider/lifecycle candidate was preserved.
 - **Dependencies:** CTO/Product numeric per-lane REST/WS allocation and external acquisition authority before any live access; publishability/reachability of pinned `Axodus/tradingbot@8695d73…` for future ordinary environment builds.
 - **Blockers/risks:** live capacity, external REST/WSS behavior, full service/Compose/PostgreSQL integration and paper lifecycle are not proven. The fixture policy is not an operational allocation.
 - **Priority impact:** M1 transport remains closed; Sentinel/Compass intelligence and dashboard are unaffected.
