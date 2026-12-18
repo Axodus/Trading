@@ -21,6 +21,8 @@ export interface CandleWindowRequest {
   instrument: string;
   interval: string;
   maxRecords: number;
+  /** Internal transport scheduling class; it grants no trading or execution authority. */
+  transportPriority?: 'P0' | 'P1' | 'P2';
   context: MarketDataRequestContext;
 }
 

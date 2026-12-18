@@ -1,11 +1,19 @@
 // Read-only consumer of HummingbotHttpMarketDataProvider. No transport is created here.
 export function createM1Reader(provider, {venue, clock=Date.now, maxAgeMs=60000,
   positionFailureBlocksCandidates=false}={}) {
-  const watched=new Set(), positions=new Set(), last=new Map();
+  const watched=new Map(), positions=new Set(), last=new Map();
   const valid=s=>typeof s==='string'&&/^[A-Z0-9]{1,20}USDT$/.test(s);
   const set=(target,symbols)=>{
-    if(!symbols.every(valid))throw Error('M1_SYMBOL_INVALID');
-    target.clear();for(const s of symbols)target.add(s);
+    if(!Array.isArray(symbols)||!symbols.every(value=>valid(typeof value==='string'?value:value?.symbol)))
+      throw Error('M1_SYMBOL_INVALID');
+    target.clear();
+    for(const value of symbols){
+      const symbol=typeof value==='string'?value:value.symbol;
+      const priority=typeof value==='string'?'P1':value.priority;
+      if(!valid(symbol)||!['P1','P2'].includes(priority))throw Error('M1_CANDIDATE_INVALID');
+      if(target instanceof Set)target.add(symbol);
+      else if(!target.has(symbol)||priority==='P1')target.set(symbol,priority);
+    }
   };
   let busy=false;
   return {
@@ -17,13 +25,16 @@ export function createM1Reader(provider, {venue, clock=Date.now, maxAgeMs=60000,
         const results=[];
         let protectionFailed=false;
         // Positions precede candidates; membership is independent of qualification.
-        for(const symbol of new Set([...positions,...watched])){
+        for(const symbol of new Set([...positions,...watched.keys()])){
           if(positionFailureBlocksCandidates&&protectionFailed&&!positions.has(symbol)){
-            results.push({symbol,status:'BLOCKED_PROTECTION',priority:'CANDIDATE'});
+            results.push({symbol,status:'BLOCKED_PROTECTION',priority:positions.has(symbol)?'POSITION':'CANDIDATE',
+              transportPriority:positions.has(symbol)?'P0':watched.get(symbol)});
             continue;
           }
           try{
+            const priority=positions.has(symbol)?'P0':watched.get(symbol);
             const observation=await provider.getCandleWindow({venue,instrument:symbol,interval:'1m',maxRecords:50,
+              transportPriority:priority,
               context:{correlationId:'wr-m1-'+symbol}});
             const consumedAt=clock(), received=Date.parse(observation.metadata.receivedAt);
             const bars=[];
@@ -46,6 +57,7 @@ export function createM1Reader(provider, {venue, clock=Date.now, maxAgeMs=60000,
             if(!gap||!positionFailureBlocksCandidates) last.set(symbol,b.close);
             const iso=t=>new Date(t).toISOString();
             results.push({symbol,status:gap?'GAP':'AVAILABLE',priority:positions.has(symbol)?'POSITION':'CANDIDATE',
+              transportPriority:priority,
               consumedAt:iso(consumedAt),receivedAt:iso(received),availableAt:iso(received),
               validUntil:iso(b.close+maxAgeMs),source:provider.id,
               bar:{symbol,openAt:iso(b.open),closeAt:iso(b.close),receivedAt:iso(received),

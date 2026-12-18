@@ -20,7 +20,8 @@ import { MarketDataBoundaryError } from '../../../../../../packages/trading-cont
 import { assertHummingbotBaseline } from '../../../execution/providers/hummingbot/HummingbotDependencyBaseline.js';
 
 interface HummingbotMarketDataClient {
-  get_candles(venue: string, instrument: string, interval: string, maxRecords: number): Promise<unknown>;
+  get_candles(venue: string, instrument: string, interval: string, maxRecords: number,
+    transportPriority?: 'P0' | 'P1' | 'P2'): Promise<unknown>;
   get_historical_candles(
     venue: string,
     instrument: string,
@@ -42,6 +43,7 @@ export interface HummingbotHttpMarketDataProviderOptions {
     apiClientRevision: string;
     apiClientVersion: string;
     apiServerRevision: string;
+    hummingbotCoreRevision: string;
   };
   now?: () => Date;
 }
@@ -70,7 +72,8 @@ export class HummingbotHttpMarketDataProvider implements AxodusMarketDataProvide
   async getCandleWindow(request: CandleWindowRequest): Promise<CandleWindowObservation> {
     validateCandleRequest(request, 'get-candle-window');
     return this.withFailure('get-candle-window', request.context, () =>
-      this.client.get_candles(request.venue, request.instrument, request.interval, request.maxRecords)
+      this.client.get_candles(request.venue, request.instrument, request.interval, request.maxRecords,
+        request.transportPriority)
     ).then((body) => normalizeCandles(body, request, 'current', this.now, 'get-candle-window'));
   }
 
@@ -218,7 +221,8 @@ function defaultBaseline() {
     condorRevision: 'd89e74f2e3e273bea102c64e4977118e6a88084f',
     apiClientRevision: 'dae015a3c513879ed06a55cf2b2c10e5772c0962',
     apiClientVersion: 'v1.5.9',
-    apiServerRevision: '2494e847538bb7b819495cbc30eb4ef828feaacd',
+    apiServerRevision: 'd171a714a709da44f5d0780f72bb323bf1b00617',
+    hummingbotCoreRevision: '3a28e762b8a39cb5d57432e5eed9f50ec30b7425',
   };
 }
 
