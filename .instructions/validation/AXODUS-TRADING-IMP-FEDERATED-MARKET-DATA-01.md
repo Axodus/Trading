@@ -1,6 +1,6 @@
 # Federated market data — DEV candidate record
 
-**Status:** `OFFLINE_HTTP_INTEGRATION_PASS / OPERATIONAL_ACCESS_BLOCKED / M1_GATE_CLOSED`
+**Status:** `OFFLINE_HTTP_AND_CAPACITY_PASS / OPERATIONAL_ACCESS_BLOCKED / M1_GATE_CLOSED`
 **Worktree:** `codex/trading-federated-market-data`
 **Scope:** FED-01–FED-05 implementation candidate and isolated offline checks. No external market access, active service changes, paper, orders, or capital.
 
@@ -55,6 +55,49 @@ python3 -m py_compile hummingbot-api/services/federated_market_data.py hummingbo
 
 The focused results were 9/9 Node and 5/5 Python tests passing. `npm run build`, `npm run typecheck`, Python compile checks, shell syntax, and `git diff --check` also passed. The Python unit suite still uses an in-memory fake throttler factory for its isolated admission assertions; the integration runner separately exercised the built candidate Core throttler and candidate API route as described above.
 
+## Supplemental FED-06 evidence
+
+The independent HTTP pass at `ba64beb0476d7765072d96d671ecf9bf81eb8c7a` is retained. The additional [capacity probe](../../trading-core/services/trading-core/dev/white-rabbit/federated-runtime/capacity_probe.py) covers the ten-feed case without rebuilding the runtime. It uses the candidate API budget and candidate priority throttler with the native `AsyncThrottler` and Binance rate-limit definitions from the pinned local image; their source files were verified byte-identical to the candidate Core files. No exchange transport is invoked.
+
+| Dimension | Simulated result |
+| --- | --- |
+| REST, startup | 10 pair validations + 10 initial history calls = 20 weight |
+| REST, recovery | 10 backfills + 10 single retries = 20 weight |
+| REST, combined | 40 weight: P0 12, P1 20, P2 8; 3/5/2 feeds |
+| REST saturation | Separate fixture with total 12, lanes 6/4/2: P0 retained its six after P1/P2 filled; further requests in all lanes lacked capacity |
+| WebSocket | Peak 10 connections and 10 subscriptions; 20 control messages over startup/reconnect, observed peak 8/s (P0 3, P1 3, P2 2) against fixture limit 10/s; extra connection rejected |
+| Reconnect | 20 attempts in the five-minute budget, delays 0.25–0.5 s; next attempt rejected |
+| Deduplication | Re-admitting the same key returned the same throttler and kept ten feed entries |
+
+These are scenario totals, not a bound on the number of retries or a claim of exchange capacity. The scenario assumes one weight unit per 50-candle request and one request per phase per feed; actual pagination, pings, other endpoints, and repeated failures can consume more. The configured native REST lanes and shared pool bound admitted weight per 60 seconds; WS limits are separate. The fixture's 600/300/200/100 and 10/10/10/20 limits are not operational allocations.
+
+The existing M15 `getCandidates()` contract and read-only `entryAllowed=false` remain unchanged. In `dev/core-docker/core-dev-worker.mjs`, `getPositions()` independently queries persisted active positions; M1 prioritizes them before calling qualification. Existing focused tests cover qualification failure and P0 protection. No dashboard or active service was changed.
+
+### Wheel digest reconciliation
+
+The HTTP runs produced different wheel digests (`40e84d08…` and Tank's `3c42c31f…`). The original temporary wheels were discarded, so their exact byte differences cannot be inspected. A targeted [forensic comparison](../../trading-core/services/trading-core/dev/white-rabbit/federated-runtime/compare_wheels.py) built two wheels from the same clean Core source in the same networkless build image. Their SHA-256 values were `e6ac49cfd57babe94e5db6675fb930e4f8815f471180549554fbf5f1f8167c58` and `f83702e7cdbb6b213eba1b8ddd0d25e7b5b07ce1c91586c187ac9f4e689c969e`. Both contained the same 1,000 member names and identical uncompressed bytes for every member; 66 member timestamps differed. This reproduces a packaging timestamp cause for differing wheel hashes without a source/content difference. It does not establish byte equivalence of the discarded original wheels. Pin a retained wheel digest for deployment; source SHA alone is not a reproducible archive digest.
+
+Reproduce the capacity probe from the repository root:
+
+```sh
+docker run --rm --network none --read-only --tmpfs /tmp \
+  --entrypoint /opt/conda/envs/wp00/bin/python \
+  -v "$PWD/tradingbot:/candidate:ro" -v "$PWD/hummingbot-api:/api:ro" \
+  -v "$PWD/trading-core/services/trading-core/dev/white-rabbit/federated-runtime/capacity_probe.py:/probe.py:ro" \
+  -e PYTHONDONTWRITEBYTECODE=1 \
+  wp00-canonical-market@sha256:1b128be7da9b60866b06d4819ec6298578e435f8a1ee0ee431a18d7f6295864c /probe.py
+```
+
+Optional forensic reproduction (two wheel builds only, no API runtime build):
+
+```sh
+docker run --rm --network none --read-only --tmpfs /tmp:size=8g,exec --tmpfs /root \
+  --entrypoint /opt/conda/envs/wp00/bin/python -e PIP_NO_INDEX=1 \
+  -v "$PWD/tradingbot:/candidate:ro" \
+  -v "$PWD/trading-core/services/trading-core/dev/white-rabbit/federated-runtime/compare_wheels.py:/compare.py:ro" \
+  wp00-canonical-build@sha256:197e70a7983d0452f91b7f07dc9d3458f2ce119e3ab6667f2792d1ce66117170 /compare.py
+```
+
 ## Unverified / blocked acceptance
 
 - The isolated proof did not run the complete `main.py` lifespan, PostgreSQL, Docker Compose stack, controller strategy, RiskGateway, PositionExecutor, or dashboard together. The endpoint's `CandlesFactory`/Binance perpetual feed, candidate MarketDataService, native throttler subclass, and Trading M1 lifecycle were exercised; the exchange REST assistant and feed start were deliberately replaced by fixture transport/lifecycle hooks.
@@ -70,9 +113,9 @@ This work exists only in the named worktree and its local submodule deltas. No i
 ## Global Coordination Handoff
 
 - **Workspace:** Axodus/Trading isolated worktree `codex/trading-federated-market-data`.
-- **Scope/status:** FED-01–FED-05 candidate with offline HTTP integration pass; operational M1 gate remains closed.
-- **Validation:** 9 focused Node tests, 5 Python tests, typecheck, build and offline HTTP integration pass. The Core wheel built from the exact source revision and was installed into a disposable WP-00 runtime container.
-- **Local records changed:** this validation record, offline integration runner/harness, API Core VCS pin and API gitlink; the existing Core provider/lifecycle candidate was preserved.
+- **Scope/status:** FED-01–FED-06 offline candidate with accepted HTTP pass and supplemental capacity evidence; operational M1 gate remains closed.
+- **Validation:** 9 focused Node tests, 5 Python tests, typecheck, build and offline HTTP integration pass. The Core wheel built from the exact source revision was installed into a disposable WP-00 runtime container. The ten-feed capacity probe and wheel content comparison ran offline in this increment.
+- **Local records changed:** this validation record and two supplemental probes; the existing runtime and provider were preserved.
 - **Dependencies:** CTO/Product numeric per-lane REST/WS allocation and external acquisition authority before any live access; publishability/reachability of pinned `Axodus/tradingbot@8695d73…` for future ordinary environment builds.
 - **Blockers/risks:** live capacity, external REST/WSS behavior, full service/Compose/PostgreSQL integration and paper lifecycle are not proven. The fixture policy is not an operational allocation.
 - **Priority impact:** M1 transport remains closed; Sentinel/Compass intelligence and dashboard are unaffected.
