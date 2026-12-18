@@ -43,3 +43,15 @@ Operational validation requires the specific 1.1.0 endpoint and consecutive
 M5 closes against the current M15 snapshot. Generic Compass is not a substitute.
 The dashboard view is a DEV worker surface, not a deployment to a separate
 product frontend. No active service was changed.
+
+## Hummingbot M1 seam
+
+The worker now constructs the existing `HummingbotHttpMarketDataProvider`
+and M1 lifecycle. Position symbols are read from the existing DEV paper-run
+state and prioritized ahead of qualified candidates; qualification loss does
+not remove open positions from the watch set. The lifecycle starts fail-closed
+with no meter authority. `GET /market-data/m1/status` reports status and
+`transportEnabled:false`; no request reaches Hummingbot without an approved
+shared-meter lease. The existing Shared Meter binding is suspended, so this is
+integration wiring, not continuous M1 data acceptance. No orders or paper
+session are started.

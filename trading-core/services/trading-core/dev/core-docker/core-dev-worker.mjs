@@ -118,6 +118,9 @@ const {
 const {createLocalTradingDatabaseConfig} = await import('../../../../dist/services/trading-core/trading-core/services/trading-core/src/config/TradingDatabaseConfig.js');
 const {createNodePostgresEnvConfig} = await import('../../../../dist/services/trading-core/trading-core/services/trading-core/src/config/PostgresEnvConfig.js');
 const {NodePostgresClient} = await import('../../../../dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/NodePostgresClient.js');
+const m1RuntimeModule=new URL('./wr-hummingbot-runtime.mjs',import.meta.url);
+const {createCandleClient,createHummingbotM1Lifecycle}=await import(existsSync(m1RuntimeModule)
+  ? m1RuntimeModule.href : new URL('../white-rabbit/wr-hummingbot-runtime.mjs',import.meta.url).href);
 
 const migrations = readdirSync('migrations').filter(x => x.endsWith('.sql')).sort()
   .map(id => ({ id, sql: readFileSync(join('migrations', id), 'utf8') }));
@@ -139,6 +142,19 @@ const strategyPins = new Map([
 const providerRegistry = new ExecutionProviderRegistry();
 providerRegistry.register(provider);
 const paperSessions = new PaperTradingSessionService({ registry: providerRegistry });
+const hummingbotMarketData = new HummingbotHttpMarketDataProvider({client:createCandleClient()});
+const m1Lifecycle = createHummingbotM1Lifecycle({
+  provider:hummingbotMarketData,
+  getPositions:async()=>{
+    const rows=(await client.query(`SELECT DISTINCT split_part(market,'-',1)||'USDT' AS symbol
+      FROM core_dev_strategy_paper_runs WHERE status='ACTIVE' AND position_qty<>0`)).rows;
+    return rows.map(row=>row.symbol);
+  },
+  getCandidates:async()=>qualification.getCandidates(),
+  authority:null,
+  onObservation:async rows=>{ latestM1=rows; },
+});
+let latestM1=[];
 let server;
 try {
   const initial = await bootstrap.bootstrap();
@@ -150,6 +166,11 @@ try {
   server = createServer(async (request, response) => {
     const send = (code, payload) => { response.writeHead(code, { 'content-type': 'application/json' }); response.end(`${JSON.stringify(payload)}\n`); };
     if (await qualificationRoute(request,response,send)) return;
+    if (request.method === 'GET' && request.url === '/market-data/m1/status') {
+      response.setHeader('cache-control','no-store');
+      return send(200,{status:m1Lifecycle.status(),provider:hummingbotMarketData.id,
+        observations:latestM1,transportEnabled:false,entryAllowed:false});
+    }
     if (request.method === 'GET' && request.url === '/ready') {
       try {
         await connection.connect();
@@ -360,12 +381,13 @@ try {
     qualificationTimer = setInterval(refresh, 5000);
     qualificationTimer.unref();
   }
+  m1Lifecycle.start();
   process.stdout.write('CORE_DEV_WORKER_READY simulation-only\n');
 } catch (error) {
   await provider.disconnect().catch(() => {});
   await bootstrap.shutdown().catch(() => {});
   throw error;
 }
-const shutdown = async () => { clearInterval(qualificationTimer); server.close(); await provider.disconnect(); await bootstrap.shutdown(); };
+const shutdown = async () => { clearInterval(qualificationTimer); await m1Lifecycle.stop(); server.close(); await provider.disconnect(); await bootstrap.shutdown(); };
 process.once('SIGTERM', shutdown);
 process.once('SIGINT', shutdown);
