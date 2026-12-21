@@ -17,3 +17,7 @@ tradingbot
 *.sql
 !trading-core/services/trading-core/migrations/0014_jev_shadow_decision_experiment.sql
 artifacts/
+
+
+#Ignore vscode AI rules
+.github/instructions/codacy.instructions.md
