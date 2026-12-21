@@ -41,6 +41,9 @@ for name, rev in [("hummingbot-api", api_rev), ("tradingbot", core_rev)]:
         raise SystemExit("Dirty submodule: " + name)
 for image in (api, builder, "postgres:16-alpine"):
     run("docker", "image", "inspect", image)
+if run("docker", "image", "inspect", "--format", "{{.Id}}", "wp00-canonical-market:locked") != \
+        run("docker", "image", "inspect", "--format", "{{.Id}}", api):
+    raise SystemExit("Local WP-00 tag does not match pinned image")
 subprocess.run([sys.executable, str(root/"trading-core/services/trading-core/dev/core-docker/build-dashboard-offline.py")],
                cwd=root, check=True)
 short = run("git", "rev-parse", "--short", "HEAD")

@@ -1,4 +1,4 @@
-FROM wp00-canonical-market@sha256:1b128be7da9b60866b06d4819ec6298578e435f8a1ee0ee431a18d7f6295864c
+FROM wp00-canonical-market:locked
 WORKDIR /app
 COPY api/ /app/
 COPY hummingbot.whl /tmp/hummingbot.whl
