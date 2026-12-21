@@ -1,0 +1,55 @@
+name: axodus-wr-m1-candidate
+services:
+  db:
+    image: ${WR_POSTGRES_IMAGE:?set pinned local postgres image}
+    pull_policy: never
+    environment:
+      POSTGRES_DB: axodus_wr_m1_dev
+      POSTGRES_USER: axodus_wr_m1_dev
+      POSTGRES_PASSWORD: ${WR_DB_PASSWORD:?supply isolated database password}
+    volumes: [db_data:/var/lib/postgresql/data]
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U axodus_wr_m1_dev -d axodus_wr_m1_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  hummingbot-api:
+    image: ${WR_API_IMAGE:?set verified local API image}
+    pull_policy: never
+    environment:
+      AXODUS_FED_M1_TRANSPORT_ENABLED: "0"
+      AXODUS_FED_API_WORKERS: "1"
+    networks: [internal]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  core:
+    image: ${WR_CORE_IMAGE:?set verified local Core image}
+    pull_policy: never
+    environment:
+      TRADING_ENV: local
+      AXODUS_CORE_DEV_MODE: simulation_only
+      AXODUS_RUNTIME_READONLY: "1"
+      AXODUS_WR_QUALIFICATION_READS: "1"
+      AXODUS_WR_QUALIFICATION_PROFILE: M15
+      AXODUS_FED_M1_TRANSPORT_ENABLED: "0"
+      TRADING_DB_HOST: db
+      TRADING_DB_PORT: "5432"
+      TRADING_DB_NAME: axodus_wr_m1_dev
+      TRADING_DB_USER: axodus_wr_m1_dev
+      TRADING_DB_PASSWORD: ${WR_DB_PASSWORD:?supply isolated database password}
+      TRADING_DB_SCHEMA: public
+      TRADING_DB_MIN_SCHEMA_VERSION: 0002_trading_events_tenant_id.sql
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [internal]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+networks:
+  internal: {internal: true}
+volumes:
+  db_data:

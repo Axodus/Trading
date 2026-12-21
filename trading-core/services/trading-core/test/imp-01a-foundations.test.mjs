@@ -22,7 +22,11 @@ describe('IMP-01A dependency and contract foundations', () => {
       },
       apiServer: {
         repository: 'https://github.com/Axodus/hummingbot-api',
-        revision: '2494e847538bb7b819495cbc30eb4ef828feaacd',
+        revision: 'd171a714a709da44f5d0780f72bb323bf1b00617',
+      },
+      hummingbotCore: {
+        repository: 'https://github.com/Axodus/tradingbot',
+        revision: '3a28e762b8a39cb5d57432e5eed9f50ec30b7425',
       },
     });
     assert.deepEqual(AXODUS_HUMMINGBOT_ADMITTED_TRANSPORTS, ['http']);
@@ -33,14 +37,16 @@ describe('IMP-01A dependency and contract foundations', () => {
       condorRevision: 'd89e74f2e3e273bea102c64e4977118e6a88084f',
       apiClientRevision: 'dae015a3c513879ed06a55cf2b2c10e5772c0962',
       apiClientVersion: 'v1.5.9',
-      apiServerRevision: '2494e847538bb7b819495cbc30eb4ef828feaacd',
+      apiServerRevision: 'd171a714a709da44f5d0780f72bb323bf1b00617',
+      hummingbotCoreRevision: '3a28e762b8a39cb5d57432e5eed9f50ec30b7425',
     }));
     assert.throws(
       () => assertHummingbotBaseline({
         condorRevision: 'unexpected',
         apiClientRevision: 'dae015a3c513879ed06a55cf2b2c10e5772c0962',
         apiClientVersion: 'v1.5.9',
-        apiServerRevision: '2494e847538bb7b819495cbc30eb4ef828feaacd',
+        apiServerRevision: 'd171a714a709da44f5d0780f72bb323bf1b00617',
+        hummingbotCoreRevision: '3a28e762b8a39cb5d57432e5eed9f50ec30b7425',
       }),
       /condor revision unexpected/,
     );
