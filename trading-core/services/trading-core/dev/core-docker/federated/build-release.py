@@ -77,4 +77,5 @@ with tempfile.TemporaryDirectory(prefix="wr-m1-release-") as tmp:
     manifest["imagesTarSha256"] = sha(out/"images.tar")
     (out/"manifest.json").write_text(json.dumps(manifest, indent=2)+"\n")
     shutil.copyfile(kit/"compose.yml", out/"compose.yml")
+    shutil.copyfile(kit/"README.md", out/"README.md")
     print(json.dumps(manifest, indent=2))
