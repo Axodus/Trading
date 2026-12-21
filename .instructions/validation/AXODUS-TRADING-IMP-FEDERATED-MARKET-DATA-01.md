@@ -121,3 +121,56 @@ This work exists only in the named worktree and its local submodule deltas. No i
 - **Priority impact:** M1 transport remains closed; Sentinel/Compass intelligence and dashboard are unaffected.
 - **Requested portfolio action:** Tank may independently review the isolated HTTP integration candidate. CTO/Valfrido/Eurides must still provide an authorized numeric allocation and acquisition authority before market egress; no further offline WP-00/WP-04 retesting is requested.
 - **Preserved boundaries:** no active services, quotas, market access, credentials, paper, orders, capital, Shared Meter/WP-05, or publication were changed.
+
+## CTO operational binding: capacity extraction (no new run)
+
+Source: FED `2df4e09`, API `becdcd5`, Core `8695d73`. All numbers below
+are code accounting or explicitly bounded examples, not measured Binance usage
+or an approved allocation.
+
+### REST
+
+The Binance perpetual constants define a 60-second REQUEST_WEIGHT pool of
+1,200, kline endpoint weight 2 and linked REQUEST_WEIGHT weight **1** per
+request; ping has linked weight 1. The FED throttler links each endpoint to its
+priority lane using that linked weight. Thus endpoint weight and the shared
+pool charge are distinct. External Binance charging is not established by these
+constants. See `tradingbot/hummingbot/data_feed/candles_feed/binance_perpetual_candles/constants.py`
+and `tradingbot/hummingbot/core/api_throttler/federated_priority.py`.
+
+`hummingbot-api/services/market_data_service.py::_validate_pair` calls
+initialize_exchange_data and one 50-candle fetch. Native
+`candles_base.py::fetch_candles` charges each REST fetch; history fill can
+retry and `BinancePerpetualCandles.check_network` uses the ping limit.
+The Binance pair mapping is local in get_exchange_trading_pair. The code does
+not establish a fixed maximum count of retries, backfills or pings per feed
+per minute. With one validation, one history fetch, one backfill and one retry
+per feed, the scenario is **12** shared weight for three P0 and **40** for ten
+feeds. Adding one ping per feed gives **15** and **50** respectively, provided
+those calls are charged to the corresponding lanes. These are scenario costs,
+not worst-case demand. Repeated failures can keep requests waiting; admitted
+P0 weight per 60 seconds is bounded by the configured p0WeightPer60s, and all
+lanes by weightPer60s. The schema caps the latter at 600, and requires positive
+lane weights whose sum does not exceed it. The proposed 300 is not an active
+allocation; no numeric P0 split has been authorized.
+
+### WebSocket and protection
+
+`hummingbot-api/services/federated_market_data.py::FederatedPolicy.current`
+validates maxConnections, maxSubscriptions, controlMessagesPerSecond,
+p0/p1/p2ControlMessagesPerSecond, reconnectBaseMs, reconnectMaxMs and
+reconnectMaxAttemptsPer5m. Connections/subscriptions must each cover the
+10-feed demand and are capped at 1,024 by the API; control messages are capped
+at 10/s, with lane sum no greater than the global limit. Reconnect delays grow
+exponentially from the base and cap at reconnectMaxMs; the global five-minute
+attempt budget rejects further attempts. These are parameters, not a deployed
+policy. The offline probe's 10/10 connections/subscriptions, 10/s and 20/5min
+are fixture values only.
+
+The shared native throttler uses linked P0/P1/P2 limits, preventing P1/P2
+from consuming the P0 lane. `FederatedMarketDataBudget.admit_feed` caps
+candidate lanes, deduplicates keys and evicts lower-priority feeds when a P0
+needs a full set. `wr-hummingbot-runtime.mjs::limitCandidateDemand` admits
+up to 3 P0, 5 additional P1 and 2 residual P2 and blocks candidates when P0
+coverage fails. The policy is checked before transport; absent authority keeps
+the gate closed. No new tests, market access or allocation were performed.
