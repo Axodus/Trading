@@ -70,7 +70,12 @@ with tempfile.TemporaryDirectory(prefix="wr-m1-release-") as tmp:
     image_id = lambda name: run("docker", "image", "inspect", "--format", "{{.Id}}", name)
     out.mkdir(parents=True)
     manifest = {"tradingRevision": run("git", "rev-parse", "HEAD"), "apiRevision": api_rev,
-        "coreRevision": core_rev, "wheelSha256": sha(wheel), "coreImage": image_id(core_image),
+        "coreRevision": core_rev,
+        "coreBaseRevision": "3a28e762b8a39cb5d57432e5eed9f50ec30b7425",
+        "apiBaseRevision": "d171a714a709da44f5d0780f72bb323bf1b00617",
+        "corePatchSha256": hashlib.sha256(subprocess.check_output(
+            ["git", "-C", str(root/"tradingbot"), "diff", "3a28e762b8a39cb5d57432e5eed9f50ec30b7425", core_rev])).hexdigest(),
+        "wheelSha256": sha(wheel), "coreImage": image_id(core_image),
         "apiImage": image_id(api_image), "postgresImage": image_id("postgres:16-alpine"),
         "m1Gate": "CLOSED", "policy": "NOT_PROVISIONED"}
     subprocess.run(["docker", "save", "-o", str(out/"images.tar"), core_image, api_image, "postgres:16-alpine"], check=True)
