@@ -11,6 +11,7 @@ COPY services/trading-core/dev/core-docker/core-dev-worker.mjs services/trading-
 COPY services/trading-core/dev/white-rabbit/qualified-candidates.mjs services/trading-core/dev/white-rabbit/compass-adapter.mjs ./scripts/
 COPY services/trading-core/dev/white-rabbit/qualified-m15.mjs ./scripts/
 COPY services/trading-core/dev/dashboard ./dashboard
+COPY services/trading-core/dev/white-rabbit/hummingbot-m1.mjs services/trading-core/dev/white-rabbit/wr-hummingbot-runtime.mjs services/trading-core/dev/white-rabbit/federated-market-data-authority.mjs ./scripts/
 COPY services/trading-core/tsconfig.json ./
 RUN npm run build
 USER node

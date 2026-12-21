@@ -124,6 +124,13 @@ const {
 const {createLocalTradingDatabaseConfig} = await import('../../../../dist/services/trading-core/trading-core/services/trading-core/src/config/TradingDatabaseConfig.js');
 const {createNodePostgresEnvConfig} = await import('../../../../dist/services/trading-core/trading-core/services/trading-core/src/config/PostgresEnvConfig.js');
 const {NodePostgresClient} = await import('../../../../dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/NodePostgresClient.js');
+const m1RuntimeModule=new URL('./wr-hummingbot-runtime.mjs',import.meta.url);
+const {createCandleClient,createHummingbotM1Lifecycle}=await import(existsSync(m1RuntimeModule)
+  ? m1RuntimeModule.href : new URL('../white-rabbit/wr-hummingbot-runtime.mjs',import.meta.url).href);
+const authorityModule=new URL('./federated-market-data-authority.mjs',import.meta.url);
+const {createFederatedMarketDataAuthority}=await import(existsSync(authorityModule)
+  ? authorityModule.href : new URL('../white-rabbit/federated-market-data-authority.mjs',import.meta.url).href);
+const federatedMarketDataAuthority=createFederatedMarketDataAuthority();
 
 const migrations = readdirSync('migrations').filter(x => x.endsWith('.sql')).sort()
   .map(id => ({ id, sql: readFileSync(join('migrations', id), 'utf8') }));
@@ -146,6 +153,24 @@ const strategyPins = new Map([
 const providerRegistry = new ExecutionProviderRegistry();
 providerRegistry.register(provider);
 const paperSessions = new PaperTradingSessionService({ registry: providerRegistry });
+const hummingbotMarketData = new HummingbotHttpMarketDataProvider({
+  client:createCandleClient({authority:federatedMarketDataAuthority}),
+  dependencyBaseline:{condorRevision:'d89e74f2e3e273bea102c64e4977118e6a88084f',
+    apiClientRevision:'dae015a3c513879ed06a55cf2b2c10e5772c0962',apiClientVersion:'v1.5.9',
+    apiServerRevision:'d171a714a709da44f5d0780f72bb323bf1b00617',
+    hummingbotCoreRevision:'3a28e762b8a39cb5d57432e5eed9f50ec30b7425'},
+});
+const m1Lifecycle = createHummingbotM1Lifecycle({
+  provider:hummingbotMarketData,
+  getPositions:async()=>{
+    const rows=await readPositionSnapshots(client);
+    return [...new Set(rows.map(row=>row.market.replaceAll('-','')))];
+  },
+  getCandidates:async()=>qualification.getCandidates(),
+  authority:federatedMarketDataAuthority,
+  onObservation:async rows=>{ latestM1=rows; },
+});
+let latestM1=[];
 let server;
 try {
   const initial = await bootstrap.bootstrap();
@@ -156,8 +181,15 @@ try {
   await provider.connect();
   server = createServer(async (request, response) => {
     const send = (code, payload) => { response.writeHead(code, { 'content-type': 'application/json' }); response.end(`${JSON.stringify(payload)}\n`); };
+    if (process.env.AXODUS_RUNTIME_READONLY === '1' && request.method !== 'GET')
+      return send(405,{error:'READ_ONLY',entryAllowed:false});
     if (await dashboardRoute(request,response)) return;
     if (await qualificationRoute(request,response,send)) return;
+    if (request.method === 'GET' && request.url === '/market-data/m1/status') {
+      response.setHeader('cache-control','no-store');
+      return send(200,{status:m1Lifecycle.status(),provider:hummingbotMarketData.id,
+        observations:latestM1,transportEnabled:false,entryAllowed:false});
+    }
     if (request.method === 'GET' && request.url === '/ready') {
       try {
         await connection.connect();
@@ -368,12 +400,13 @@ try {
     qualificationTimer = setInterval(refresh, 5000);
     qualificationTimer.unref();
   }
+  m1Lifecycle.start();
   process.stdout.write('CORE_DEV_WORKER_READY simulation-only\n');
 } catch (error) {
   await provider.disconnect().catch(() => {});
   await bootstrap.shutdown().catch(() => {});
   throw error;
 }
-const shutdown = async () => { clearInterval(qualificationTimer); server.close(); await provider.disconnect(); await bootstrap.shutdown(); };
+const shutdown = async () => { clearInterval(qualificationTimer); await m1Lifecycle.stop(); server.close(); await provider.disconnect(); await bootstrap.shutdown(); };
 process.once('SIGTERM', shutdown);
 process.once('SIGINT', shutdown);
