@@ -1,18 +1,12 @@
 import { compassEntryGate, compareCandidates } from './compass-paper-gate.mjs';
+import { createDashboardRoutes } from '../dashboard/routes.mjs';
+import {readPositionSnapshots,openPreviewPositionReader} from '../dashboard/positions.mjs';
 import { createServer } from 'node:http';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import {
-  DatabaseConnectionManager, DatabaseHealthService, MigrationRunner,
-  PostgresBootstrapService, PostgresTradingEventRepository,
-  SimulationProvider, RiskGateway,
-  ExecutionProviderRegistry, PaperTradingSessionService, PaperRiskDecisionService, RuntimeLifecycleService,
-} from '../../../../dist/services/trading-core/trading-core/services/trading-core/src/index.js';
-import { createLocalTradingDatabaseConfig } from '../../../../dist/services/trading-core/trading-core/services/trading-core/src/config/TradingDatabaseConfig.js';
-import { createNodePostgresEnvConfig } from '../../../../dist/services/trading-core/trading-core/services/trading-core/src/config/PostgresEnvConfig.js';
-import { NodePostgresClient } from '../../../../dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/NodePostgresClient.js';
+import { existsSync } from 'node:fs';
 
 if (process.env.AXODUS_CORE_DEV_MODE !== 'simulation_only' || process.env.TRADING_ENV !== 'local') {
   throw new Error('CORE_DEV_SIMULATION_ONLY_REQUIRED');
@@ -22,11 +16,120 @@ for (const key of Object.keys(process.env)) {
 }
 
 const compassPilot = process.env.AXODUS_CORE_COMPASS_PAPER === '1';
+// DEV read-only qualification; independent of paper execution and position state.
+const qualificationModule = new URL('./qualified-candidates.mjs', import.meta.url);
+const { createQualifiedCandidateReader } = await import(existsSync(qualificationModule)
+  ? qualificationModule.href : new URL('../white-rabbit/qualified-candidates.mjs', import.meta.url).href);
+const m15Module = new URL('./qualified-m15.mjs', import.meta.url);
+const {createM15CandidateReader} = await import(existsSync(m15Module)
+  ? m15Module.href : new URL('../white-rabbit/qualified-m15.mjs', import.meta.url).href);
+const qualificationEnabled = process.env.AXODUS_WR_QUALIFICATION_READS === '1';
+const qualificationProfile = process.env.AXODUS_WR_QUALIFICATION_PROFILE ?? 'M15';
+if (!['M15','M30'].includes(qualificationProfile)) throw Error('QUALIFICATION_PROFILE_INVALID');
+const qualification = qualificationProfile === 'M15' ? createM15CandidateReader({enabled:qualificationEnabled}) :
+  createQualifiedCandidateReader({
+  enabled: qualificationEnabled,
+  readerPath: process.env.AXODUS_WR_READ_ONCE_PATH,
+});
+let qualificationTimer;
+const qualificationView = `<!doctype html><html lang="en"><meta charset="utf-8">
+<title>Trading Dashboard · White Rabbit</title>
+<style>body{font:15px system-ui;margin:2rem}table{border-collapse:collapse}td,th{padding:.4rem;border-bottom:1px solid #bbb;text-align:left}pre{white-space:pre-wrap}</style>
+<h1>White Rabbit qualification</h1><p>Read only · Entry disabled</p>
+<p id="status">Loading</p><pre id="times"></pre>
+<table><thead><tr><th>Symbol</th><th>Side</th><th>M15</th><th>M5</th><th>Evidence</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+async function refresh(){
+  const status=document.getElementById('status'), times=document.getElementById('times'), rows=document.getElementById('rows');
+  try{
+    const response=await fetch('/qualification',{cache:'no-store'});
+    const data=await response.json();
+    if(!response.ok) throw Error(data.status||'UNAVAILABLE');
+    status.textContent=data.status+' · Entry disabled';
+    times.textContent=JSON.stringify({sentinel:data.sentinel,compass:data.compass,receivedAt:data.receivedAt},null,2);
+    rows.replaceChildren();
+    for(const row of data.rows||[]){const tr=document.createElement('tr');
+      for(const value of [row.symbol,row.side,row.directionM15,row.temperatureM5,row.evidenceStatus]){
+        const td=document.createElement('td');td.textContent=value??'UNKNOWN';tr.append(td);
+      }rows.append(tr);
+    }
+  }catch(error){status.textContent=error.message+' · Entry disabled';times.textContent='';rows.replaceChildren();}
+}
+refresh();setInterval(refresh,5000);
+</script></html>`;
+
+async function qualificationRoute(request,response,send) {
+    if (request.method === 'GET' && request.url === '/qualification') {
+      response.setHeader('cache-control','no-store');
+      try {
+        if (qualificationProfile === 'M15') {
+          await qualification.getCandidates();
+          send(200, await qualification.refresh());
+          return true;
+        }
+        const symbols = await qualification.getCandidates();
+        send(200, { status: qualification.status(), symbols, entryAllowed: false });
+        return true;
+      } catch {
+        send(503, { status: qualification.status(), entryAllowed: false });
+        return true;
+      }
+    }
+    if (request.method === 'GET' && request.url === '/qualification/view') {
+      response.writeHead(200, {'content-type':'text/html; charset=utf-8','cache-control':'no-store',
+        'content-security-policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'"});
+      response.end(qualificationView);
+      return true;
+    }
+  return false;
+}
+
+// Temporary loopback-only validation of the same dashboard routes. No DB or
+// execution initialization. The caller owns the process and its lifetime.
+if (process.argv.includes('--qualification-preview')) {
+  const positionReader=await openPreviewPositionReader();
+  const dashboardRoute=createDashboardRoutes({qualification,getPositions:positionReader?.read});
+  const preview=createServer(async (request,response)=>{
+    const send=(code,payload)=>{response.writeHead(code,{'content-type':'application/json'});
+      response.end(JSON.stringify(payload)+'\n');};
+    if (await dashboardRoute(request,response)) return;
+    if (!await qualificationRoute(request,response,send)) send(404,{error:'NOT_FOUND'});
+  });
+  await new Promise(resolve=>preview.listen(Number(process.env.AXODUS_DASHBOARD_PORT ?? 0),'127.0.0.1',resolve));
+  console.log(JSON.stringify({qualificationPort:preview.address().port}));
+  await new Promise(resolve=>{process.once('SIGTERM',resolve);process.once('SIGINT',resolve);});
+  await new Promise(resolve=>preview.close(resolve));
+  await positionReader?.close();
+  process.exit();
+}
+
+// Read-only entry uses the same reader as GET /qualification, without starting
+// database, execution or market-data components.
+if (process.argv.includes('--qualification-readonly')) {
+  try {
+    const symbols = await qualification.getCandidates();
+    console.log(JSON.stringify({status:qualification.status(),symbols,entryAllowed:false}));
+  } catch {
+    console.log(JSON.stringify({status:qualification.status(),entryAllowed:false}));
+    process.exitCode = 1;
+  }
+  process.exit();
+}
+const {
+  DatabaseConnectionManager, DatabaseHealthService, MigrationRunner,
+  PostgresBootstrapService, PostgresTradingEventRepository,
+  SimulationProvider, RiskGateway, HummingbotHttpMarketDataProvider,
+  ExecutionProviderRegistry, PaperTradingSessionService, PaperRiskDecisionService, RuntimeLifecycleService,
+} = await import('../../../../dist/services/trading-core/trading-core/services/trading-core/src/index.js');
+const {createLocalTradingDatabaseConfig} = await import('../../../../dist/services/trading-core/trading-core/services/trading-core/src/config/TradingDatabaseConfig.js');
+const {createNodePostgresEnvConfig} = await import('../../../../dist/services/trading-core/trading-core/services/trading-core/src/config/PostgresEnvConfig.js');
+const {NodePostgresClient} = await import('../../../../dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/NodePostgresClient.js');
 
 const migrations = readdirSync('migrations').filter(x => x.endsWith('.sql')).sort()
   .map(id => ({ id, sql: readFileSync(join('migrations', id), 'utf8') }));
 const runtime = createLocalTradingDatabaseConfig(process.env, migrations);
 const client = await NodePostgresClient.create(createNodePostgresEnvConfig(process.env));
+const dashboardRoute=createDashboardRoutes({qualification,getPositions:()=>readPositionSnapshots(client)});
 const connection = new DatabaseConnectionManager({ client, database: runtime.database });
 const migrationRunner = new MigrationRunner(client);
 const health = new DatabaseHealthService(connection, migrationRunner);
@@ -53,6 +156,8 @@ try {
   await provider.connect();
   server = createServer(async (request, response) => {
     const send = (code, payload) => { response.writeHead(code, { 'content-type': 'application/json' }); response.end(`${JSON.stringify(payload)}\n`); };
+    if (await dashboardRoute(request,response)) return;
+    if (await qualificationRoute(request,response,send)) return;
     if (request.method === 'GET' && request.url === '/ready') {
       try {
         await connection.connect();
@@ -257,12 +362,18 @@ try {
     return send(404, { error: 'NOT_FOUND' });
   });
   server.listen(4319, '127.0.0.1');
+  if (qualificationEnabled && qualificationProfile === 'M15') {
+    const refresh = () => { void qualification.getCandidates().catch(() => {}); };
+    refresh();
+    qualificationTimer = setInterval(refresh, 5000);
+    qualificationTimer.unref();
+  }
   process.stdout.write('CORE_DEV_WORKER_READY simulation-only\n');
 } catch (error) {
   await provider.disconnect().catch(() => {});
   await bootstrap.shutdown().catch(() => {});
   throw error;
 }
-const shutdown = async () => { server.close(); await provider.disconnect(); await bootstrap.shutdown(); };
+const shutdown = async () => { clearInterval(qualificationTimer); server.close(); await provider.disconnect(); await bootstrap.shutdown(); };
 process.once('SIGTERM', shutdown);
 process.once('SIGINT', shutdown);
