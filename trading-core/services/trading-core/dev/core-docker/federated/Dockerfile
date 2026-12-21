@@ -1,6 +1,11 @@
 FROM wp00-canonical-market:locked
 WORKDIR /app
-COPY api/ /app/
+COPY api/config.py api/deps.py api/market_data_app.py ./
+COPY api/models ./models
+COPY api/routers ./routers
+COPY api/services ./services
+COPY api/utils ./utils
+COPY api/database ./database
 COPY hummingbot.whl /tmp/hummingbot.whl
 RUN /opt/conda/envs/wp00/bin/python -c "import zipfile; zipfile.ZipFile('/tmp/hummingbot.whl').extractall('/opt/axodus-core')" && rm /tmp/hummingbot.whl
 ENV PYTHONPATH=/opt/axodus-core:/app PYTHONDONTWRITEBYTECODE=1 AXODUS_FED_M1_TRANSPORT_ENABLED=0
