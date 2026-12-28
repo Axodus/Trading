@@ -40,5 +40,18 @@
     "coreProposalImage": null,
     "isolatedNativeSimulatorImage": null,
     "currentRunPositionsProjection": null
+  },
+  "verifiedArchives": {
+    "node26": {
+      "scope": "CP05_SYNTHETIC_PRODUCER_RUNTIME_AND_CORE_BUILD_BASE",
+      "path": "trading-standalone-docker-prep.Wqux6gBV/base26.tar",
+      "archiveSha256": "1ea35a20931e78842a29373a95e9f514574ede34c8056cbca9d90fba2cff6cf1",
+      "sealSha256": "faf95dbb0e485ce2962114a3859d4a0b5a6cfc51b54a3a0507ac34a0d8618e45",
+      "manifestDigest": "sha256:40168539433ce47c04c4106f8ca42aee6f493cff42c08dede9e1f2ca0398b05b",
+      "configDigest": "sha256:603e13973e56aafc6a3e29d38c8dd8b8f3a7e9abfacdf898bb6b6d6b0f699fa9",
+      "platform": "linux/amd64",
+      "nodeVersion": "26.13.1",
+      "layerCount": 4
+    }
   }
 }

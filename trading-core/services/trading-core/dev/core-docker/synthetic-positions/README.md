@@ -3,7 +3,9 @@
 **HOLD for an integrated run.** The staging command seals the known
 Sentinel/Compass, Trading Core, native Hummingbot and Dashboard inputs. The
 Compose reference contains the two CP05 services with established entrypoints.
-Its `reference-only` profile is disabled by default. The CP05 worker ends at
+Its `reference-only` profile is disabled by default. See the
+[product integration delta](INTEGRATION.md) for the agreement on the missing
+positive path and the offline base archive. The CP05 worker ends at
 the planner by design, including when an eligible variant is found. The
 simulator and the current-run Positions projection have no runnable services
 in this package.
