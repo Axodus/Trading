@@ -68,14 +68,14 @@ describe('Binance native market-data DEV capability', () => {
 
   it('enforces snapshot-to-diff continuity, bounded buffering, resynchronization and trade identity', () => {
     const collector = new BinanceL2Collector(1);
-    collector.ingestDepth(depth(101, 101, 100));
+    collector.ingestDepth(depth(100, 101, 55));
     assert.equal(collector.getState(), 'IDLE');
     assert.deepEqual(collector.bootstrap({ lastUpdateId: 100, bids: [['100', '1']], asks: [['101', '1']] }).map((event) => event.type), ['DEPTH_APPLIED']);
     assert.equal(collector.getState(), 'LIVE');
     assert.equal(collector.getLastUpdateId(), 101);
     assert.equal(collector.ingestTrade({ a: 1, p: '100', q: '1', T: 1, m: false })[0].type, 'TRADE_ACCEPTED');
     assert.equal(collector.ingestTrade({ a: 1, p: '100', q: '1', T: 1, m: false })[0].type, 'TRADE_DUPLICATE');
-    assert.deepEqual(collector.ingestDepth(depth(103, 103, 101)).map((event) => event.type), ['GAP_DETECTED', 'RESYNC_REQUIRED']);
+    assert.deepEqual(collector.ingestDepth(depth(103, 103, 99)).map((event) => event.type), ['GAP_DETECTED', 'RESYNC_REQUIRED']);
     assert.equal(collector.getState(), 'INVALIDATED');
     assert.equal(collector.book().bids.length, 0);
     assert.deepEqual(collector.bootstrap({ lastUpdateId: 200, bids: [['100', '1']], asks: [['101', '1']] }), []);
@@ -112,6 +112,13 @@ describe('Binance native market-data DEV capability', () => {
     assert.equal(events[1].receivedAt, '2026-11-22T14:00:00.000Z');
     publicConnection.close(); marketConnection.close();
     assert.equal(publicSocket.closed && marketSocket.closed, true);
+  });
+
+  it('excludes bookTicker from the L2/trades public subscription when configured', () => {
+    const transport = new BinanceUsdMFuturesPublicWebSocketTransport({ connect: () => new FakeSocket() }, now, false);
+    const connection = transport.connectStreams(['BTCUSDT'], 'PUBLIC', () => {});
+    assert.match(connection.url, /btcusdt@depth@100ms$/);
+    assert.doesNotMatch(connection.url, /bookTicker/);
   });
 
   it('invalidates the book before an explicit public-stream reconnect and resubscription', () => {

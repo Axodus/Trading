@@ -19,7 +19,7 @@ fi
 unit="axodus-binance-md-pilot-${run_id}.service"
 printf -v command '%q ' \
   systemd-run --user --wait --collect --unit="$unit" \
-  --property=RuntimeMaxSec=2100s --property=MemoryMax=1G --property=CPUQuota=200% \
+  --property=RuntimeMaxSec=1920s --property=MemoryMax=1G --property=CPUQuota=200% \
   --property=TasksMax=32 --property=KillMode=control-group --property=TimeoutStopSec=5s \
   --property=SendSIGKILL=yes --property=ProtectSystem=strict --property=ProtectHome=read-only \
   --property=PrivateTmp=yes --property=NoNewPrivileges=yes \
@@ -42,7 +42,7 @@ done
 [[ -f "$RUNNER_JS" ]] || { echo 'built pilot runner is missing' >&2; exit 69; }
 
 exec systemd-run --user --wait --collect --unit="$unit" \
-  --property=RuntimeMaxSec=2100s --property=MemoryMax=1G --property=CPUQuota=200% \
+  --property=RuntimeMaxSec=1920s --property=MemoryMax=1G --property=CPUQuota=200% \
   --property=TasksMax=32 --property=KillMode=control-group --property=TimeoutStopSec=5s \
   --property=SendSIGKILL=yes --property=ProtectSystem=strict --property=ProtectHome=read-only \
   --property=PrivateTmp=yes --property=NoNewPrivileges=yes \

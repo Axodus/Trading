@@ -1,0 +1,11 @@
+**
+!dist/
+!dist/services/
+!dist/services/trading-core/
+!dist/services/trading-core/**
+!trading-core/
+!trading-core/services/
+!trading-core/services/trading-core/
+!trading-core/services/trading-core/runtime/
+!trading-core/services/trading-core/runtime/binance-dev/
+!trading-core/services/trading-core/runtime/binance-dev/**

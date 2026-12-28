@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trading Phase 2 (non-production)",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "task_type": {
+          "enum": [
+            "operational_triage",
+            "market_context"
+          ]
+        },
+        "execution_gate": {
+          "const": "CLOSED_NON_PRODUCTION"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detected_flags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "flag": {
+                "enum": [
+                  "unusable_snapshot_time",
+                  "wide_spread",
+                  "thin_orderbook",
+                  "insufficient_sweep_depth",
+                  "high_slippage",
+                  "concentrated_book",
+                  "overbought_momentum",
+                  "oversold_momentum",
+                  "weak_volume",
+                  "elevated_volatility",
+                  "missing_spread_bps",
+                  "missing_depth_1pct_usd",
+                  "missing_estimated_slippage_bps",
+                  "missing_obi_top5",
+                  "missing_rsi_14",
+                  "missing_volume_ratio",
+                  "missing_volatility_5d_pct"
+                ]
+              },
+              "severity": {
+                "enum": [
+                  "LOW",
+                  "MEDIUM",
+                  "HIGH"
+                ]
+              }
+            },
+            "required": [
+              "flag",
+              "severity"
+            ]
+          }
+        },
+        "operational_assessment": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "regime": {
+              "enum": [
+                "restricted",
+                "caution",
+                "clear_for_review"
+              ]
+            },
+            "suggested_order_type": {
+              "const": "NONE"
+            },
+            "size_adjustment": {
+              "enum": [
+                "ZERO",
+                "NOT_APPLICABLE"
+              ]
+            }
+          },
+          "required": [
+            "regime",
+            "suggested_order_type",
+            "size_adjustment"
+          ]
+        },
+        "risk_gate_status": {
+          "enum": [
+            "PASS",
+            "WARN",
+            "BLOCK"
+          ]
+        }
+      },
+      "required": [
+        "task_type",
+        "execution_gate",
+        "evidence",
+        "detected_flags",
+        "operational_assessment",
+        "risk_gate_status"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "task_type": {
+          "const": "bias_audit"
+        },
+        "execution_gate": {
+          "const": "CLOSED_NON_PRODUCTION"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detected_flaws": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "flaw": {
+                "enum": [
+                  "survivorship_bias",
+                  "look_ahead_bias",
+                  "storytelling_bias",
+                  "overfitting_data_snooping",
+                  "transaction_cost_turnover_ignored",
+                  "outlier_mishandling",
+                  "short_availability_cost"
+                ]
+              },
+              "severity": {
+                "enum": [
+                  "LOW",
+                  "MEDIUM",
+                  "HIGH"
+                ]
+              }
+            },
+            "required": [
+              "flaw",
+              "severity"
+            ]
+          }
+        }
+      },
+      "required": [
+        "task_type",
+        "execution_gate",
+        "evidence",
+        "detected_flaws"
+      ]
+    }
+  ]
+}

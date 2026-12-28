@@ -1,0 +1,3340 @@
+{
+  "version": "IMP-16-R1",
+  "baseReference": "docker.io/library/node@sha256:40168539433ce47c04c4106f8ca42aee6f493cff42c08dede9e1f2ca0398b05b",
+  "contextArchiveSha256": "494b798ab80d64aa1f1de9fb3eba920c371001e1949b19dd855fe32dead8296e",
+  "evaluator": "FIX-14-R1 embedded in candidate operator",
+  "files": [
+    {
+      "path": ".instructions/provisioning/imp-16-r1/AXODUS-TRADING-IMP-16-R1-operator.py",
+      "sha256": "d44c3e6d5d62f70dc22eb3ceed42caa74a67165c212f451afab044c84ae147ed"
+    },
+    {
+      "path": ".instructions/provisioning/imp-16-r1/PROVISIONING.md",
+      "sha256": "5dca9188221a6da4f5bc9c20fa57b1eb67810eace353fc929cc13ff172ebe47c"
+    },
+    {
+      "path": ".instructions/provisioning/imp-16-r1/REQUALIFICATION.md",
+      "sha256": "d5a2e83ec62f5fb10374c5a2be94f53c652de8c443829f75eda49e124cef683c"
+    },
+    {
+      "path": ".instructions/provisioning/imp-16-r1/context/BUILD-CONTEXT.json",
+      "sha256": "cfe4a8fda43174a9a33583c5a80c7ebd7b1e0d5fb8c1733f2d23fbd278510973"
+    },
+    {
+      "path": ".instructions/provisioning/imp-16-r1/context/IMP-16-BUILD-CONTEXT.tar.gz",
+      "sha256": "494b798ab80d64aa1f1de9fb3eba920c371001e1949b19dd855fe32dead8296e"
+    },
+    {
+      "path": ".instructions/provisioning/imp-16-r1/verify_context.py",
+      "sha256": "36a7512be1fda167a916c21cd1c973c32cbc65a424036c577df887b3856c7855"
+    },
+    {
+      "path": ".instructions/runbooks/AXODUS-TRADING-REQUALIFICATION-10-image-check.py",
+      "sha256": "908ca96254f1d4e480e9aa42fafa8656f21fe1cc198138b03561e3a9171e7fc4"
+    },
+    {
+      "path": ".instructions/runbooks/AXODUS-TRADING-REQUALIFICATION-10-operator.py",
+      "sha256": "a8ada18519787c0a9c01dd85e70b13bd3effe59c3d1489a8c652cd38b76279cd"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/access/types.d.ts",
+      "sha256": "7b6f41c3d5e14e509dc5d76aa0310b6e8d5e636421a282bce346bc6514c2b6a4"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/access/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/acs/types.d.ts",
+      "sha256": "a20ea91d7289c54e2ede39a4980fe1a23d327c3fe33655aca608d24a1885b342"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/acs/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/agents/types.d.ts",
+      "sha256": "0ff8f2f317615ab7deafec412bc71e11e6b3386de97461de2bb7ebd4081bdbba"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/agents/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/api/types.d.ts",
+      "sha256": "59a6af7056de67cc5649e0afd7e86e75363364cc3a6b67d9762099b465e4b6e9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/api/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/authority/types.d.ts",
+      "sha256": "b1a0dea5cfd31dd83d7c8c1d3fdb2200596d472f4dd53b860630434f75155c65"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/authority/types.js",
+      "sha256": "08a4a0b01f835cf22e31c6dc03c568e99f6af12f24b66b4edae5c944e821310a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/billing/types.d.ts",
+      "sha256": "476e056ea8bf904336a620c951dd2a702d237ece9468cc2046fc9d8645c7ab84"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/billing/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/compliance/types.d.ts",
+      "sha256": "5e60c279ed7d00822071cc6db997d72af85a5150767d3816a54a5208cc12354d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/compliance/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/events/types.d.ts",
+      "sha256": "060f44c2ff5f57f3bd88c494770b03c6a7b66aeb78a9e35d34975a893e8c9aa2"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/events/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/execution/ExecutionProvider.d.ts",
+      "sha256": "ee48973ab74557e78b61460b2deb131c4ba4fca0f73914acd25583027db5b8a1"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/execution/ExecutionProvider.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/execution/axodus.d.ts",
+      "sha256": "6c08edd31063246ef9cdc48867850ae51a7be24ed0d478a6ee9dc9043c7cbbc4"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/execution/axodus.js",
+      "sha256": "f0f56f5ca7a5b90eee70a74c89d36c5a5390708131956895dc5b0c25c79b18c1"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/execution/economicFeedback.d.ts",
+      "sha256": "01a3d897196a11ff9784c00243c48ee88fbf5fdaa3761035454678c916863a71"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/execution/economicFeedback.js",
+      "sha256": "2944041f56832817a920333ca5e81740e33d19a9a706781c92fd6ab6deedfddc"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/execution/executionBoundary.d.ts",
+      "sha256": "1c6a44312924763b8a4a6b11f9c954a8bf449a516e0199cb5acc798c24df3a7c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/execution/executionBoundary.js",
+      "sha256": "2615ce281d4af921999f43fcc930b1dcff9f6575e47882e2fb9d7d368c7fe07d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/execution/executionLifecycle.d.ts",
+      "sha256": "1ac2026c19d3157a7a849d6829f8949d55bb88308babbd0f69ad83f0459f3c48"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/execution/executionLifecycle.js",
+      "sha256": "0ef2841c5d5eeac0e07036db742fa31840ec222e83b470f2cbe8bd655dabd657"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/execution/lifecycle.d.ts",
+      "sha256": "92675ed6ff3bd61dff91394d45a9beb5ab1c039db859e242a710e2320a280457"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/execution/lifecycle.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/execution/performanceDrift.d.ts",
+      "sha256": "6f674b8468c9aecd942c7f00ad08e918b7e0cc668987792b0393cd6420faae0d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/execution/performanceDrift.js",
+      "sha256": "c0ba80c3db8a90dfb55cfb75966a2239409e375f0ac92fe3626bc06f7ee0bc86"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/execution/types.d.ts",
+      "sha256": "c420156d348cdcddc94462c5553de32c90827f7959496e7176f0571697afd3b8"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/execution/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/federation/types.d.ts",
+      "sha256": "c967b792633b9473cddb3c87421f942c52e6cbd913161a113fdfa3ba9f217059"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/federation/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/foundation/decimal.d.ts",
+      "sha256": "7a09c38025bac68a511a4a79c2861f633cde1341d6b603e5ba270083c25402d7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/foundation/decimal.js",
+      "sha256": "70af472cd2e0e3414922652e30d195dd1134bee156d4a00a5960238978dde72e"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/foundation/validation.d.ts",
+      "sha256": "f0dc561d3c282313fd98cf9db29bfd3f953b5c3a1e2f33dfbc2ea337114cd0bc"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/foundation/validation.js",
+      "sha256": "909fc35562ba6d6e876419266aec31bc4445243ab4a31caaf3e4441517060da5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/governance/preExecution.d.ts",
+      "sha256": "fb3bfe15fc1398b91e0649f70d923a43cb2aa9d300b6319813331e22ec0ca78c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/governance/preExecution.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/governance/strategyOperationalGovernance.d.ts",
+      "sha256": "92b1af08c341e0dd782e4b55c780ab1bd353f88f0d7dcebed01bd81e92e32944"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/governance/strategyOperationalGovernance.js",
+      "sha256": "e3da2089e8781c35a56d6287dc1cd2ab395470f18965ec9b8fa68a30922079bd"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/governance/types.d.ts",
+      "sha256": "cd7a901c1e8cce5c3653b5a14a671905069503c7c8b3e843ca83a2122ed389d9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/governance/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/harness/harnessIntegration.d.ts",
+      "sha256": "fc7748baf9579186fe1094f499c97e73dde5581725e309657aa141a581d9603a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/harness/harnessIntegration.js",
+      "sha256": "e27762128b01979a5d0e8967c0d453caf3103eb00755c7542a1111b6d72240b8"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/index.d.ts",
+      "sha256": "ef38bae4189365ea8224fbb87ab6a2d75e4e9797fa795f5c22097aa1db43c9bb"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/index.js",
+      "sha256": "ef38bae4189365ea8224fbb87ab6a2d75e4e9797fa795f5c22097aa1db43c9bb"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/market-data/MarketDataProvider.d.ts",
+      "sha256": "fd231b78e53c80c8b8888dceabbf7b0d4d24f46391e792bc485e088bd52642a2"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/market-data/MarketDataProvider.js",
+      "sha256": "e659d14eb62f5cf542be44ff6fb4ff084e6b181b8f09b4885244d1d3d228b4f9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/market-data/acquisition.d.ts",
+      "sha256": "92d6995fce06cfdd530ff44e47b52e2d45e292b57f16971591e7afbc9e55f3cd"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/market-data/acquisition.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/market-data/types.d.ts",
+      "sha256": "0fa11b9b139f52fff0542fa6eabc4070d792b24f5f73f37ca9cc97c69bc5df4b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/market-data/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/market/types.d.ts",
+      "sha256": "f7abbbea05a392f5379d38d2a7237ae46677c0e27ccdf8fe210041c615032faa"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/market/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/marketplace/types.d.ts",
+      "sha256": "4b797e466e77d701e658a083613e93de9ad64a59719c442171d9c188b20cc1ea"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/marketplace/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/observability/types.d.ts",
+      "sha256": "c991516ea94dfa773959351e31e12828a37adb8027914f977471e1b3b36134d1"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/observability/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/portfolio/types.d.ts",
+      "sha256": "702a003c9f2eaf758a5c471669ac2f3c5e3451d397a623270dbe4a7831f01e2e"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/portfolio/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/product/types.d.ts",
+      "sha256": "5e357de63ca2cf02c46616566b52f6bf11e1078d739ccbdab69cbadeac45b76a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/product/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/reconciliation/types.d.ts",
+      "sha256": "032a4b031e1e3cc0afc3a65d698e44b3bfab7a0178d24958d9786bdd838f801c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/reconciliation/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/research/types.d.ts",
+      "sha256": "73711049ed1b7a49f27f1caa4581538ede81184b555f3a7f6d1365edf3049f06"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/research/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/risk/types.d.ts",
+      "sha256": "26bffe499df999abc1ba7189f01a530c51b331c9eb06e9160636aaf03770cddd"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/risk/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/runtime/types.d.ts",
+      "sha256": "237ee1a1fec3fffbf0d8f5e49e7746084a416b4550a2aaca918cb8aa7a6c2ad8"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/runtime/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/safety/systemSafety.d.ts",
+      "sha256": "9b2eec0ca12dfea20356dceb28db3431779a13979a461605287a6dcd1aa8bf4d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/safety/systemSafety.js",
+      "sha256": "6059b9cade5c8ab31ae89e046a28decee45b6b262d8578c061827f99252aa9db"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/security/types.d.ts",
+      "sha256": "0972968cd2dcf8371f2a29aa33128bd3c7bf7ef679b5644402dc2c47c795335d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/security/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/shadow/decisionProvider.d.ts",
+      "sha256": "5a795311313095354dd5a904f8d8908f79d452de9cced8cdd86a26f2b371a3dd"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/shadow/decisionProvider.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/shadow/economicBenchmark.d.ts",
+      "sha256": "b6274e9cbe10bdf90acf0e162b0cd54a9d427adcffa92114b69ab73fbb327dc6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/shadow/economicBenchmark.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/strategy/lifecycle.d.ts",
+      "sha256": "199df784e03a6227dde0e4515b7da1db8047b6470abdd5992a8de14ae5ea10e7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/strategy/lifecycle.js",
+      "sha256": "0294c022f7abb0b11b065fa1376e9241aa4d253df8e77ddf0cde47098cbcc5d4"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/strategy/types.d.ts",
+      "sha256": "96d8d51d241c2174c5c047b5418b009491fe38c99e7c2d8b58463372b57d6649"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/strategy/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/telemetry/types.d.ts",
+      "sha256": "ff19b410d31582e25d8df44b9dcf1ace8d38f1299b278b373dfebd372b5c3508"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/telemetry/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/treasury/types.d.ts",
+      "sha256": "c0b81d6362b8faed8d40b0f3ebd93fb62ff3c03d2c207b40951620f0b611804b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/treasury/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/whiterabbit/types.d.ts",
+      "sha256": "19805c5054154cacb9c657de8ef682e86a430403e9ef7617aebedd64c84f294e"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/packages/trading-contracts/src/whiterabbit/types.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/acs/AcsTradingAccessService.d.ts",
+      "sha256": "9299c7783f79136af3d78587d96c1d849f376a2a4bb652908c356ea1e07c4551"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/acs/AcsTradingAccessService.js",
+      "sha256": "58c8539349d6278053826b36e52b8f978f10b8d4cb405d179589c43d720fe80d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/acs/AcsTradingCommandApi.d.ts",
+      "sha256": "32fbefd2c5fc5b23383555c4e8a64e2680ae59cd4d5f802b90fa7aa3445175d0"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/acs/AcsTradingCommandApi.js",
+      "sha256": "97ddc980fa5542fc1ab76dfb0b01b9ed36beee6ab00fd020b46a5d663a638bec"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/acs/RecommendationApprovalService.d.ts",
+      "sha256": "141e027d50013bd2b57a901841de3661afed1e930b834edc77a4d9dce7abfe98"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/acs/RecommendationApprovalService.js",
+      "sha256": "da0199ddd23b2d1e9b0112b812673fc7fef7d041cf12534540ed4509aff6d316"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/acs/RuntimeSupervisionApi.d.ts",
+      "sha256": "9e0a885ed778f6c32ab7dd6276d145daf5a67d98a3d89f034ba9b9554886140b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/acs/RuntimeSupervisionApi.js",
+      "sha256": "29cc2d4bb8e834fb136cf7b6a98541fb7ca5b01a9c9dc10e79d006b9a72a1fb5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/acs/TradingWorkflowRequestService.d.ts",
+      "sha256": "758b73a06ebe66bb42a282f1ced26a73f20b7f76754a55da26cd04bc1c0a2187"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/acs/TradingWorkflowRequestService.js",
+      "sha256": "1c5d14940662db0f0f39b3c6456830e008042e09b87cdf83d1e9f712a765f909"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/admission/ContinuousIntentAdmissionService.d.ts",
+      "sha256": "b89f83c95f6eb181b8f7ab07fdb70155fde4d878177362dbfd3056d3878d985d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/admission/ContinuousIntentAdmissionService.js",
+      "sha256": "85ece67d4efa51bbcff98f085df105da3cd52b4fddb569828903aa9b27eab1f0"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/autonomy/AgentAutonomyPolicy.d.ts",
+      "sha256": "6435e8afbaa9834305a812313e149ce69595deb43d698d7455704325d5e7250d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/autonomy/AgentAutonomyPolicy.js",
+      "sha256": "4455a2ce2c256b4a77de381360f3c9dd23e3babab323fb0b43062ec13bbac290"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/autonomy/AutonomousActionBoundary.d.ts",
+      "sha256": "200c65dc7b04063ba89ccd60719780a199c6589568ebaa692b74f81207a3641d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/autonomy/AutonomousActionBoundary.js",
+      "sha256": "c221a3eaa87bbc161e51146cb8a8b043b91c85b2413a82d4c770bba262881ece"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/autonomy/BacktestGovernancePolicy.d.ts",
+      "sha256": "d9d0030492950e6c669acd69e05c6e2a68d4dfe6a428936ca04891c58c8c288b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/autonomy/BacktestGovernancePolicy.js",
+      "sha256": "47a9d34a0b0a439588442c594c941c3dba3fe683432873ae44abead40aea98a0"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/autonomy/SimulationApprovalPolicy.d.ts",
+      "sha256": "a5dca817f45895a175dcdd0962843731f8187fbc65a7cad15c6ceab0f6f839bf"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/autonomy/SimulationApprovalPolicy.js",
+      "sha256": "3726edbad9f1758214e8d23e9412dd56e32ec14d45f22ed66705e3a7516e5976"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/autonomy/StrategyMutationPolicy.d.ts",
+      "sha256": "089d31300d4225142f9a0e5748cd6e6038e91437cf6337f2e072fd15894d1962"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/autonomy/StrategyMutationPolicy.js",
+      "sha256": "9d0f89f6b60e6a2107ce1f06f36f18ce69ad0304e274b31838a797d1b9a9334d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/autonomy/TrinityAutonomyProfile.d.ts",
+      "sha256": "c0df3fd759a8775117d51bb5fa15d0facc902263e91cd7afc20cdeeacc25b062"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/autonomy/TrinityAutonomyProfile.js",
+      "sha256": "8d517a8cbed2b36562c94c67a568ae5f0c04af63cc76d75f7d211620b10f47f6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/LatencySpikeRecommendationService.d.ts",
+      "sha256": "0f106f6cf16b99560f1a9413744da4b00057c4b949e5e161afb801e2838b89f6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/LatencySpikeRecommendationService.js",
+      "sha256": "dd836c4dd8aeb7b2d6762c4714e7ef7596e2f9497f5a7aec86b609cd25596186"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/MarketIntelligenceService.d.ts",
+      "sha256": "f9c361ca3afe041a0d111959247090af5cc55a18c24d02e235af652807f62864"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/MarketIntelligenceService.js",
+      "sha256": "01c1e0b6e2d9c711830e61bc897b2ffb346929790bc56d15f52b90a4d1a3ad77"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/MarketRegimeDetector.d.ts",
+      "sha256": "db1ad531f2106e64ec703a053290b87932ed4b47ad51a0528c7cc59f44505854"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/MarketRegimeDetector.js",
+      "sha256": "8217e67c6858d922ad1fe591b268ba055d0ade9814b68764c6574bef98ce675b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/ObservabilityRecommendationAuditService.d.ts",
+      "sha256": "ef9e8138720fe8024802cedfa60a58e220f51722f49f084522a4e77e8dc57d9c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/ObservabilityRecommendationAuditService.js",
+      "sha256": "f4f35d0bb16e304ce9b1c6d9f8400832bf75833fad1f6260f8386aab384a7fb1"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/ObservabilityRecommendationTypes.d.ts",
+      "sha256": "bf7012e69e203045eedeea3bcad746d71a5b00df7f4fd6637736273b06b20828"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/ObservabilityRecommendationTypes.js",
+      "sha256": "41772ab8b72840bbce7a5f9c756fcc45f94d7ac161e7206a015b281a6fc2c309"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/ProviderHealthRecommendationService.d.ts",
+      "sha256": "39913ebd4c9670adc978e1f591f5edd2e8d3dfe72179d628860deb8a8af38258"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/ProviderHealthRecommendationService.js",
+      "sha256": "6d9f8c58cbd5179bdfaab092fc1580115fd13bc5f70a9ae54df04557c93631a5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/ProviderQualityScoringService.d.ts",
+      "sha256": "2485984ddd1e57d46bb8d4f30855a154a4976a15918452ee77c7421c1b26022d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/ProviderQualityScoringService.js",
+      "sha256": "50d8fa5af2196e0941626ac658ae23ceb3358105328306f2b04cd759a2774efa"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/RuntimeHealthRecommendationService.d.ts",
+      "sha256": "a1bf2565e40ab228e61aea2c7bbce5501ef3903f6c7347d2b6f025f575049d37"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/RuntimeHealthRecommendationService.js",
+      "sha256": "13dc39c42f80a587ea032155b2a7499447c34d89970dbda9a92bd2c6671d321d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/RuntimeTelemetryIngestionService.d.ts",
+      "sha256": "eedf57258517f330494e136baf2ef67764597d9d69b56f583a0aab5b57a164c4"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/RuntimeTelemetryIngestionService.js",
+      "sha256": "94e8896fc29121a1c2e0c47ae5c91a2c1e3d2caf58104768ad986ba3ef674154"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/SpreadAnalysisService.d.ts",
+      "sha256": "d90db99f40f4c64f2f4feadcf45308efef87b2df91672426f9c80e77bdffe790"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/SpreadAnalysisService.js",
+      "sha256": "03aad57612d537f1ac577f4a719d2714795a9b7ea6ea8b510aeb2c192db0dbad"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/StrategyDegradationAnalyzer.d.ts",
+      "sha256": "937ec694259d02b4724a01643351fefeb5b94af71b0dfae958a97cec30c000f6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/StrategyDegradationAnalyzer.js",
+      "sha256": "c063b8dbd36ff77b5d26b8d32b444929b094478445ddd2871ae650fc14480ff3"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/StrategyHealthRecommendationService.d.ts",
+      "sha256": "c1f84003a7758ffb00851288543fc35432e37ef5aabb15bf55a04ee98cd2dbfe"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/StrategyHealthRecommendationService.js",
+      "sha256": "c6cf7c3d6809c079581e4a145a1bbfc6102d270deffbc85dabd6f1df356dcb34"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/TrinityMarketAnalysisService.d.ts",
+      "sha256": "0f4914cad9e58d873f97a1f98e9231d5baa9b7a2bdc30a744d83436d05813e39"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/TrinityMarketAnalysisService.js",
+      "sha256": "e887bc9c16f93e96e4cdf5fa37be018cc552a33cc94d40f559908ab7a507ff82"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/TrinityObservabilityAdapter.d.ts",
+      "sha256": "5c13565cd3f96ed21c919245b7b7471040b358045f92ef22f286a922cdcd8000"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/TrinityObservabilityAdapter.js",
+      "sha256": "4f13d5a137c3031f76610ac8de7c31dba53b0071fe763d6b554ea1fa8cd48c4a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/TrinityRecommendationApi.d.ts",
+      "sha256": "bd0bcd82ac2569d508be0f273eaff27b21c761c8b11f5ebec262362a07e9a199"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/TrinityRecommendationApi.js",
+      "sha256": "264979fd1992409f6558fe00e66313808b9ff5d0b3bfbba31ae0d40a105581d7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/TrinityRecommendationEngine.d.ts",
+      "sha256": "e50955972021b80d971b6b7a8dc4f60cab8e4b26e01114b9e5cbdda3e8da5aea"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/TrinityRecommendationEngine.js",
+      "sha256": "33ccfeab49c7670e4b37fe088c3247ef55d875fc33d7a609d22129750f182c95"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/TrinityRecommendationEvaluator.d.ts",
+      "sha256": "6d906fe899c2da52e138a8b57531e8c44e22941a4b458fda9e926ad3aec8317b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/TrinityRecommendationEvaluator.js",
+      "sha256": "aa5a5afa88b81ba1222739ecae6b8431eb6153822d43d5fbda9242968479ab3b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/TrinityStrategyOptimizationService.d.ts",
+      "sha256": "4adce8a0b2dc7dfe95250a25ed9264e8b11cb0ed5e0ba01081b2f4558bbb2b60"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/TrinityStrategyOptimizationService.js",
+      "sha256": "e8d901005dde150074f0705572903ffa4dcd236b57c77e4c221a9ecbe0c0f056"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/TrinityTelemetryAnalysisService.d.ts",
+      "sha256": "9eadffaee2babdeba4c9b6b921cef2be86653d8f9cfa6a3ae6296d9d4adc634d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/TrinityTelemetryAnalysisService.js",
+      "sha256": "a2cbd5f4869d1f3abe14e6b2ac5fbb7df3e6a27e9d346d37011057f8663d1497"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/VolatilityAnalysisService.d.ts",
+      "sha256": "2e90f65155afa38da833fa0b6be822454dfb7a8dd3ffd69c831c8b7a957437fb"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/agents/trinity/VolatilityAnalysisService.js",
+      "sha256": "796e40fef18fc5bdccdc7ed0fd799efcfe0b22c3ec62fc92adcc555968ae41da"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/api/TradingActionRequestApi.d.ts",
+      "sha256": "c06c4181edb622c17c6bad54d22e2123f6162e55bdd0a6a1e6af153afbe56fbd"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/api/TradingActionRequestApi.js",
+      "sha256": "79453a5d60daf7f5e7122fe99e25ee4e5f81e201ecb2b0bc0411d16f51e6aa85"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/api/TradingApiGateway.d.ts",
+      "sha256": "f207272ad2faea148242ffb072e7b88c882dd9ed4cf3ea8f4e880cb347bb003e"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/api/TradingApiGateway.js",
+      "sha256": "febc7d9721a6dd159369f31e45bed65d71799afedd2468bf8e6284937ecb3737"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/api/TradingReadApi.d.ts",
+      "sha256": "aea79dbce7aa2528c63dcae0c85b5de156d49f994becc74a8eb6394b056e7d32"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/api/TradingReadApi.js",
+      "sha256": "405cdba3afb85e00b86e405217fe6ec4002304699782c855cb9d891be8d412cd"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/api/TradingRuntimeInspectionApi.d.ts",
+      "sha256": "bd9335067e495afb99a5d9b362bed0942e14252aef42e69d1cf640aa11ccc01b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/api/TradingRuntimeInspectionApi.js",
+      "sha256": "eea91c25ff1c8c818ae2518afc26f759308b1637205016bf64993e87145fd6af"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/api/TradingTelemetryApi.d.ts",
+      "sha256": "49009b1e4a5db0c72ae426ada62c254e0fc8a1ee20e3c3a7522355774f11a872"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/api/TradingTelemetryApi.js",
+      "sha256": "6959bc7a50070854919881a003f37db1d07c0ef7ef764adc8d92ddfa9238e0ec"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/api/observability/ObservabilityAccessGuard.d.ts",
+      "sha256": "0b6cb69d3135fe07006ae4743a6ab6bd6e4fa647c82de6c8ee8ac452e24ad309"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/api/observability/ObservabilityAccessGuard.js",
+      "sha256": "0ccf1925c5ce5df07b06704fac39ffc73c082a56b181a74b0866da76628b6f05"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/api/observability/TenantObservabilityQueryService.d.ts",
+      "sha256": "64a5000e7e4d20e3db3237c1df587454a73299588488a61cbe092853616a6a75"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/api/observability/TenantObservabilityQueryService.js",
+      "sha256": "7102ca03ae8023b3bb8d6e0157805ea161d306d702625ac9951bddb880038b12"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/api/observability/TradingObservabilityApi.d.ts",
+      "sha256": "be91bd9f9730df4a830f895d5ec853bdc2cb7c59495c943925be9df19c0633a9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/api/observability/TradingObservabilityApi.js",
+      "sha256": "2b6607799bd3cda589dd0dd66f7f389e3fad413ed540d7d0cf5d493c25015ff0"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/application/ExecutionIntent.d.ts",
+      "sha256": "c5c80b5d1bec79cc1e6a66969bac3595de97a13627e1e8d1b09832e4bbbb2c0c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/application/ExecutionIntent.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/application/ExecutionOrchestrator.d.ts",
+      "sha256": "545bf10e11c755f27323bde3abc080ada3b55a8f8b7ccee1c938d8135dae9ef0"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/application/ExecutionOrchestrator.js",
+      "sha256": "15fcdc44370488bcba75c00e068ab748680033344a44c1786457386cc056c9d2"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/cli/commands/health.d.ts",
+      "sha256": "336b47be8278442b6ca4deb70a2960a72615a5acda4f0ffd0594841850b0ccf4"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/cli/commands/health.js",
+      "sha256": "f0f60ffd3d94c00bf5008a53a4ad634080c4b073bbe71a177e3106223e7aa812"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/cli/commands/migrate.d.ts",
+      "sha256": "2a093ab57a10dd4a7e8e862145a590332b2f2e749cef9d34384d2453ab2ac2f7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/cli/commands/migrate.js",
+      "sha256": "61b345ae368714670c0d5556a06c6c9dfdef9722ca749151171755c9661e2662"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/cli/commands/seed-local.d.ts",
+      "sha256": "09c69e7bae5fae7f64fad8ecb0344a2c996474c3c05c36713769132263f43acd"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/cli/commands/seed-local.js",
+      "sha256": "8c9a34c65d7d366b5796ee538e95c84a38c3f83a50bacbd72233c497e3833a7b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/cli/commands/status.d.ts",
+      "sha256": "34ccfd86afe98dfa8afa92e165443cf4b0b664a50167adc0da66da2bb78a7b7b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/cli/commands/status.js",
+      "sha256": "6e675d225a033004ec1f33b8779f359281b1babcc62d229689e67161aea76968"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/cli/commands/validate.d.ts",
+      "sha256": "589111d1e725ea1ef1533234e12c816f11e0a349d5dbc43e6dbd3c4a1cbd3cf8"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/cli/commands/validate.js",
+      "sha256": "be2976b05c75fb5a76933f69e599e2486ed194eb8a94f6836d02e8a4656f6f5b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/cli/commands/version.d.ts",
+      "sha256": "e327efc74807c67332960215f0e3acc8470815d349c56ff822f61b511611ea4a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/cli/commands/version.js",
+      "sha256": "eedc69ab5f341e96f30983cdd72109b3c89376564e8320ef2269377fdd1426e9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/cli/output/HumanOutput.d.ts",
+      "sha256": "ee08578083f0c471ddf56eaa59f4fa52cbeb7480721438d293ae581e5905ab9f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/cli/output/HumanOutput.js",
+      "sha256": "5a1b48b5558f08ea0b26636b1007200ed3ae6b8e28f34d3444c29c1049f242c6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/cli/output/JsonOutput.d.ts",
+      "sha256": "9ddf96011f6f002c217175c19eab9d83c24bb4f0688f8dc1127270ea9461b98d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/cli/output/JsonOutput.js",
+      "sha256": "da31ef882bde80969507df6d8683687b714a0fe9d178e4ca4c94ae13c1208007"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/cli/trading-db.d.ts",
+      "sha256": "22b85089a69da151a54527b1748ff8bc023f7d619d32a4b6c6dd4c993f765f9b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/cli/trading-db.js",
+      "sha256": "ed994be751d262b8734984b0fcbb9d037d3401867097b658de6f4e669e04ba73"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/compliance/ComplianceGate.d.ts",
+      "sha256": "1d151683223d99c02f318770a0597cef6cc842c48d9f1ea08144d731976520f9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/compliance/ComplianceGate.js",
+      "sha256": "b6a5e024b215d6a2c8a4352177e37a8e351f1f3bf0e03aa198a4ac1d73240afa"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/compliance/DisclosureAcceptanceService.d.ts",
+      "sha256": "61a67931fa9b8ab1a2276540e92a1bf1bb6908687820c41d4859a599553d947a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/compliance/DisclosureAcceptanceService.js",
+      "sha256": "fc48f9cc1de54ab40b63896e49d58474c6ba8fa023b57a5f5fdfba9dd6b2353a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/compliance/DisclosureRequirementEvaluator.d.ts",
+      "sha256": "3802124c610b615c7d5f19358bd97f1c8f0d3ddf9883e65a32bdd9aff5ce35a7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/compliance/DisclosureRequirementEvaluator.js",
+      "sha256": "47709402aecb5a77905a2ce021c584d9ae68e9ca06f433ebfbc40e87fb9ca264"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/compliance/DisclosureVersionService.d.ts",
+      "sha256": "ac8418f3ddb594b97856fcd6c9b3b86e3d3a6a2e1bba49a6330a2664443c92ac"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/compliance/DisclosureVersionService.js",
+      "sha256": "1c63656cafc946255961119fa1634b977d42f2c8c7eccdce93b7f17583bc5d89"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/compliance/RuntimeComplianceValidator.d.ts",
+      "sha256": "f086bccedeac92c11317ec79fd1b5a99f5e367a58fa0f0ba01402a7a5de0d0cc"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/compliance/RuntimeComplianceValidator.js",
+      "sha256": "cb77c491d7b088988e1bdd1dcd42f20ecdd071427b8a8f35a9f00957672ff27c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/config/PostgresEnvConfig.d.ts",
+      "sha256": "561b6ebab1f7b3a6fbca00f474dce95f5464f05566bf88c832df0df09b06724d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/config/PostgresEnvConfig.js",
+      "sha256": "481ea9102efe86ca7140a59795d874bafc903548933eea0aa9ab4885c06ae0ac"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/config/TradingDatabaseConfig.d.ts",
+      "sha256": "9534c9b8e0cd0950ab4528eb17c4a5c15093236d2692df92b8385a101c706623"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/config/TradingDatabaseConfig.js",
+      "sha256": "cf1db181553bb9a190c79fe3e8d3e419c0a5ac5af3d9caa6f3b4a64f0b3ac1c8"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/core/TradingCore.d.ts",
+      "sha256": "6ba373ac5d03012f74ea5b68a1bd4baef6c7f7314825e6d869ddedc7fd8a0c1c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/core/TradingCore.js",
+      "sha256": "79762917f5ab825986d294f04b9c1328b926a540c181d41e5f0c67ff1d8655ff"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/CexExecutionLifecycleService.d.ts",
+      "sha256": "357a62e32e1df833369d6b1a1757bbd1f62a4fd3aa60b7f2147574d8705c6d94"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/CexExecutionLifecycleService.js",
+      "sha256": "510789bf1a984ea55a6e3a2704a4ddb863c927c875c0bfc2afa1094fdce8529b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/DurableCexExecutionLifecycleService.d.ts",
+      "sha256": "2ea3663fa23eb0550f5e8eafabd77bfee69a46a9bf2ab784b17a8a2c4f339a6c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/DurableCexExecutionLifecycleService.js",
+      "sha256": "f913d19773cbf0315884b7936d13276d5dd6f07fc73cd1afa90febdd0b1ded00"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/ExecutionProviderRegistry.d.ts",
+      "sha256": "8173a101b68466f64db7ae4c739b508593afae9d4c0fb1e8887881e5f57dce7a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/ExecutionProviderRegistry.js",
+      "sha256": "965a67655a2ab33b4b7b268123a7c6a7aeb2245aae85916d286d248a44527f58"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/ExecutionBoundaryErrors.d.ts",
+      "sha256": "37f18c8a37adb6a1f85ef57667734c658da90cd5b094da759a21d1936f64c588"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/ExecutionBoundaryErrors.js",
+      "sha256": "393f5a571d9631573b440e9e0bb5684084b07c1cdfb3ee442909e7c1330282ad"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/ExecutionBoundaryService.d.ts",
+      "sha256": "a653b2f94f3c6c2a3966e0aac3423f69b803af5e95891c062ebdb518a0b04626"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/ExecutionBoundaryService.js",
+      "sha256": "66a9f50e21ef5d4e089e6ba103b47d35b1f34798fc60ecbea4da3fee5a78545b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/ExecutionBoundaryTypes.d.ts",
+      "sha256": "d59b2d8d6f82444475ef980b26a438456ec7a1403ae4c57f2303ae1c0bf1f494"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/ExecutionBoundaryTypes.js",
+      "sha256": "29d4080b22c5fa4d068710b968d72d60ab2fec08a0ad4a1c40bbfce03c5b2723"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/ExecutionIntentTranslator.d.ts",
+      "sha256": "e3e8021b4811c5c6a9d889b9a22ee6ec698b0dbc740b1bb0ff5337423bafc485"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/ExecutionIntentTranslator.js",
+      "sha256": "6c9158a16d259a741088683a0c1e7907ad3cf28e6b64d8ddce731ced0dd590b2"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/PostgresExecutionBoundaryRepository.d.ts",
+      "sha256": "9a568968cb42f118859e4a74a2bad1cf71c7b5a593a5fdf38753d895c372380a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/PostgresExecutionBoundaryRepository.js",
+      "sha256": "5282c30f0abf1bfe7304a1d2980a6984ba42e3127a7c6cfb5a34e3c091147f5b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/adapters/CondorDryRunAdapter.d.ts",
+      "sha256": "6f3e400b1b7db178eda7133308551bb46ef28ec1fd14ba03f030da4e1a60be68"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/adapters/CondorDryRunAdapter.js",
+      "sha256": "a51037b40ff85a4fbc8f5b605990a1264b5da5771957c963523ce2562721a28b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/adapters/DryRunExecutionAdapter.d.ts",
+      "sha256": "adaa0178c13ae74a642453eb9190f8a768f285f12191ef7231d2eaf38c009507"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/adapters/DryRunExecutionAdapter.js",
+      "sha256": "363a27c90308d143a296d98127931d0c66c61386281543210ce7c494e553292a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/adapters/ExecutionAdapter.d.ts",
+      "sha256": "de48e595ef2f5c1bb6ff8709a962d8a0cfb5957834f6189c048278a9df660322"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/adapters/ExecutionAdapter.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/adapters/ExecutionAdapterConformance.d.ts",
+      "sha256": "b76be476028b0472d85516c686f1bb486d43318f5cd0bc5da0b276433d4fe266"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/adapters/ExecutionAdapterConformance.js",
+      "sha256": "d99c1536b564f2fd6222408cc0ed14f0e9faaaf229100093828dc7a28422c296"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/adapters/HummingbotDryRunAdapter.d.ts",
+      "sha256": "0f3ae05d09430a18f3b8a157f0b8fcbd71548e6b7bf638c2a97d1c7931be1af4"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/boundary/adapters/HummingbotDryRunAdapter.js",
+      "sha256": "5a35ccd5ada5a86721bb9471cd39ea00ba9657265440b848b71c9f8178bf9d80"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/continuous/ContinuousExecutionRuntime.d.ts",
+      "sha256": "cf247d6046c2dc4b7b7e12bd2feb18848f4f11c4d1636ceefcbedaa31ab2f07a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/continuous/ContinuousExecutionRuntime.js",
+      "sha256": "9dc90634680c0310a5dfe3949d22d3b46a05738626ab9214c6b907fb9218991d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/continuous/ContinuousKillSwitch.d.ts",
+      "sha256": "965a9ef554b5b79ddbe64c0af87df53b4fbf272bfdf792b8677911163143b16c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/continuous/ContinuousKillSwitch.js",
+      "sha256": "2e5e2d39b8f10f3b809db0a29463ab5e68cd395f3abc6139a5242d76aee5d0bd"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/continuous/ContinuousOrderRecoveryService.d.ts",
+      "sha256": "25320b24b55ad1e4a83f96e0f9efa404128f4819cd24f62df6b70520b9ca0d80"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/continuous/ContinuousOrderRecoveryService.js",
+      "sha256": "9c7e0754829bdc4cecbf733ed84d5eab03f8cb123eec3ab4459596460d00299c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/continuous/ContinuousPositionReconciliationService.d.ts",
+      "sha256": "40a30e011e843adb1c43f7ee6a7c2f9e2b6be75e80a2112dd423368c156b3ace"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/continuous/ContinuousPositionReconciliationService.js",
+      "sha256": "2e480c6274544fa51cbde6e1ee89f313de44d07274a00e3e466eac6f4fcddc0d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/continuous/ContinuousRiskEnvelopeService.d.ts",
+      "sha256": "07d802d750345c3a362cca553ed2c8e0b8133e4d77a8a81179dd98e4fd110264"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/continuous/ContinuousRiskEnvelopeService.js",
+      "sha256": "e2c0bbcd9aeccb9a276ee7fc6eb28d6a0159cdc81cf7b9ee1629d690fd9c3db5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/drift/DriftDetectionAuthority.d.ts",
+      "sha256": "9870c6c7c318c07f84a566512501b9fc6aaea289f9deb65793e5fb624432c901"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/drift/DriftDetectionAuthority.js",
+      "sha256": "96216871d6a91883ffaf58ccdfcf94bf12d878d3a1bb6882afa88287bf2c2f10"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/drift/PerformanceDriftErrors.d.ts",
+      "sha256": "88a005dcfd1da6526d27d5d3b67e90f8351e2f0aafcbddbc46a49fcf13015d08"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/drift/PerformanceDriftErrors.js",
+      "sha256": "0042295abc22abc199499cba65962517ef92e2e06666832b1f6e35a337de093f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/drift/PerformanceEvaluationAuthority.d.ts",
+      "sha256": "c70399769c848c4f8d689f7d4687f0f0ff68938a880b3b43bd2a7edc133a6511"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/drift/PerformanceEvaluationAuthority.js",
+      "sha256": "155f41979699326fc4ac242bc7f44395203cb4ec60a60a5f849f8546db520ae3"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/drift/PostgresPerformanceDriftRepository.d.ts",
+      "sha256": "7e21237d40347d3ac1e053082db4205081b97bb504418ce56e9f4cf5c222ca36"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/drift/PostgresPerformanceDriftRepository.js",
+      "sha256": "ca42aefdb5bf91f12304c474aa062bf070975006504982c075fee63aacc6ba52"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/drift/RevalidationRequestAuthority.d.ts",
+      "sha256": "5fb8051c349a51786e3c01f6b95eead02db75a11cad8faf4d1404832f7471bac"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/drift/RevalidationRequestAuthority.js",
+      "sha256": "c53bf8091563b2fa7240de553bbbe71731d3faff09ed0dbf8cf311900c4c57a5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/feedback/EconomicFeedbackErrors.d.ts",
+      "sha256": "4d43522744c9f3eb0c8ebf6f0cb99c574977986581d3f13de7c398a6838202b9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/feedback/EconomicFeedbackErrors.js",
+      "sha256": "770ea1f78693591a9a9ff2755b40b05baa37e81076dc608df438f3b3d27a582f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/feedback/ExecutionDiagnosticsAuthority.d.ts",
+      "sha256": "db8c6f7866c2441a16e99617e062186b11992ba433771b73234a3c01871f89f7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/feedback/ExecutionDiagnosticsAuthority.js",
+      "sha256": "6cae126bce0c05dd624837c6ebf9d8be6f1c6f7c1c2690f36a67ce8b804bfbdb"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/feedback/PnLAttributionAuthority.d.ts",
+      "sha256": "a7b06ac4022bfdaa2a48b0539891ec34d07c79b9d2b5a056b8f9ca70122df60e"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/feedback/PnLAttributionAuthority.js",
+      "sha256": "8dd966d09c7255407bd8fd0822d1e1eb78271e2f835269d2d04c6acee0951914"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/feedback/PositionAccountingService.d.ts",
+      "sha256": "7ed29ebec30f6ac73419940f9eb117e67f0de7aa2204122f67ea96b8c057e5f7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/feedback/PositionAccountingService.js",
+      "sha256": "24fe44d88069e6df482615885678baf287bfc4698a12552301a97c1182d3a2e7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/feedback/PostgresEconomicAttributionRepository.d.ts",
+      "sha256": "df22dc3c3202ba5ce610fe08bc8de2f592ba7f21fd1147309bef436afed0f12b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/feedback/PostgresEconomicAttributionRepository.js",
+      "sha256": "33625e7f28eabce4dfc7719d941492218936c10f85ef729dc63ba3449265458a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/feedback/TradingFeedbackService.d.ts",
+      "sha256": "db76ed9122bdd758a7504dee197791dba1edb6cd9ebd46d049cf7b34890631d7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/feedback/TradingFeedbackService.js",
+      "sha256": "c82add817d601410e95d1edc30a962e1d344fd1a4f00860246cf02222d0a8b2a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/feedback/TradingPerformanceAggregator.d.ts",
+      "sha256": "99acc93a4311c9f5cb7adcbbc7e232a9c0c8308fcf95f26648864d173e7c8605"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/feedback/TradingPerformanceAggregator.js",
+      "sha256": "2506ef0523a2fd6298733559d38ed60cb0aa2328919b641b48d33f09309b7f8d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/lifecycle/ControlledExecutionService.d.ts",
+      "sha256": "e6b7f4b81565c70e87c1bd0d0a762de770e9e2715a4977a14fffd8316d01853d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/lifecycle/ControlledExecutionService.js",
+      "sha256": "6188e4e471d6e4dc49aab280384e4bdf79feab89b226258aa8dfb4d5ffb640ba"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/lifecycle/ExecutionControlAuthority.d.ts",
+      "sha256": "a0006e05822781b35a10faf7578bf95ca770cd77be1ba72d9bf20f73ae60e819"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/lifecycle/ExecutionControlAuthority.js",
+      "sha256": "aed81bb899dc5fdc12e09eef67750b2c5e7a6a261fcbf062ffa5270d22b8997d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/lifecycle/ExecutionLifecycleErrors.d.ts",
+      "sha256": "8b0a17ec3fd79a1a1d3e8f14c8e2480f0c54d6ddb6d50ffe0cefbf2700b8c4ae"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/lifecycle/ExecutionLifecycleErrors.js",
+      "sha256": "a93fa9e7d7d901d5d7fa0ea7e63243cb5e3c4ed592838d77585d8e87d1be0190"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/lifecycle/ExecutionLifecycleTypes.d.ts",
+      "sha256": "8619ce7ab57cf285848344c2f2a4607968f4c59207fc4a6c51d9e646890a5487"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/lifecycle/ExecutionLifecycleTypes.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/lifecycle/PostgresExecutionLifecycleRepository.d.ts",
+      "sha256": "714f89bd72e99c90845314620a649daa0519b3beb65fd05a55afb5cd34f065dc"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/lifecycle/PostgresExecutionLifecycleRepository.js",
+      "sha256": "dba3571fcc362152743e08bfc4baa0bb71afcc229496d182dabddfab1affe071"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/lifecycle/ReconciliationAuthority.d.ts",
+      "sha256": "2df4708e056475ac6b8914414facf1e42a065c4b6265d62a1dd50071ae120335"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/lifecycle/ReconciliationAuthority.js",
+      "sha256": "0faf1451e07479953601bae640af99b3d9189893af1d1de23f371ed09ffc041f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/lifecycle/adapters/BinanceTestnetControlledLifecycleAdapter.d.ts",
+      "sha256": "84598a9c7c0323386d4b87ea9364ba73d60cd8a6c8b4bdd18a0d13477bfd047a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/lifecycle/adapters/BinanceTestnetControlledLifecycleAdapter.js",
+      "sha256": "e317457d3825c5331a7e014cac9ed34cf61891eacd82121373612fdf7b2dbb5c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/lifecycle/adapters/ControlledLifecycleAdapter.d.ts",
+      "sha256": "eb252611d82798a1b447e6e5a78aae2a8f30041e514d37693923b748e7041327"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/lifecycle/adapters/ControlledLifecycleAdapter.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/lifecycle/adapters/SimulatedControlledLifecycleAdapter.d.ts",
+      "sha256": "f7f0d95af89461ffc757ed55c04c505466c789b6e4a6247a559c6667f7571e17"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/lifecycle/adapters/SimulatedControlledLifecycleAdapter.js",
+      "sha256": "b3ee413b0466c2e80b1aa643f08ec22328c79eb4999b3bce86dfcc7bcca041b1"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/binance/ContinuousBinanceTestnetProvider.d.ts",
+      "sha256": "59268e283a59358ce731e7e28f372ff1d9cfd08179a666f24eac78fc98b56b7f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/binance/ContinuousBinanceTestnetProvider.js",
+      "sha256": "80b0c24dfa2d219c93f6c02d760bb2a1c64c0b509768ab9a59ea13b7c70aa668"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/hummingbot/HummingbotConfigMapper.d.ts",
+      "sha256": "1cc71952d27aef9b1ca98a8d85a356a1b2062ccdceb17f27328732b413f65187"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/hummingbot/HummingbotConfigMapper.js",
+      "sha256": "6cb1480e15c934ef454084bb871705542125e63fea5dc12f27fe39bfd5471a43"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/hummingbot/HummingbotDependencyBaseline.d.ts",
+      "sha256": "327d091226ce41dbd0e7f8b4a7a3899361596758546630826c0478d0717a636e"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/hummingbot/HummingbotDependencyBaseline.js",
+      "sha256": "69d506e350441bef3ff3849934bc6ec7998ec133c8416b30e40c97675ae2794b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/hummingbot/HummingbotHealthService.d.ts",
+      "sha256": "7e50c479a40a676a778fd6320d08b186771508f4537e1bd6311d1dafbb0e5866"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/hummingbot/HummingbotHealthService.js",
+      "sha256": "dd1da4b3d624811c7ea3ad5c01a0a6be8363791cb910cf9467840e28c5664bba"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/hummingbot/HummingbotHttpExecutionProvider.d.ts",
+      "sha256": "b28a0d6de293458465d286c81bbc35e9a6662e7cb51a62f598a8486a3686519b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/hummingbot/HummingbotHttpExecutionProvider.js",
+      "sha256": "4d4a830ce7393e5908e18a60750f95a65038a92f6e9755dfa5310e0d1cdc3509"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/hummingbot/HummingbotProvider.d.ts",
+      "sha256": "35112aba9c775d07aa332c58cba2b15f16892f67cb150335576b879a2da8f58d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/hummingbot/HummingbotProvider.js",
+      "sha256": "59374227278ebc0b10675eb81d97388c77624c2b2ea64d11972762ba7a89066d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/hummingbot/HummingbotRuntime.d.ts",
+      "sha256": "442f687789ab1019597ef645bb030b60e14d2f49566d943facc76ce1b9f8efdc"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/hummingbot/HummingbotRuntime.js",
+      "sha256": "dfa00082e031b7a5803ebf92001c0f377e670ed7baa5aa4cc265083e178bff75"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/hummingbot/HummingbotTelemetryAdapter.d.ts",
+      "sha256": "078774f52c985c4e6a21f9844a420f63d461303018c3f8762f1e22caa880d90f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/hummingbot/HummingbotTelemetryAdapter.js",
+      "sha256": "59427e2c247bd42f92fd055276abe47cc66132f2d15152630618ceb83cd3c2c3"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/simulation/SimulationExecutionEngine.d.ts",
+      "sha256": "33eae039196dd7d605e5b80ff50b37f6811ff1119187d4613e8f42129558c1bd"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/simulation/SimulationExecutionEngine.js",
+      "sha256": "85ceaa6352713ce7af176dfe848176591bd37929eb094599a45e926c2b230dbe"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/simulation/SimulationProvider.d.ts",
+      "sha256": "115a401b8b861fdc5106a86fd3276644de28a39f1e5bc5901e08658f256c360f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/simulation/SimulationProvider.js",
+      "sha256": "200b37396e0444adf02dadda8a6fe1f21ecdb5504500863d48202a009b2d73b2"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/simulation/SimulationRuntime.d.ts",
+      "sha256": "6ca13d3dcb8c2120f5a50b25c38c4daacda548770111f40da1802eacc2435f4d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/execution/providers/simulation/SimulationRuntime.js",
+      "sha256": "29aa79fc2c2e54271d3cd55988bea268f12ffa99374c0440707d6f12d12b5f69"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/external/ExternalMutationTestGuard.d.ts",
+      "sha256": "05f35056964c77ad0841922d67a0371ad79c74b85d6063246c649b2626d6c087"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/external/ExternalMutationTestGuard.js",
+      "sha256": "e385903382adb268eed1396cea0147124a487f8265f8c4cfa847906a087a74cb"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/external/Val04B1AuthenticatedReadHarness.d.ts",
+      "sha256": "2acebb5896de923799d321ebabc3694831feb62a55682bd680150e8573775e20"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/external/Val04B1AuthenticatedReadHarness.js",
+      "sha256": "eef1aa0826a946d77ad05ae22a2d1202a0d6634a97b5ae7ccf5414a6acd56f7b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/external/Val04B2ControlledOrderHarness.d.ts",
+      "sha256": "6ed5fe5e7ff9cc7248e665dee3781f98b02df7f85d190307e5288ff5ff8c12c4"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/external/Val04B2ControlledOrderHarness.js",
+      "sha256": "5550cc7dbda7fbfd1bfe48bc4994c4215876cec845c77df4db9e1d419fd424b5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/external/Val04B2CredentialSource.d.ts",
+      "sha256": "5747c30d119cc8f62bb12c8a467facf8f1a8f3f8b6cdd952c1160487d1a67915"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/external/Val04B2CredentialSource.js",
+      "sha256": "c4c17c5ed92b8486f9e35ca53274985235e828dbd49bea277ca5078968b558eb"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/external/Val04B2LiveTransport.d.ts",
+      "sha256": "9440539bc354064a8409d71dfe75f0ddf12a32ced86cdebb13bf3b8632755bda"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/external/Val04B2LiveTransport.js",
+      "sha256": "ea6e93cbbd91f34b42f69c607b99dfc9501f0f102f64d6dec15ce54a7fbf8d84"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/external/Val04BPreCredentialHarness.d.ts",
+      "sha256": "0a950a50a1ba9f271d9c9356d17cc1ec91257ab01adf529a07be8f0259acd332"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/external/Val04BPreCredentialHarness.js",
+      "sha256": "5d70e652be57077d86cce434a8d4d7e2a8bd52c07eaeb2d9cb70ad4d849be1bd"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/external/Val05ContinuousRunner.d.ts",
+      "sha256": "7903a07469c6c2d290a4c68e0200312a7e0aad530bec5e54e11269503cfff0d6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/external/Val05ContinuousRunner.js",
+      "sha256": "9f0d437c6830d7790a66ca8ffa28433a2bdf33e60761220dc97c8a0f6a7bc64d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/external/val-04b2-live-runner.d.ts",
+      "sha256": "3158437b1cf42dd015e7e016b5b1309502081cce248a7872a0eb2883290c7de1"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/external/val-04b2-live-runner.js",
+      "sha256": "7240790fb0c565d338c37e445caeb19ac3bc8465ac38eaad3e6b3cfc9b4e1323"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/external/val-05-fix01-readonly-reconciliation.d.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/external/val-05-fix01-readonly-reconciliation.js",
+      "sha256": "c031807b0f1084b711fd01dd34f87e4d716817e7ae390058cb6a0ec04b06010d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/governance/ConstitutionalStandingEvaluator.d.ts",
+      "sha256": "cf2d5ea7ea1a39f5000d56255bd26f0a5a9edfe5a5f5c4b59c3e32641f86b5ed"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/governance/ConstitutionalStandingEvaluator.js",
+      "sha256": "ca82eaa5823d001726ddff5af8dd6587b5ec03a443722cf45ebbc8953c233118"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/governance/FederationExecutionEvaluator.d.ts",
+      "sha256": "d2da77b9fb18746357b70c63850ac42fd8f40d9066c7ba5b18672d131d3b1eff"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/governance/FederationExecutionEvaluator.js",
+      "sha256": "e0b80a0ffe42df0712107709aced270b8c3d272d40ad875851c5c605d54719e7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/governance/GovernanceExecutionGuard.d.ts",
+      "sha256": "5868131e4c8650f950bbebd3e8fa3f50f8c943f2706ddbd7ec52645451017807"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/governance/GovernanceExecutionGuard.js",
+      "sha256": "572a88dc970c4a94ea1ab89500281acf856c743e80fe62b0ad0d21d552b9da90"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/governance/TreasuryPolicyEvaluator.d.ts",
+      "sha256": "56130a6290aef2a034453759ea8d803825be91bd02cb14b1cd5cb2746e84a008"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/governance/TreasuryPolicyEvaluator.js",
+      "sha256": "fb9281be829eefb91c49d680a9bd1a62e055bb7198cdc8c7f8105c2c69ee67bc"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/governance/operational/InterventionResolutionAuthority.d.ts",
+      "sha256": "0d78c71f6843736fabe7de6a02f6895f4af63d80b6ac53ae44a1aa97ba3c6d6b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/governance/operational/InterventionResolutionAuthority.js",
+      "sha256": "97594e76d2d176eef8c4778ba4b1d5c6af6e3c40ad840b89f8d1100f736df186"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/governance/operational/PostgresStrategyOperationalGovernanceRepository.d.ts",
+      "sha256": "d00512f2e2be5714054aba5bda02a3da357cde1c6489c21cf2cee98961ea3352"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/governance/operational/PostgresStrategyOperationalGovernanceRepository.js",
+      "sha256": "3d013941a955ec15fcc38a51fa5ddb3bc70ec8875f270388dc9e19aa2ea20cd6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/governance/operational/StrategyOperationalGovernanceAuthority.d.ts",
+      "sha256": "527473ad26f14c8e07f7ff19a999f92c7adc87362b54886c974d4303599646f3"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/governance/operational/StrategyOperationalGovernanceAuthority.js",
+      "sha256": "e48e9b6a5520c3104fc1b417d1945f3351b73e94d76bb137fa09637b0f78ffd3"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/governance/operational/StrategyOperationalGovernanceErrors.d.ts",
+      "sha256": "24732d518ce2517468e18d2b7d561c0abb9d839885bfff9cdffd1eb7faae693c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/governance/operational/StrategyOperationalGovernanceErrors.js",
+      "sha256": "ad9cac152d2f87573ef216c548f70034cbbc60c52bf7097453ed2fcf0e89b22d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/harness/PostgresTradingHarnessRepository.d.ts",
+      "sha256": "09ab10ec0564b8b4803b17495aa3c7583c4dac9a0e1c9df26feb91ca29c1be6d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/harness/PostgresTradingHarnessRepository.js",
+      "sha256": "82cdf3d991de2a86cf7cf4c38cefdcee7cc6e7601a04562468ea0dc56f1127c7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/harness/TradingHarnessCoordinator.d.ts",
+      "sha256": "0ea7452b409c736957a15f0493586b3602bf8c8762d5c1fb48c9c03f0e6a6026"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/harness/TradingHarnessCoordinator.js",
+      "sha256": "a4dbe2b70b815d83383eefffdbb2448555b5df3fa75573413a755e4886a1c21d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/harness/TradingHarnessErrors.d.ts",
+      "sha256": "baf499e51b41436d8a26685bb1f225446d1f98f90e1c5dd6b96e4f04aef94135"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/harness/TradingHarnessErrors.js",
+      "sha256": "5e47da0a2a6423cac88c53cdbf150657d2dce4917cef5e4718d8c1ae55b43b26"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/harness/index.d.ts",
+      "sha256": "eefa61184f98d807bfc6bc423e5bf620dd5ae8050e79b558e7182de0c65a0c32"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/harness/index.js",
+      "sha256": "eefa61184f98d807bfc6bc423e5bf620dd5ae8050e79b558e7182de0c65a0c32"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/health/PostgresStrategyHealthRepository.d.ts",
+      "sha256": "1fe3c6eb48ebc54546439dddeb90f413c1d2d85fcb8acae5b3d728136df49a6e"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/health/PostgresStrategyHealthRepository.js",
+      "sha256": "68f8adbfc691731338177d48773be9b22d24485de0f343a2e3c1aa35988991e9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/health/StrategyHealthAuthority.d.ts",
+      "sha256": "148e57fc343823921b0a4e79c3114dd5cd1ba94f36c79563967af322a2268827"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/health/StrategyHealthAuthority.js",
+      "sha256": "7e6748489a5d244424ed6c1c47cea7e0887d1b2097176c6f972534cfb928dfd1"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/health/StrategyHealthErrors.d.ts",
+      "sha256": "1b03bc1db6e35eea61e0c989309c06d42cb60702d09f6ec4ba3927a84abf3026"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/health/StrategyHealthErrors.js",
+      "sha256": "96277c2e9073bd79458ccc2fd0d3c131ca2ca5369a97f55c31893daa3dc19c13"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/health/StrategyHealthPolicy.d.ts",
+      "sha256": "d9b6b6e8b218cab1e03396aa60a288e312dd09d41ff540f86eda9fd802a3c24c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/health/StrategyHealthPolicy.js",
+      "sha256": "a3177b9e1ae7c3b8c4567dd952f0442f4e1e8b108420d6675216b55aace291ed"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/health/StrategyHealthTypes.d.ts",
+      "sha256": "536f4a9d81e00570dc1a70304e5bfc3cc6127f22a8ef9b47c2294f15c4f1309c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/health/StrategyHealthTypes.js",
+      "sha256": "474be47b780e786749c2bb2e6fd586cfeda9648e1cc108178c11e20a53dd1c30"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/health/StrategyHealthValidator.d.ts",
+      "sha256": "b20737350b0aa68759c71ad939d45fb216dfba1b07a2703702200bac47a97b14"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/health/StrategyHealthValidator.js",
+      "sha256": "791b0e281cee05005759af495988e7d5115128aae28893330c33f8f392350c4f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/health/StrategyOperationalSnapshotService.d.ts",
+      "sha256": "9bad45487d1d9e8f19aa8bcefd08cb99787c2169dce695e2d9b2e61cb2709ca3"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/health/StrategyOperationalSnapshotService.js",
+      "sha256": "0ddd6590803fca198df1c7959e442d2af9e69b7c517b82e770123a51e13f218b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/index.d.ts",
+      "sha256": "be20fa1e35225b1c0ae69d4b68913092db7d218c480aec6d1debb6dab050e32d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/index.js",
+      "sha256": "fa5bb8c9c46148e106a28bdf53acefd495521a255cb88f525b67e8eb807d6ec9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/lifecycle/PostgresStrategyLifecycleRepository.d.ts",
+      "sha256": "5e34ca29a2df5391a906f0b99bcb9736c222c06eeb0760f8a668f3b7e2891677"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/lifecycle/PostgresStrategyLifecycleRepository.js",
+      "sha256": "ddaf494ef289cacd487a9a3d8097defcfaec5fd93270b96c5ee7d22574de0874"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/lifecycle/StrategyLifecycleAuthority.d.ts",
+      "sha256": "062447ab681dc35c3a373392fd40da0efd48635a73a6d415715e96b1a471be07"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/lifecycle/StrategyLifecycleAuthority.js",
+      "sha256": "bcfda5f27333cad44ecfceacb6c9578c2fb77e5d6fa78a69bc3d14382f6d7cc6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/lifecycle/StrategyLifecycleErrors.d.ts",
+      "sha256": "4a763d44bb814299fe7f6e5d14977aa2e7287b5ac096b5f405a0026758cb6419"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/lifecycle/StrategyLifecycleErrors.js",
+      "sha256": "011360b369a3ba228452c74f644f24191bb6b19b950a53804d7b32057d7c173a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/lifecycle/StrategyLifecycleValidator.d.ts",
+      "sha256": "15e31438fdb8fde29ce1a53a01901bdb38998c78f43133557ec8553f35d3733d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/lifecycle/StrategyLifecycleValidator.js",
+      "sha256": "d8b98562a75a8bcc9d801b59adf5e772f3e00e781f60a39b407545aa4a1c4104"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/local/TradingLocalE2eCommand.d.ts",
+      "sha256": "f05b46df2f5838e284ec54e80a17a00211f01a3a9a4cccaaff6ad1ef0d65a1e3"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/local/TradingLocalE2eCommand.js",
+      "sha256": "de6ec5fa223ef10b70166c3fdd859156b6df498520f0df2525b8b285acbf702e"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/CanonicalMarketDatasetService.d.ts",
+      "sha256": "79646e31abb3ae490235f3b474b71cd2f79afcee4a5f9bd2e94c63b2922fcb18"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/CanonicalMarketDatasetService.js",
+      "sha256": "2a24f1f12ae53a873b4cff636a2e4f99882c7772883cb1c52d263b4acadba9d0"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/CryptoHftDataHistoricalAcquisitionProvider.d.ts",
+      "sha256": "712d0d5a24de236923a49f8abdcdfe5a0e26d63e5201f33c827a19ddb69fc5ac"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/CryptoHftDataHistoricalAcquisitionProvider.js",
+      "sha256": "50355f2f6831b355305c32490f3291b167b352920986fff6a73fea7310210f36"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/HistoricalAcquisitionCoordinator.d.ts",
+      "sha256": "32168ae7c60c7003eef07fc02760e3f8e68b366e419c285b2b65002bbac9693c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/HistoricalAcquisitionCoordinator.js",
+      "sha256": "fdf47e89d0eda3b2a8fd8f9913dcd535b513b46cf3763b84751965c73ab3606d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/HistoricalDataRequestResolver.d.ts",
+      "sha256": "aa5fa7d96ea6ae0ca069d86a4bd6f89ff4636e4e23cfa59ac171e7d2fd855259"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/HistoricalDataRequestResolver.js",
+      "sha256": "e71862d4c9c9da8f8aaa477884872057501746d673cd555b1746fcfc7016ae66"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinanceDevRuntimeContract.d.ts",
+      "sha256": "30a3dd79e4f9f26c50ed788b44a98188590b9900856345d5ae070326083545a6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinanceDevRuntimeContract.js",
+      "sha256": "654c72036758ac07db68cbb30780fb7107f8e9efe2bc62d8e5de00331ce124d6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinanceDevSessionLedger.d.ts",
+      "sha256": "85127421a93058077c5bdd7298396e3e7bbc689650db085e32a2cab5b5cb7bd9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinanceDevSessionLedger.js",
+      "sha256": "8058f23f78289b72e090d22f444c1b41d12ee31ace560ef2cfd8300b55aa44ab"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinanceL2Collector.d.ts",
+      "sha256": "4daea0c25cfad99e5f4f51fe477d23cf6376456a3dfd744a1f50b558cca1abae"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinanceL2Collector.js",
+      "sha256": "8b5d3e571f7b1ecf1254bb2cb9282232e426c3c5c8d4baacb202363c5598c2ef"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinanceMarketEventNormalizer.d.ts",
+      "sha256": "5d3a799eb11596e98626afad44e953b94cab24a2fe1d75aefcf188e580232220"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinanceMarketEventNormalizer.js",
+      "sha256": "6cead804d3cafea0b2f3dcbced49780c7904679bac70f4705c4e018ba499b4cb"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinanceNativeHistoricalAcquisitionProvider.d.ts",
+      "sha256": "a54b882fc8ed915e069b2202eb9de85141fcef902043c425a0f83f3081cdc077"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinanceNativeHistoricalAcquisitionProvider.js",
+      "sha256": "1642a1dc9c106353540ac0fabe543484219d1ad9f3a5305f81a7fc6873b6c8e2"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinancePilotArtifactSink.d.ts",
+      "sha256": "ffb2e742ebf695737114efa4954b468bff77c60388489cbc474cd49d0bc674a6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinancePilotArtifactSink.js",
+      "sha256": "218e0c973080add1e6d4674c4859926a3c415d997839d0ca89a5a284971eb20b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinancePilotResourceGuard.d.ts",
+      "sha256": "6de2573c0b4e131a3672f29fa1007f51176465af08db219c544031f652353610"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinancePilotResourceGuard.js",
+      "sha256": "593ad1393649d3c585441efd90bf340285f64b96bfd809f07034104be4b59e79"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinancePublicCollectorSession.d.ts",
+      "sha256": "8e854ed13d2785150cf5e8cf3f2bb1e4dbe724c237ebe7f83d7800ad8c0f17d0"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinancePublicCollectorSession.js",
+      "sha256": "ff84a660b6836c6df941523427bdeb08e441d3f507e4b3b26f245afd358198f6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinancePublicMarketDataPilot.d.ts",
+      "sha256": "f23da79ce58deaf4447ab4cd86eec15fe89ee3d7a0cbcf21dd933a839e1987fd"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinancePublicMarketDataPilot.js",
+      "sha256": "4eeb383b1425a90a3d9530dcb405ca890a8586373bcac82681085d71c2298256"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinanceUniverseScanner.d.ts",
+      "sha256": "1c9262f9f861ff35f2c3dac87c7a65ec6caf3d371c9e362f9487059033f85774"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinanceUniverseScanner.js",
+      "sha256": "1c11a4778ef4ef6dd3b802cc1b689067bc24a3960cd40a68c187658702af28c2"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinanceUsdMFuturesPublicClient.d.ts",
+      "sha256": "f8ca27048883d1464ff02945a716ff211eb65ef8e4bb1753d16c37e54842d4f9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinanceUsdMFuturesPublicClient.js",
+      "sha256": "efe4fcc308c2e2bd3337a07b15e564c515a5bc03cea40c2d2ab5e470086632ef"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinanceUsdMFuturesPublicWebSocketTransport.d.ts",
+      "sha256": "92f9aae39f6a1060fc5f63cb0058801d6b9c13dc25ea34a3fef410f129e1503b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinanceUsdMFuturesPublicWebSocketTransport.js",
+      "sha256": "ca1841c7ac997a2a08612c176e016156d91fc015d56156659d85a3ab27a2be05"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinanceUsdMOfficialContract.d.ts",
+      "sha256": "26d9c70bf3a2d76717f085333c5f657f41fc7522450838d9217e8d8308591537"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/BinanceUsdMOfficialContract.js",
+      "sha256": "fd0d36889af704d3fffb8aab981f7ef0eac2f30a76bf0a62d74696528f552595"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/binance-public-pilot-runner.d.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/binance/binance-public-pilot-runner.js",
+      "sha256": "d6c7f4c3d825dc67554d51fcfc026ea0fb2fd40d992a8ceba4c3e9f442ea00de"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/providers/hummingbot/HummingbotHttpMarketDataProvider.d.ts",
+      "sha256": "f5751bf39b741209537fde2255e94ba0ecc58a4b137a8b563330ab158467e8fa"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market-data/providers/hummingbot/HummingbotHttpMarketDataProvider.js",
+      "sha256": "08699d062907855a2a359199c67fa72eb63c3dd4a2a5664a301e04dab205df39"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market/MarketObservationNormalizer.d.ts",
+      "sha256": "4e40443c60811bd22be2d3a72f115c140102261d2ac98d79983cefd712ed1254"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market/MarketObservationNormalizer.js",
+      "sha256": "797bc90b3989c54633bb4300f7cf885267ab9b6dcca29ae95b8cf2eece9f4372"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market/MarketStateBuilder.d.ts",
+      "sha256": "33de4f43263fdf43be631ae57c5af636da9f17f84fc10eeb2494da50abbad2e9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market/MarketStateBuilder.js",
+      "sha256": "6650fd0f8417cc81982b88fec36c404f482d8285bc5b610443d36ae2d7ef2f4f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market/MarketStateFreshnessPolicy.d.ts",
+      "sha256": "060ac70c0a4c8b079835fa50b3ad788c352dd153e925d26990de6d277abb4532"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/market/MarketStateFreshnessPolicy.js",
+      "sha256": "8bce23098477b430f7a0d9492af1a9c9e5bd61a8f6d2dd7da53aa74dba8fc75e"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/opportunity/OpportunityDiscoveryService.d.ts",
+      "sha256": "402d89ff198586168013aa583efcae77a3a954225cb84ac904c94f84d441b22d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/opportunity/OpportunityDiscoveryService.js",
+      "sha256": "9066f6ef8ab74ba68cdf8c3781a4a93611f2e6bb05e1d3437b9f14eef80de8aa"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/opportunity/OpportunityRankingService.d.ts",
+      "sha256": "bb5b2fe273d2a29e5f2f8472d5faa02adf7f4d13002d7f21a88b65474781dac3"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/opportunity/OpportunityRankingService.js",
+      "sha256": "0668e1f83b402b560dd7434c4cd413d4fe906c1852a7a340e8da28c64c471483"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/portfolio/CapitalAllocationService.d.ts",
+      "sha256": "ee0115fe42798f5844be7b50b8a54039db025777657f749c905ce12bb53c3853"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/portfolio/CapitalAllocationService.js",
+      "sha256": "e1af6c3e8efa27e0d23ce8c6a4212f4478d8115725333e8628db0b00e2b83918"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/portfolio/InMemoryPortfolioProposalDecisionRepository.d.ts",
+      "sha256": "32cf58ebf7443b5a529799c1de079f4b8b97f0ecc7eecce4eae00075a030b767"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/portfolio/InMemoryPortfolioProposalDecisionRepository.js",
+      "sha256": "853f292f120c0647717b89db057ed6f6346b811b9c7590df3626ba0548c5a3cc"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/portfolio/PortfolioAllocationCoordinator.d.ts",
+      "sha256": "0025008a2c2402a411b0a492f85a8e9af2fad7f4023ff9ab2e16be9623d80cab"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/portfolio/PortfolioAllocationCoordinator.js",
+      "sha256": "e3385b43c1a8ea65873268d5d62861f553d658c6a52c1fe0fc0e290a378a3ab5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/portfolio/PortfolioDecisionValidator.d.ts",
+      "sha256": "b7796900ec5d159863e8253a8d5f9eead45d7cd015659be070da5a30a33428a2"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/portfolio/PortfolioDecisionValidator.js",
+      "sha256": "af9c1f73390c68a18753e3026c537ea0112a86a057e93e744bc2330896d9ce38"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/portfolio/PortfolioProposalDecisionRepository.d.ts",
+      "sha256": "3cc3a53fc6db4391bdbfcac725637db19a2f4e9897b3fa6ac333959928e19a6c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/portfolio/PortfolioProposalDecisionRepository.js",
+      "sha256": "e8fe5815771813012570e7681bc0b9cad0571f4dfb338e5161861a6ece48c4be"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/portfolio/PortfolioTypes.d.ts",
+      "sha256": "145b9cdbd9d946a34636406f282f1c46a595e638afcc51cddccee481e36aedd5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/portfolio/PortfolioTypes.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/portfolio/PostgresPortfolioProposalDecisionRepository.d.ts",
+      "sha256": "f61e306b7a8d2497f2b95b29edc96ae194790d54ff3bd5fc130db2013998f3d1"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/portfolio/PostgresPortfolioProposalDecisionRepository.js",
+      "sha256": "6ac9efbdcca5ced4838b0f7b98d48bc8aa4c9a28690c0de99b6584f188a3bb4f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/pre-execution/PostgresPreExecutionAuthorizationRepository.d.ts",
+      "sha256": "713f62a4299dfa0b09d47ae4ec179d1fe0caac0dae46fc0018729c2b890dfb6c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/pre-execution/PostgresPreExecutionAuthorizationRepository.js",
+      "sha256": "a1826dbce64195ac761263fbc639733b1f3bab0c0b123185bbb73b005ec9ca05"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/pre-execution/PreExecutionAuthorizationService.d.ts",
+      "sha256": "2e23217d4c80cab15b1f37f43c05f75f2ea57d0df97b0c3552e186d601696394"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/pre-execution/PreExecutionAuthorizationService.js",
+      "sha256": "99cebf9f9d7a4e96749bedfebf7c8f1f5409c96a3cc1de709d422fc9aa1f5abc"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/pre-execution/PreExecutionAuthorizationValidator.d.ts",
+      "sha256": "68db87e99a59a450b9bbdd3ffcf721127a3d29d623ab362e04b46e6ebc4d7050"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/pre-execution/PreExecutionAuthorizationValidator.js",
+      "sha256": "db5b482a0da1454f98805844add503abfa933e324578bf39b8f9776388a25e5d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/pre-execution/PreExecutionErrors.d.ts",
+      "sha256": "b0c0de5658c3d9bc31eb5bd388ed29bc9a5552b5376ab774c7b85d8645e0db5d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/pre-execution/PreExecutionErrors.js",
+      "sha256": "8efbd1293fa6fe79c79629bd9030af748330ede0029638ee2f818efd993d08aa"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/pre-execution/PreExecutionTypes.d.ts",
+      "sha256": "66748572720ecc4705b234844d969a9258830f0b93b64baab26c1d28830eb8ac"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/pre-execution/PreExecutionTypes.js",
+      "sha256": "d8abd733717478490af73b6ab7d64666740da53366c86f11634d97b04b924312"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/product/EntitlementEvaluator.d.ts",
+      "sha256": "2660bd652fe0a3fb10597f2335db7443c2e54baa87c342d51aff9c3177eb213b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/product/EntitlementEvaluator.js",
+      "sha256": "6a680b7e5ee39f7f0c511f248321c568924754b5c9ae1bf6f1e3f2f00b85f218"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/product/ProductExecutionGate.d.ts",
+      "sha256": "a645eb3afb954be5e9805d35cc185c9806f3503d35fa3456325c49f3321100bd"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/product/ProductExecutionGate.js",
+      "sha256": "4c0bd3d800dff51b7bb660f33a2b90315616699d6488d081a9304ae4050da1e5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/product/RuntimeQuotaEvaluator.d.ts",
+      "sha256": "000d4a60a1784b8bc0f98882abdecbcf86f2fb0edbb4d1ec6e71aa33a5c93589"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/product/RuntimeQuotaEvaluator.js",
+      "sha256": "6a20b2296c4cdf59c1e980ac4fbc753747af3050ceccd31e88c2396e4aa74c43"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/product/StrategyAccessService.d.ts",
+      "sha256": "038c33e8dd69840dff193d5e33344c237c7a0edfde154b38a71d0f14686a94aa"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/product/StrategyAccessService.js",
+      "sha256": "ed78a301659a4b1dfb88081cfc6dc0ae280bbba93e8ae44d4aa754297059e0fb"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/product/TokenGateEvaluator.d.ts",
+      "sha256": "0dcba7e7d39b29d7cc9b958cf2465e3cd3aa088bd3a73130c53b1b56df173b54"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/product/TokenGateEvaluator.js",
+      "sha256": "05d185007b9f8a5c5e6723b35b696d08c7574f59d72725d00db909d478058c96"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/BinanceConditionalProtectionAdapter.d.ts",
+      "sha256": "bd1c660a3448c27147f55d3f6cb0d20d55761ea4f38284cab584a308ac81a7c9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/BinanceConditionalProtectionAdapter.js",
+      "sha256": "30b6795798ce7fd3d98ca07ea1b53aa74a1fd04e7749d246d5b3cf99c72fc827"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/DurablePositionProtectionContracts.d.ts",
+      "sha256": "e89ddbe7e25254a45b5a4a07581bd25ae0489ba0e222941b5eb41b777c9334b9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/DurablePositionProtectionContracts.js",
+      "sha256": "c0ff2a6235fabd4b4d3927be97995d683919ee32dd8f8f3ff432b2a4d51f5f35"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/IndependentSafetySupervisor.d.ts",
+      "sha256": "03211c5e9c5798902db28a4707ef648a3b30e34bd35d970bd5df38596e72be7f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/IndependentSafetySupervisor.js",
+      "sha256": "275e7f58f309ca68ce472d919f3d87893d297327574846545205104584af40fe"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/IndependentSafetySupervisorContracts.d.ts",
+      "sha256": "a52fd38100757fae76a79a02b27338bf14a30182eb63d98d1dec32b3a7c00881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/IndependentSafetySupervisorContracts.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/IndependentSafetySupervisorRunner.d.ts",
+      "sha256": "f73e0ba65121315f67deafe8f31625aef476ad37803824ca0960600b059cffba"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/IndependentSafetySupervisorRunner.js",
+      "sha256": "ad8f9415c13ce03096e61648a18a10e0be4bb488353706d1f9cb0784bba125b0"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/PositionProtectionContracts.d.ts",
+      "sha256": "b21ad79605a825cd3d77467670627a7ba93772bf32a3d055459d905ef03dbba5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/PositionProtectionContracts.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/PositionProtectionRecoveryService.d.ts",
+      "sha256": "2ac787835987a912fcbba380db2d50b13434289fe67ec5a3d97b281f50fbb80b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/PositionProtectionRecoveryService.js",
+      "sha256": "35c74758da4a888d8506ce622547fb347952f024867ca6a4e4ea3e9b5e4d324d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/PositionProtectionService.d.ts",
+      "sha256": "46842ba8c88cacb18b9340a3c8ea9dce3455ac581ee08c556d499466a4e506e7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/PositionProtectionService.js",
+      "sha256": "18da35bf739c54015782c1731c67b76c977dfe837a322aab338cfaf651dca6af"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/PostgresPositionProtectionRepository.d.ts",
+      "sha256": "fb32fdb7c368bacb5332575974136656b6a8d9fd450adb1bde78af7539d8cd27"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/PostgresPositionProtectionRepository.js",
+      "sha256": "f44bad0d7613bf22222c9579128594a25cecdb125780bc646fa426f7d46cc047"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/PostgresTradingSafetyStateRepository.d.ts",
+      "sha256": "67acc286c5079d07256ca341e9e2f810cf84d934507a776ad3ec5f90168d57df"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/protection/PostgresTradingSafetyStateRepository.js",
+      "sha256": "9c0b65dab3664425bd9d2b286dfe88664de0e2bbfb3f16b5b91c704ba8657114"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/OrderReconciliationService.d.ts",
+      "sha256": "890206b38c6780553c516e4e02190dc59be57311f1e7145d082ab494ffdbe903"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/OrderReconciliationService.js",
+      "sha256": "cac6c4cd32dd61fcdd55bf306118cf66f4da9db42f581a2046f726c6dc360f19"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/PositionReconciliationService.d.ts",
+      "sha256": "35ec5a81dcbe87bd5daa2c3145ba5e8dcd8132dd2928fc191f3745f585afb30e"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/PositionReconciliationService.js",
+      "sha256": "8cb9057ac8d8e19ecaa49831ae772a5559089bc484ea35988ced4adcad7c6e45"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ProviderDriftDetector.d.ts",
+      "sha256": "156272b16dc4958bd5d925bf2bc8daebfb754818425911bd12331258611509d9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ProviderDriftDetector.js",
+      "sha256": "67c7faf915c3d6a0aa7d0a225e19e2b00781f1ccaf8ebbd404579fa7276edbf6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ProviderDriftScanService.d.ts",
+      "sha256": "5f7ed59e269d76c5c78071ab7d456a388ae2a867dde8b8960720c9a634734182"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ProviderDriftScanService.js",
+      "sha256": "492c97d3ffedddf2009f251aa63105c643f38db097de77ec5858000b27c9ef71"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ProviderReconciliationService.d.ts",
+      "sha256": "acb7dfba4c7853bc5fecf00446af677543c758a54b553adc9ceba606b6728dd8"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ProviderReconciliationService.js",
+      "sha256": "6a7584d92f9882444a348b4aba97064498b92f50531d90abef52d8ed2185ae8d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationCandidateDiscoveryService.d.ts",
+      "sha256": "abf65adf348578d1361da1fe296ef906b890ec673f02334a79283fe41e48aa17"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationCandidateDiscoveryService.js",
+      "sha256": "a21fdfe2e20cb1cc2d6884cf6270113df6f851034201c69f9db48d0a889d1aab"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationProposalAuditService.d.ts",
+      "sha256": "63df981bb6197ef32935f49e64a4f032ccda64d1e754e6d387a4b755a410a867"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationProposalAuditService.js",
+      "sha256": "e65c4e2a260d7a857e0e2f442cf742414957b7eae981a2848f575977b3303086"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationProposalRepository.d.ts",
+      "sha256": "edf3b4c2edc31ceb48590c9728d60d132d6e2f999eba5077a47f665538c7b044"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationProposalRepository.js",
+      "sha256": "1c72af5bba22db32a69db05435e57731b97426de2fb6a01b78e7f3924bd0bcf6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationProposalReviewService.d.ts",
+      "sha256": "e8574e81a9c98c673da58d55b1a138b8d05a1961030670c9c5d97cbc199d56f5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationProposalReviewService.js",
+      "sha256": "4a40748cfa3594f2f5d8905450c32be07b77e120c1a95a741c5f5a3e4acc5976"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationRemediationAuditService.d.ts",
+      "sha256": "e493083652d2cce03e21f6cce278a992a124e980da82f2baca38dcd99896426c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationRemediationAuditService.js",
+      "sha256": "cb562bacc578874a4fe45327851ec30797565106d9fe1153ad55756914372a4e"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationRemediationEligibilityService.d.ts",
+      "sha256": "acc2e665bd526816d6ab742d25331a46079918b56012dcb1452dd4ef5c476ce1"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationRemediationEligibilityService.js",
+      "sha256": "cb8982da1c1e9a70bb22a8c13192225c23564af567f4d489f7f6f0d852a9798b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationRemediationRequestService.d.ts",
+      "sha256": "c01c7ff700c04b4d7531da0e5508bab209b0ba3229c376f1d622b3d6330b9199"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationRemediationRequestService.js",
+      "sha256": "8fd9fd88a33dcf60f0d89595cc536c114a3765d91d80df3e8ba130bd6beb357f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationRemediationWorkflowRepository.d.ts",
+      "sha256": "95bffcb5e48b2b4b4474bf773cbff86381fe68b1ac1b9fa9b6b81fd879aaa421"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationRemediationWorkflowRepository.js",
+      "sha256": "df41d75c47e04604ff263fc55bc9fc1df0d0f90480ca3c37a9acee4fa8fa8462"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationRemediationWorkflowService.d.ts",
+      "sha256": "104cb8cc02fce243d84a20bbce3cfdd387dc470a3ce10a8895d902db6f742ed6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationRemediationWorkflowService.js",
+      "sha256": "6d35b48e166bb591deab99e02838df88d87fa311a0c571fbcff38660085cc8f9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationReviewPolicy.d.ts",
+      "sha256": "e1ea0ba9c70562c1e5024911f6f279d2ab07d25c1a12322b0c0a62fb6df601e0"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationReviewPolicy.js",
+      "sha256": "a6dd78bbcf2b0aefbe9b12f83fed04813ae164f157e811f6175884666b881e01"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationWorker.d.ts",
+      "sha256": "252b02f44d65331c01d765256f73fd8d6cd73b2afba8fb79906b2f24380a7c16"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationWorker.js",
+      "sha256": "f9a9c1382f2e2d9f87b65505361f8bc02efdcaf8c9d7e5624790f7c852de3aed"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationWorkerAuditService.d.ts",
+      "sha256": "465937c55852a0fe70d0f4fcbc6a921f0767fd2f3c10ca3b9b8247fcc27a82eb"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationWorkerAuditService.js",
+      "sha256": "8a2b2a153f6ff466fb4b98456304e10bab6df94d9d4e19948d7712b9b362bc3f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationWorkerScheduler.d.ts",
+      "sha256": "0fa395db493c83f79072ac8c6cebc10b9d5473b96e06e3fffcb5160f6429f3b5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/ReconciliationWorkerScheduler.js",
+      "sha256": "c065d45ba7f32e8269f718df259af9621715ecc0de468945cd21c4342c82ded6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/RemediationWorkflowPolicy.d.ts",
+      "sha256": "824e42e633711e17ec06e2afa9a7b53611fad5ad1ceb08345e5a40322c8f5262"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/RemediationWorkflowPolicy.js",
+      "sha256": "2bc74eca7f69c91eb1769b28a36a2d6e5801d3d605423bf65e4ab7512dba5c33"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/RuntimeReconciliationService.d.ts",
+      "sha256": "b9c4e56c2a94a0360781200c8e6cf1ce952e4105a66f5302bd723ce0964382a6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/RuntimeReconciliationService.js",
+      "sha256": "38fe49a3d859547839bb9535ba70a9bf0c7e536e91ed9b8789c163f38fd1ec93"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/RuntimeRecoveryRequestRouter.d.ts",
+      "sha256": "44429247d1c04ad81b6a6fbd7c2cad2c69d9f5aaad36a886227824c0a450209c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/RuntimeRecoveryRequestRouter.js",
+      "sha256": "280ef4204fbfd064c31c025de8cb5b0351edc4886806bfac199b641a0bdf8e78"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/RuntimeStaleScanService.d.ts",
+      "sha256": "5e14844131101521292a0011c368cfc3d03c92b367d20ceae2007c2be8d07d74"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/RuntimeStaleScanService.js",
+      "sha256": "43393f2525cedd047572fa82506efab9f34e37fe7694f1f43b2312654b434c57"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/StaleExecutionStateDetector.d.ts",
+      "sha256": "812ed77731e8476ddd704219485c8c70cbf789f180a85208480244406685a3fb"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/reconciliation/StaleExecutionStateDetector.js",
+      "sha256": "b2ade89d738f039680fcd9e05136d7701d8f8b60bb12c949bce15a2f15ce88fc"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/interfaces.d.ts",
+      "sha256": "a8fbcc7b9e2e87e08db7316530c17893b7f5c60dfb8cdb7ab94ddf9fd81be568"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/interfaces.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/DatabaseConnectionManager.d.ts",
+      "sha256": "e150727ffa6d78f0cf9605e82ff5e857b288cd95f7125b96d7a23e8c2bbe9801"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/DatabaseConnectionManager.js",
+      "sha256": "7c8506332396abc4cf24442e9625f22933cf2797cbd88acf8d6f4d710ff6101a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/DatabaseHealthService.d.ts",
+      "sha256": "5d7fc5d2c4ac958b548b79cbb4d3f17a61dfe6989e3225072bfde2b2c8384f21"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/DatabaseHealthService.js",
+      "sha256": "466e8b5f8ca531351db91f7a82341b3394d55f37fe789a41ca2d70767075df47"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/InMemoryPostgresClient.d.ts",
+      "sha256": "123870051138bd7be0cba67f556067d1d32ba8bbd4baa536de0b3392646a782d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/InMemoryPostgresClient.js",
+      "sha256": "36afe48ea3268123ef9c7f1a96ace85243fff28303ca0442bf923366748f1553"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/MigrationRunner.d.ts",
+      "sha256": "8b9b758d6502fdc28c56ece0f4fe6fc95d61c8505369a9ac656d7d65d269ba33"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/MigrationRunner.js",
+      "sha256": "e14267f47a4046c94574890b4b34729885d7096773c253d4caada07b06921a47"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/NodePostgresClient.d.ts",
+      "sha256": "3fbb066a88ebfc3514f256c1f54cff6e9fad38cdceb1e8e0f9237911741cf900"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/NodePostgresClient.js",
+      "sha256": "ba0bb491975b62e6c70e97a134c85c696900866eb7f76f83d8fdfbdefdb2a11c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresBootstrapService.d.ts",
+      "sha256": "1c18a8a8a69d42a86a0998c017c11d1ec11bd27e0256c036caf2ab26fde7e2c4"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresBootstrapService.js",
+      "sha256": "cb8b74d3b21ff56825ba3d817543d44c7807e39b55d015b57e63ad5f08faa8fd"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresClient.d.ts",
+      "sha256": "5dd2a04d3ec2d820e82bd775efc442b093c524938b908a706b543604be042404"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresClient.js",
+      "sha256": "ea1998091c013419165d335149c9345d737dbb24f4b819198382da77e4f936fa"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresConnectionPool.d.ts",
+      "sha256": "d17f3d0999e160ecdb35333d6b9affd93834bc4526e2b598fea494b76942e911"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresConnectionPool.js",
+      "sha256": "c7c854756bbb82c013f8154d7d79a38bf12b090dae72b65a79bb09926ddaa78a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresDurableExecutionRepository.d.ts",
+      "sha256": "34fd1fc08314ec0993f6065df112b0a0e05ab1d0b51722d46d87d45b808af0d8"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresDurableExecutionRepository.js",
+      "sha256": "35b4b67722f90a904840ca737b8aa434fc342736cd67aa6a99288dcc86ad47de"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresErrorMapper.d.ts",
+      "sha256": "e13ea47c1de373bdb2ebc983d8b6c2e075e6e264b54e7edac19f4cb8aa8cb832"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresErrorMapper.js",
+      "sha256": "79e27a36dd4d862baf0a6a770c57366f596b31a7dd8f795bcaaceb38202ad094"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresFillRepository.d.ts",
+      "sha256": "bc89d2b8cd5c4b544b3064d416117b3589fc4b24ad2cac9ab8cf28affcd50e04"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresFillRepository.js",
+      "sha256": "2f7ec96b57e70b2ab6360a4c29f24e3da8ed30f57c1035fa328577ff85d77910"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresOrderRepository.d.ts",
+      "sha256": "0896533775ecaee61f266fa0a4e281e62a23e3a6c9cb3d172fc813c7b6899517"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresOrderRepository.js",
+      "sha256": "dae28116dde38f4755dfcebafd5f60ef91789b9e07017acd2e79aa3c255269ea"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresPortfolioRepository.d.ts",
+      "sha256": "0ec158ddd38c9eaf773ea3a362fa532ca1c8a7d0580d560f1022b33d94e5b325"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresPortfolioRepository.js",
+      "sha256": "f4bed798ef1d571f91f8ede2a88851cac079234c691b36239d9a1d0f7977106c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresPositionRepository.d.ts",
+      "sha256": "1b6a100fd2e4781583301cf8b6a8b66e5afb76276aa2e88d18d025d959f31469"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresPositionRepository.js",
+      "sha256": "e53f36e104db319f6aba1206c34f2652e40206d35bbb59c7d45ea4fe11d70339"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresProviderStateRepository.d.ts",
+      "sha256": "25d07cc547e25d6566cd7083e10a937757665562b0fd2ab58095ab85eac207a7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresProviderStateRepository.js",
+      "sha256": "0a3516ef6a638385438ae0665e036cf660ef89eb1eb2fa14dd5d000b6cf5b16b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresRepositoryReadinessCheck.d.ts",
+      "sha256": "95859c52015f2d8de42d1f98b170b6e76724fbf363f6ed06e4df4759d8d98873"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresRepositoryReadinessCheck.js",
+      "sha256": "49e34693070a89d0f9ed78d5c510c78addaac026444b2ae7300abe97c3945bfc"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresRuntimeRepository.d.ts",
+      "sha256": "797f554d8af21f04c3424397647c0fc60f028de473c73c48750334660ef0bdbf"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresRuntimeRepository.js",
+      "sha256": "36c0613f0935c42b601d92b18b84e158b9a085acc35db78546ad6a718a349ed7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresTradingEventRepository.d.ts",
+      "sha256": "d9f6b0d0252e12cda6aadabc417f938d14f9051817d5d081e94a6e146f825579"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/PostgresTradingEventRepository.js",
+      "sha256": "42ecf9a0166af45e7b0308d2aa5b1b5548c9cad16c0148704adf4476eb7850c8"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/TradingDatabaseConfig.d.ts",
+      "sha256": "3d222cb095323c6f96404cb87f738144679b90d19d4c6b5ed1ac62a10cfa1b2d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/repositories/postgres/TradingDatabaseConfig.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/GlobalRiskGateway.d.ts",
+      "sha256": "311d13e0c5919eb29a8739a471831951b171ff9e961410ee08b7d45481be757f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/GlobalRiskGateway.js",
+      "sha256": "ca15988d8ffb9d09cb0475ed2cd9954ebc76a47d36d9ca83c4afe95c2f80cc7d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/RiskAuthorityService.d.ts",
+      "sha256": "5430e498596ff094658f42ba88d78eb4fbf5c5551de97d23a9296e743eac27eb"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/RiskAuthorityService.js",
+      "sha256": "ea3864d37618284e143b06aa80b65c0c5e14a4602ae4b0abecd19b86f8aa738f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/RiskCheckTarget.d.ts",
+      "sha256": "10302318f9b3dea87e246fcd831b0c7eb6731c36748c9042b8f3a44993f42a14"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/RiskCheckTarget.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/RiskDecisionValidator.d.ts",
+      "sha256": "51c6dbf5a7913552de1b9daa117e8cb1e79ed8bffe413201953188504f646a52"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/RiskDecisionValidator.js",
+      "sha256": "73aa2f3b0715fedc8d27734b160756ac62fd98c70ab1ec12880cc98df931c85f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/RiskGateway.d.ts",
+      "sha256": "9e35ef907a128e91d1f4c9b8c7e6b52a96e94a746fba8fbc19e06824a3b16197"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/RiskGateway.js",
+      "sha256": "08e816bc0cfddb3245481e20f21be174d21e5eb6f6b9d5b2e1e0a440398d6dd1"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/RiskTypes.d.ts",
+      "sha256": "f6e2cbca1507de5c578aad311259ca905c3a5b528954f6056b225c9e59b491f2"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/RiskTypes.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/TreasuryRiskGateway.d.ts",
+      "sha256": "f671b73218248cfb723eccc476c40f3109b9e4ecd3d9d2ebd2618c82311914a1"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/TreasuryRiskGateway.js",
+      "sha256": "a0ecf892a1e946b2dcc4aebd9c755dc6933866b7ff943c0bd26495117edb58a3"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/UserRuntimeRiskGateway.d.ts",
+      "sha256": "a67b127a3dcb707b613b46a572fbaf2b39b38fa5d79a3461ef30ec1cf1846fcb"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/UserRuntimeRiskGateway.js",
+      "sha256": "00d7de74eef741b7219d72b548a93c71173fdba846d8ec40ade0a196166c643f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/observability/ObservabilityRiskAuditService.d.ts",
+      "sha256": "2c391d2bafca0e64a04f4c4a5b07ca315d30d2dc3eb67358f322e022a4eedf48"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/observability/ObservabilityRiskAuditService.js",
+      "sha256": "2e4bc6d4ae787ea7519e003ab481eaf81d76d17f1e0354b469be57ff65ac3238"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/observability/ObservabilityRiskDecisionService.d.ts",
+      "sha256": "d6debc6f0213dd7d23a11e3098e43060a33434d200bbeec4177a6de490e74c59"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/observability/ObservabilityRiskDecisionService.js",
+      "sha256": "2873b70a19786996bd88088f558b887ae71939e53846e8030f704dc9c754f55f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/observability/ObservabilityRiskPolicy.d.ts",
+      "sha256": "a8f0173d34496d81cae6a2a2c87778b1a78aed0dec634626981f2a90f71dcf9c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/observability/ObservabilityRiskPolicy.js",
+      "sha256": "57966eac8c248560ac7ca0e1708fb7e7f291d3e499cdfb7e63cc672a6874776b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/observability/ObservabilityRiskSignalFactory.d.ts",
+      "sha256": "99e6afc1507ce40843ed233ba5ae6af64968a15f7e552929c48b317d9cd05dd7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/observability/ObservabilityRiskSignalFactory.js",
+      "sha256": "b2b0a7f13d9229bed811f1a838274fd16436e576b0826c943e443527bb4f560a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/observability/ProviderHealthRiskEvaluator.d.ts",
+      "sha256": "a9fc2ae8c615659102635d9ac825b8b0502557cebe190c9007a58c8488710049"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/observability/ProviderHealthRiskEvaluator.js",
+      "sha256": "7ec2d8a608cb449ed3edcd26efee1f4764252c2cc8bdb8202348ad1524b327f8"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/observability/RuntimeHealthRiskEvaluator.d.ts",
+      "sha256": "d3d4caf10043375570dc07d8f785d6d301dd2a25d941dee61a7d145f5ac054a0"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/observability/RuntimeHealthRiskEvaluator.js",
+      "sha256": "f3a4d6a082ad53b8f40ff8cd5ffa53597d92deab472a84f494123c93a157689d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/observability/StrategyHealthRiskEvaluator.d.ts",
+      "sha256": "2e67931206268b40c7134ec544cf629b8e8cb8784954329237637a4590d486ab"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/observability/StrategyHealthRiskEvaluator.js",
+      "sha256": "6c1dda3b214c47ef688ed53eee3f209a9b6936bdd02ba8364e6d3bb3b7621f6d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/paper/PaperControlledResumePolicy.d.ts",
+      "sha256": "f3dfe0f74b3d347617da40b03fcdc3662de77a54de15ed9cae5424309869fe9e"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/paper/PaperControlledResumePolicy.js",
+      "sha256": "848c4ace016728f4d0aff3610f33d0ee3ebfb12f8b9e78dd0c570222b5d2df08"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/paper/PaperExecutionQualityEvaluator.d.ts",
+      "sha256": "d5e42c57b4c3c36b5db06a02aa497d6668dcf3f3d608e91b9f1744c2c06dfa3d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/paper/PaperExecutionQualityEvaluator.js",
+      "sha256": "4f0e9898230653c62055c441827930a534ae60dae9b4604238d602fe84010a78"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/paper/PaperRiskAuditService.d.ts",
+      "sha256": "e818c8c4314f14482e83963e8ab4980dcd17047aa87f3d01609c4e2569ad2704"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/paper/PaperRiskAuditService.js",
+      "sha256": "f87a752ccabb6438f7e744045b6b30ac0a1f5ec643f07dd7472b5ee4c6179085"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/paper/PaperRiskDecisionService.d.ts",
+      "sha256": "ba2cbe0c2724c6ddb00e27162aad0bfa29a6ef01f9dca565812ba2597754d140"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/paper/PaperRiskDecisionService.js",
+      "sha256": "2b1dc2729e3e2bc02976eeb1aa290bd572e7df69ffcfdac7a79429f013da773a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/paper/PaperSessionHealthEvaluator.d.ts",
+      "sha256": "2990f3084df63e243f7c3a58c9395bdc4c6b863ecc6f21e14b1650ecfa98fe0a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/paper/PaperSessionHealthEvaluator.js",
+      "sha256": "22f79346477b648397b3e14d678d5c39d98b487a7a309e84ab8ede59ad1a1a69"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/paper/PaperSessionRiskSignalService.d.ts",
+      "sha256": "8bbb31e24d2b7300fe3982c3aaeabd79a4818516e5dbe6e03833355332b8e10f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/risk/paper/PaperSessionRiskSignalService.js",
+      "sha256": "87a2377b10d9f7d1263d89f3abb1759efdfd6a9b30f40cc41c0523626b3bfce3"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/RuntimeIsolationPolicy.d.ts",
+      "sha256": "4e50b5285ae5293e07759855306adad32d82237485ef4a7618d16e8250317bd5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/RuntimeIsolationPolicy.js",
+      "sha256": "6c4bb4e53f22160e1dcb07d0a28c7e3b29424e0d45480638f814f0085d9fdb2c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/RuntimeLifecycleCoordinator.d.ts",
+      "sha256": "5a82cbaf69bc9c75a11347c9ab2b3e712df4c525b15cc746b323c68b33a7b789"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/RuntimeLifecycleCoordinator.js",
+      "sha256": "0b39d9751dde13093df78d20995994a6e1ef25095cad8687cfb2590a56afc68a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/RuntimeLifecycleService.d.ts",
+      "sha256": "856be55d5b6c150f38125e7c7f0648a8b987decb997903c294927aa3796b73d9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/RuntimeLifecycleService.js",
+      "sha256": "040c711e30d9d22bd3a4ce0945016e321109a5baab5f3a7563d9d25351efe22f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/RuntimeProvisioningPolicy.d.ts",
+      "sha256": "25ba933a9e92598bd479d605314c77e8f9a6b65678988502ab864e983246ab9c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/RuntimeProvisioningPolicy.js",
+      "sha256": "942328bdd3d5e28649879449e716fce92973aa9145f7963ebb504c9f473b024a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/RuntimeProvisioningService.d.ts",
+      "sha256": "397b7c84efeab21f44e016f369aaf132854a50276856ca75551b378bb1126ddb"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/RuntimeProvisioningService.js",
+      "sha256": "42a1f4f8c365447d2a6a7090cf3bb567fd7c94f8a889beb58d0348825a118c6c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/RuntimeRecoveryService.d.ts",
+      "sha256": "c396657da8d2680d01a5a087ba3f5660722ebb2467ff7b1141c46bbc7d72725b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/RuntimeRecoveryService.js",
+      "sha256": "e99b96d34126e6c9b69e3ff8927a2c779af3f19d25790b27fb8e63d4f4e79a7b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/UserRuntimeProvisioner.d.ts",
+      "sha256": "5db3bd075c5bc754e13a054b882c9fee0c55f8a7f13043cedb97b01fee93b076"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/UserRuntimeProvisioner.js",
+      "sha256": "3542d776dc980d38ca129fb5e606736c3f864814a68e43359b6c2c8cf3682d62"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/paper/PaperConnectorConfigValidator.d.ts",
+      "sha256": "0262998816d17ea9c33e83d980f4effcdd1bf0ef78b12702dda21d4d9bb343b0"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/paper/PaperConnectorConfigValidator.js",
+      "sha256": "04fcfd1356f5d3ea2174fd63d01b898fad9d161ff15b55b66db489c6a54b2f76"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/paper/PaperFillNormalizationService.d.ts",
+      "sha256": "564602ca2876aca091d50e99322f055b2ac3ba3d63f7b6d9088dd4757ad9b10b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/paper/PaperFillNormalizationService.js",
+      "sha256": "e9bd4411a4c0520c6719fa268d8ae70e1d69a0c402ab871c149353f41921fb4b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/paper/PaperOrderIngestionService.d.ts",
+      "sha256": "6891a8974465c447e76a46a54ba151754dadd1f863a57efdc7316da80b0d153a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/paper/PaperOrderIngestionService.js",
+      "sha256": "dc780ef1c596562b5b0620d445ee536df08c7f44644c443061aeff995e1cff23"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/paper/PaperSessionAuditService.d.ts",
+      "sha256": "1a5ee383bd86ac01c1991002e606acd17247961f29714f72194036bb6ca7e09d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/paper/PaperSessionAuditService.js",
+      "sha256": "60e3fe64786c27d9e2b49e9ca9b2052cf20b7e50b16d03b865eefa990fc76328"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/paper/PaperTradingSessionService.d.ts",
+      "sha256": "9085a5acb1379376d5fff5ca0630474d7547229fb7284411176bf02eb89da348"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/runtime/paper/PaperTradingSessionService.js",
+      "sha256": "89bd645c5e3a241a70f8dda740c171ee8a82cc7d7980701eec283db19a23b416"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/safety/KillSwitchCoordinator.d.ts",
+      "sha256": "f5358587c251231f082ff5389c03ec3a843c82e037fde5a329bc91df1a273df6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/safety/KillSwitchCoordinator.js",
+      "sha256": "47015fb9833913dbedb68d5aced0432f059bb3bbc2d42a8e9a40967c091ab5bd"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/safety/PostgresSystemSafetyRepository.d.ts",
+      "sha256": "482429efac309ce72b99e7f9a0ec7de1effaadd022a532259593256ac0d14fb7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/safety/PostgresSystemSafetyRepository.js",
+      "sha256": "7ca5d76ed27f263082dc67bdd0edf05c41bc045b05eb73a8b0b13ba601ddd167"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/safety/SystemRecoveryAuthority.d.ts",
+      "sha256": "f03e3e0a1ef3d00a86fa0508c9aea010a8525e4f5e91e2de611716cf0c328e79"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/safety/SystemRecoveryAuthority.js",
+      "sha256": "645f2c079eec921c2042b6d81d6fa123c3529745ad1dd159cda36286ee1ab8ce"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/safety/SystemSafetyAuthority.d.ts",
+      "sha256": "c9243523363ea891525c18dde28734705a883750ec02f5527ff57f2ad9efaaeb"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/safety/SystemSafetyAuthority.js",
+      "sha256": "5db8578a0b2dc5b03d3691b8f5c7ee8771aac955b630259eb879eff7cbbed277"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/safety/SystemSafetyErrors.d.ts",
+      "sha256": "78504e68f27d4541fba68e3433596820f61594b8aae66b2cd0f88a4fd6c19ed1"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/safety/SystemSafetyErrors.js",
+      "sha256": "11e7f95842cb94761d9659318f902f1397a45230f9bc85d04757a30db311c621"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/safety/index.d.ts",
+      "sha256": "73256b8178a7ea1530ef67e3e1b5ec1a0f447150157d69a06de615e265fedb21"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/safety/index.js",
+      "sha256": "73256b8178a7ea1530ef67e3e1b5ec1a0f447150157d69a06de615e265fedb21"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/CredentialAccessPolicyEvaluator.d.ts",
+      "sha256": "94d7c5cc86ea6a051750db38a9665e30fb223c53ceec98ab5614a64be5e37bfc"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/CredentialAccessPolicyEvaluator.js",
+      "sha256": "27f7fcdb3d2ce18fe58181e5bf211ad4dcd06267fe0976f38c993443c77e6955"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/CredentialGrantLifecycleService.d.ts",
+      "sha256": "ae9bf21129ad7f9d1c39d9ae292dd10f1930166ef6682dd6ade2de85102189e0"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/CredentialGrantLifecycleService.js",
+      "sha256": "f91fedea293fa70d06b3b0a622680b20a7c34f83e7caa55790a5d165d441faaa"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/CredentialLifecycleService.d.ts",
+      "sha256": "325adb0097578d37b212cd482d71015e8bb57701ba32dac2e4c8be6696df8cd6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/CredentialLifecycleService.js",
+      "sha256": "36e71ebc6df4ca264741247d25b2dc92ffa3570c61cbe8d9e6be1e3fb9656cab"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/CredentialVaultAdapter.d.ts",
+      "sha256": "ab1198d7d4089c0f0c2b9e858fb57251f4c4d0967ec5eeb6c8f3c6b66651e471"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/CredentialVaultAdapter.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/CredentialVaultAdapterRegistry.d.ts",
+      "sha256": "1066995d9bd402cb6f34990f985eef928b3f10f6bc6ad042585a5189da96e99b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/CredentialVaultAdapterRegistry.js",
+      "sha256": "7f12433f888c740e34869fc7a81d410783b6dbba2a149ca85aa0fc8b6cb95d48"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/CredentialVaultService.d.ts",
+      "sha256": "d5e9f08c7856683833af2c87a1fe888e7da4b9062abb21058d45e16dded3b6d0"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/CredentialVaultService.js",
+      "sha256": "d7e1db56851ae061996aab4723f0afa1a7705dcbcd9d18da52ff387cd455835d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/InMemoryCredentialVaultRepository.d.ts",
+      "sha256": "0cc8dd1f464a4e2af6e8b923d7e74150fed2fe6ec31a69c5cbac45d387f1bdbd"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/InMemoryCredentialVaultRepository.js",
+      "sha256": "16b19292c0823336402cafadc011196dce68e3b6cf30d837e5196489aa0cdd25"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/MockEncryptedCredentialVaultAdapter.d.ts",
+      "sha256": "7dbbd2a827a67a8a364bad583fba0a7c3a965e1210f5de94f900a744209fbad6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/MockEncryptedCredentialVaultAdapter.js",
+      "sha256": "5592e3381faeda17ad1c0141d8c8597d8f2a1e06cd8e0cec9c798acefa39515f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/RuntimeCredentialBindingService.d.ts",
+      "sha256": "7b151caa38fb0d7033bd115e91daeb825cf193c233aa17231dfdb1595fe5b487"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/RuntimeCredentialBindingService.js",
+      "sha256": "2034d46a5c7a0fa1139dbba02b98e7a52afade0e494ece28427e9894cc22dc72"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/TradingExternalSafetyPreflightPolicy.d.ts",
+      "sha256": "1db2334773762530ccfcdadd27606c42e91248bc3314faab605cb395887e5fc3"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/security/TradingExternalSafetyPreflightPolicy.js",
+      "sha256": "92f07a94b7d2ba68c15bc2176e26723e3b3671f34565489adef3839574582398"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/BenchmarkDatasetManifests.d.ts",
+      "sha256": "c1fadea5218c57e9aafba9acb691a5b9dd7e0764d0f6372b55d880a9c0c22d5e"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/BenchmarkDatasetManifests.js",
+      "sha256": "551026170976600c1def3eca66aa2cef00c71150c8736627fb2f077ab6e93543"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/CanonicalShadowJson.d.ts",
+      "sha256": "2bfdf48a97a4da8be83040d76f2edec68bdbe393de2a8b565f965496498d722b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/CanonicalShadowJson.js",
+      "sha256": "c9427798fd2f15af756b5ff52727854b49dd2b570d0c54f2ac723126e3b0e1f5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/DecisionProvider.d.ts",
+      "sha256": "473d0720330a41a03b8f9738948ff0263abbe2a32c2e08ca73ad8bc1a9011ccf"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/DecisionProvider.js",
+      "sha256": "8b03d48051293bdab0220a6ef690c50381e65b7a0dea6ca4bd17a5706f68e8d0"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/DeterministicMarketComparator.d.ts",
+      "sha256": "9448bcee10b8d48d8b6313f45fc11bf9febfa22eaa92d365e1c7516e2b04743d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/DeterministicMarketComparator.js",
+      "sha256": "b99a2e5fde7a78145e7e6b6490163dfbde7791ad95c5d4d925ba84974ef8a3b4"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/DeterministicMockDecisionProvider.d.ts",
+      "sha256": "4cff2765488227ee23240218b570c78258b28aaec5e3070ea514e5642bd66183"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/DeterministicMockDecisionProvider.js",
+      "sha256": "69b00628c7c57662115e5280afcc6fadbcf9d9af85edc7f8f2b57e880395ba65"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/EconomicBenchmarkHarness.d.ts",
+      "sha256": "dad5664c9b7a0c686df699df17699207e48ede1067cdf0692df57b9d680f493b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/EconomicBenchmarkHarness.js",
+      "sha256": "9d708c20eb9c7d83df1f92674bce61f67a0b5431453bede4ce8204b5ccbfe813"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/HistoricalR3H.d.ts",
+      "sha256": "df3b9f792ec8fa2911d04ae0fce8f11445046b8f3197abe767ac95a167dbc098"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/HistoricalR3H.js",
+      "sha256": "b568384402f28f4ae0ee494b6170a64e077da8294ff15cb9e64f5dd442fde7ae"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/JevDecisionProvider.d.ts",
+      "sha256": "d85da94c3c940d5beea7b5c7b156fd70059102cd6ffc68b883eb7ef1c10f6ebd"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/JevDecisionProvider.js",
+      "sha256": "1ba9d1c01cb2557d62c900f8a74c16f960d545a801b398ff014b85f9986d9a7d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/MarketDerivedOutcome.d.ts",
+      "sha256": "82fde521793bf096ff5d56e8405787ffab7722961cc0a50960831c3a0f3082ac"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/MarketDerivedOutcome.js",
+      "sha256": "de516377c61cc6f9a1bac1cf7a46162146a7c64f948dfde0bbb16b09dd1895a6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/MarketReadingSnapshot.d.ts",
+      "sha256": "0ea7b3f615eec1f5bfe4fb57ee67c4b84445ba5643fe1758ed1cfa8e0cf95f81"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/MarketReadingSnapshot.js",
+      "sha256": "71600c1957eab70009ad0c418d3e128d2978db614584415627a1915291cbb990"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/MockEconomicDecisionProvider.d.ts",
+      "sha256": "857bc7c595cc56feb20b196bdb68243f1fe00e950acf289ba314dca3b0f78fbd"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/MockEconomicDecisionProvider.js",
+      "sha256": "bfc1df1715250a56fd47ed711cab1ba38a83209e0420e87e9586b916d6c09be6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/PaperR3ComparatorAnalysis.d.ts",
+      "sha256": "51f3a8cb4e4a756bacb36cbda1e4d3889b765725df37f16cc6baf2b6036e4424"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/PaperR3ComparatorAnalysis.js",
+      "sha256": "01c845ab10081505af80aa92f125fcc76a62b3a6e136f8627fbf59a57cb4002c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/PaperShadowAnalysis.d.ts",
+      "sha256": "a5b27fcb7785ce881831dc03d8e518980d473b3b41e3f86209006763b2dfcf41"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/PaperShadowAnalysis.js",
+      "sha256": "585a45bf12c1add10815c527abb8b5a015b73a7befdfe26d994f849352a9b4cf"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/PostgresShadowDecisionRepository.d.ts",
+      "sha256": "6af3f4b5057b984ea4e028687372c1d4195d8f96d6d665eb17771ad796ecbc5a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/PostgresShadowDecisionRepository.js",
+      "sha256": "5726ba33a7642af17ad8a03a635ac093e774bf1bb1949107de0758acaf1e5e5d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/ShadowDecisionDispatcher.d.ts",
+      "sha256": "d08c434e0fd262e5d9445848710e198ef7bba8ce87647d2ccd9d51125f4a8585"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/ShadowDecisionDispatcher.js",
+      "sha256": "666c9a56cd5d2634062730ea40c8d22ed728a5281221c945a178ecc008bd48eb"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/ShadowDecisionErrors.d.ts",
+      "sha256": "f190c392263898895a78c5b77619357aea4f4a62ef27fa564b0b713ca3601870"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/ShadowDecisionErrors.js",
+      "sha256": "fe86d17fd632e835ffda36514a19685d46f3408e608074542b005090fc6e4259"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/ShadowDecisionRepository.d.ts",
+      "sha256": "62091d2dbfeb97be433120f62bfdc1ac9f8f6cf5fc3506cc5893784fb814615b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/ShadowDecisionRepository.js",
+      "sha256": "2ba55fe9676870f9ac87f2c2cf44ce97f07f230a4bc79978c9433ae67b0dfdc2"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/ShadowDecisionValidation.d.ts",
+      "sha256": "609af1572ee3bdeec6abd01e32ccd261af632078b0b4fb76837e1375dc07d2d8"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/ShadowDecisionValidation.js",
+      "sha256": "4074e04db33f1141a8a01353b7b81c26f0770397eea75630790e7fc0d1fca4ba"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/ShadowQuestionSets.d.ts",
+      "sha256": "f808f47698c703393adb85508b0d3bde1bc67369d490ff3f2edeb9136a15f3fe"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/ShadowQuestionSets.js",
+      "sha256": "41afecc616fd6e049aaec0359cd049fd2244ef1c96570b4e39a8e56c1612d3e9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/ShadowStateSerializer.d.ts",
+      "sha256": "404d772d6637004c7ea9cc3f30b8d1b65414230c0084e691ce4bccc2e386a734"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/ShadowStateSerializer.js",
+      "sha256": "4409c67f0e7dd156984fbc7141a3b97e32168fc215cacf44fc6d8cef2350c1a6"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/ShadowTradeProposalObserver.d.ts",
+      "sha256": "7c5c709c7be0e29d9196675c8622a0dba7057cf70384a94f08367ecef1540ba1"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/ShadowTradeProposalObserver.js",
+      "sha256": "0284e6032def42dc5159c4b5cb7e8937b9d7d5bf4a6bc280481b0e3d314ce7ac"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/index.d.ts",
+      "sha256": "3e9e378104a956fd333e52670936ce9bdcfb87aeef449edd97e477c8a26b4e52"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/shadow/index.js",
+      "sha256": "3e9e378104a956fd333e52670936ce9bdcfb87aeef449edd97e477c8a26b4e52"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/CorrelationTraceService.d.ts",
+      "sha256": "31d343ccc27fe6d3f23db065a2f589feacd1b5b6c6208c8d59c12a10c622e55a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/CorrelationTraceService.js",
+      "sha256": "985054e8a23d8c49d99db936370673f0c29105a7ad920c59075507f447735348"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/ExecutionStateService.d.ts",
+      "sha256": "5f4f3e1f33a3cb9c2539955708661ab8606d8ac042b2eae69d4f600940888e8c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/ExecutionStateService.js",
+      "sha256": "8cc3327ea925d3f1d1b848a83ad3e36a250b97a4188c899c4934a1d3e430764d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/InMemoryTradingEventRepository.d.ts",
+      "sha256": "5e75b7bd0445707644e03e28da6f2f0a2bf914bc0c3a7a34c7a2b97745eb12b2"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/InMemoryTradingEventRepository.js",
+      "sha256": "60c4a4e91c83643e49503b144242a18a16441aef5403702630b2c3713080ec9c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/PortfolioStateService.d.ts",
+      "sha256": "0f2eb2af247cd3ecf06aabf2465961390b76c051cfcfe5c0ab49af2c97494bc0"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/PortfolioStateService.js",
+      "sha256": "e4f694f21e4c1b941619f3a16e26a680471c46c9509f7db1cc798bdd69c0d78e"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/PositionStateService.d.ts",
+      "sha256": "697c62ce7bb143f7eba6292cc29d9999b1148fbdecb521fb1f803633372453e9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/PositionStateService.js",
+      "sha256": "6d8ba3e3bc32388fd7b98c0f54ac709336b39d0d2a8a02faf92375284594a28f"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/ProviderStateService.d.ts",
+      "sha256": "b2e61f3106393f69162341ff370f9cca451f33871f2c87b5c7c5fd85ee9a1e0e"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/ProviderStateService.js",
+      "sha256": "4dac8ca29a5695ee037a1693c0c57d933eca0c7443c5c653552d242ae6a8c9f1"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/RuntimeStateService.d.ts",
+      "sha256": "5f5c7fae77f5782c913ee716d33322b7b4585c82444b3c996050b79e6fce1247"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/RuntimeStateService.js",
+      "sha256": "0f7c72cfbf4e09f40edef77017aed862e98dedea99e15934bdac417ced04897b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/StateContext.d.ts",
+      "sha256": "2af815f27614f13f0d943d62c07444febdfb88ad3573124cc79bc78f7b0005fa"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/StateContext.js",
+      "sha256": "3d1237cd36457ef41324ab166f411854203e7f75bfcbc33d96a856234d1c28b0"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/StateErrors.d.ts",
+      "sha256": "e9d75cf353c985736ccbea5d151f824b4176246eda962ec27a3b0efb98ee2cf1"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/StateErrors.js",
+      "sha256": "9ffba2e481f2952612d6aaa9c9af0857928fe66fb40963b64c910e3f887d82fa"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/StateTypes.d.ts",
+      "sha256": "b173e7a28d4c347d46e8df936cac0c063d977a47cb42fe85eacffe4a6ab579f5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/StateTypes.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/TradingAuditService.d.ts",
+      "sha256": "358318d55241d48d2d684fb30608117b02a18ec5e8d3788e5911a5ae6d6ff2ab"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/TradingAuditService.js",
+      "sha256": "92a61ff30379e7afb950caf09deefb13f3556bb4f7ac74a2e436f80bef5e45ef"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/TradingEventQueryService.d.ts",
+      "sha256": "284d2b67d8955a2664d51e4e2b510008faa837a073651f512096229ffe6aafce"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/TradingEventQueryService.js",
+      "sha256": "d5c767676cd42e3066c695e0303f8afb5b0f5a46aaa7c28e2bf4f2cf2774dccc"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/TradingStateService.d.ts",
+      "sha256": "6ebb348b859659e52a6769835ee92bd0bfc1eb31ae5a8fabbcbbd8b2f123c3b0"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/state/TradingStateService.js",
+      "sha256": "1df29fdde363477f953b4af5bd3655639bfca2ea27ad8e7f56c4a791495043df"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitActionRequestService.d.ts",
+      "sha256": "cbb9c3fd5eb9d19d93f6c62f1b8ad51553e8f62f5bc678cacdb21bbbd6048314"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitActionRequestService.js",
+      "sha256": "b6cbf4650475b2fc6699798b6a2285c2a2a5d24a810355767128d14b9dc2a356"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitControlledResumeEvaluator.d.ts",
+      "sha256": "341c1b235cc368fb44ee3b52dfb7a30408ad29963b759db62f3b3beb933d2e2d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitControlledResumeEvaluator.js",
+      "sha256": "844ef47f516dabe223092c205cde438c16ef5049aaab0f5c97014fe5e7d9ee9d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitExecutionProfile.d.ts",
+      "sha256": "09eaaab8779f3a058481f5c3482b0a943bfdaf75ed545879895055b72762121e"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitExecutionProfile.js",
+      "sha256": "8db9710dce64a73fb29ebcd7d1adefcb6095ca0a42382e0cb87bbf14ae25617c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitPaperSessionAdapter.d.ts",
+      "sha256": "e023b637737ce9ed21552b91395d67062d76ef6062af4cbe132e79c761093ea1"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitPaperSessionAdapter.js",
+      "sha256": "875ee6e3b693c8bf17a47f5dda3ca8a175b3845eb0c2b8aadab0dc06633d8e1d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitPaperTelemetrySummaryService.d.ts",
+      "sha256": "af4485c1416d385c3fb909e7fa4823a32a01524f37d11bfc9ffb9bb25de09221"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitPaperTelemetrySummaryService.js",
+      "sha256": "217c73718154c963351f6e85ecf82572045813e002fefd76fdac0cca83006348"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitPaperValidationPolicy.d.ts",
+      "sha256": "2da4cb3789941b12fc1c3af7fcceb7e6d181278fe6fcdd28ae739b196249d3d4"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitPaperValidationPolicy.js",
+      "sha256": "dae529a161bfd8ece12b2c8dd8b9ba19e15963324f05981085816b76f7cb713e"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitPaperValidationService.d.ts",
+      "sha256": "d4fe0f58c2933c5a0435491912a7df5432fbfa5e54c9e84e273efac10e3437ed"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitPaperValidationService.js",
+      "sha256": "940c28ced5f6fc99df6d45e97a524f114f37b4b38852ab70274917caf2546078"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitProductAdapter.d.ts",
+      "sha256": "3360003c380df4d05c1729069547c45e9f7a2cdffaa1ab6750c0fa8615d9c645"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitProductAdapter.js",
+      "sha256": "63c24957bef4cdb1eb6319a8f3f9ec9d8a61c3e0725d98276ba38a5b99375426"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitProductSurfaceService.d.ts",
+      "sha256": "1b21f7cf8cf46202a8999d5031b031234ee84550bf521060a97d937ab2898c6b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitProductSurfaceService.js",
+      "sha256": "4508f277592c4ce3e45b3113da2417913b6bc9698001b7258826eeba437a1a31"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitQueryService.d.ts",
+      "sha256": "35445198cac7fb88657121e1a4a4298a662f3574ae784f2fa1e8d5e2849b23d0"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitQueryService.js",
+      "sha256": "7b0741f7834b3dfcbf33cccb3c06751fcb2842f0b5f4e715a77bd3bdc73d5bce"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitQuotaViewService.d.ts",
+      "sha256": "e66b4d503f1da77396e8973dca143865addf84b4ba6badfd0fa005a7945e59e8"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitQuotaViewService.js",
+      "sha256": "4efa262e4ccf53791da9441d6922f0fd373485bc21d8caec04483f708b90c928"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitRuntimeEngine.d.ts",
+      "sha256": "f09bd92b7a05e2424729e5dab23225df0f356b358aa8909721b338480f04ccb7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitRuntimeEngine.js",
+      "sha256": "44ef369de7454cd948229651dba9d65cf41f4034e3d8051dd9526353b3e51ba9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitRuntimePolicy.d.ts",
+      "sha256": "7b74aa0f9222da0e43e94cfde823a4a477fc73adaa59045913f4b83bce020b04"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitRuntimePolicy.js",
+      "sha256": "92e0bfd4f8eb61e983d0b05cc5f1d2246fb64e1fa8c793c10cb6cae087b9285c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitRuntimeTelemetryService.d.ts",
+      "sha256": "4353ba043302f2ef65f5abf6c4d5314b5e052359cfa98a9513f36480184f7560"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitRuntimeTelemetryService.js",
+      "sha256": "7b5a74d383216a0b6c329ceb67bc109ba6aaee1414fa311dd1ede1d0dbab43f5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitSignalPipeline.d.ts",
+      "sha256": "4a0c2100d785953a355cf9149319d27fa12266b18cef7d34b01b2d21aef1c81b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitSignalPipeline.js",
+      "sha256": "991a4681e1d74790123de5f304333c0a587673ffe32a8d6a86c7e434dc3caaa7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitStrategyProvider.d.ts",
+      "sha256": "9489ef48bdae0a9ad7a98cccdc63cb36eacfec4233a62ab7869a3c8f59d17c9e"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitStrategyProvider.js",
+      "sha256": "3adec60590fb9cad10dfe9caab36209b5ba39b2d8ea0aec2d33fbc416a097b1e"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitStrategyState.d.ts",
+      "sha256": "cc4a19fb1ea1100d0f68a293631a2277dc6ebcc39ffeaacb98d31bb64f356a7b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitStrategyState.js",
+      "sha256": "c2d1e59d6e734a0cc495c21c051c18b73a85e3d62106f57efe2770ee04f3c7d9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitSurfaceApi.d.ts",
+      "sha256": "1f8a5b5c24ebdb9f19c76f3a5e335f3de5381c6df0c41fb87fb017a9adfdecab"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitSurfaceApi.js",
+      "sha256": "e3075b92e121fd4c9ab8ad4e553683d88c91497e2f1b0836cf9d05fe2f17a684"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitTelemetryProfile.d.ts",
+      "sha256": "e00107c1574f429da760caa83352895367eabefb9fe07b3edd4c307681a8acca"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitTelemetryProfile.js",
+      "sha256": "d18189fd40a6d48ee9faba12e99373019a8e665464887055d750b3858afa4c01"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitTelemetrySummaryService.d.ts",
+      "sha256": "e6db44e9d36a447bfdb66d7734a72db74f2eae75d7725c38d4c2ffabce724d27"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/WhiteRabbitTelemetrySummaryService.js",
+      "sha256": "38386f41ec8c159f07b5464b505290bc44ae41710922ad69cc3221099e0f1970"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/paper/WhiteRabbitPaperScenarioFixtures.d.ts",
+      "sha256": "d7bec29b7007c1c62d6de8738acfd8a8ef9da4f7fa235206718295bb64bab9c5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/paper/WhiteRabbitPaperScenarioFixtures.js",
+      "sha256": "399009dbe18d2bfc458d8c260b51808e6215324d4792acb1edb2d4ecf26403f5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/paper/WhiteRabbitPaperScenarioReportService.d.ts",
+      "sha256": "8868fde7852d88e432a843577c07ce2bb49b1affdc1bd999f404504ee8b35397"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/paper/WhiteRabbitPaperScenarioReportService.js",
+      "sha256": "600318a7947490cebc1c48defb1572dbf88f18698ac25ce604de8417293b2afc"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/paper/WhiteRabbitPaperScenarioRunner.d.ts",
+      "sha256": "244f48998a948a04536f5706728dec65e2e2d956c08d1a8c3f5593bbb73a71a5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategies/whiterabbit/paper/WhiteRabbitPaperScenarioRunner.js",
+      "sha256": "f8bf3ac1f590b0d1eab46b13b52d5d79b70e039a75871e426206b821da0a73d5"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategy/StrategyContext.d.ts",
+      "sha256": "841b0fef4e4a40396623c8d88e7858a929a0b20651fdbae1a57092ca577e9f0b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategy/StrategyContext.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategy/StrategyIntelligenceService.d.ts",
+      "sha256": "47a6ba96bbb0217ae914183d50e3cefacf276e5fecd506dc8a335bea392d200a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategy/StrategyIntelligenceService.js",
+      "sha256": "7e4c321dbf429ebc3bce76bb2aa84c337e22dfad486c830eeb6e2e2e5f6a027c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategy/StrategyProposalValidator.d.ts",
+      "sha256": "5de6b06b16f23f0a54a67fcdd256a7bc0abb14eeb54d9de064128096592339a8"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategy/StrategyProposalValidator.js",
+      "sha256": "7529ba3bba85cb04d65503dfaf9f30c1f60640efe18729bad5d45e3d675d10f8"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategy/StrategySpecialist.d.ts",
+      "sha256": "197dc11d9991522f4664021159df4e2c89406406f8ddaff56255aae7b3cacb07"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategy/StrategySpecialist.js",
+      "sha256": "926d7b850243bff1340f35fda9cb806ecc10bc67b8e13453b6a5457661ed4eb9"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategy/specialists/AgentAssistedStrategySpecialist.d.ts",
+      "sha256": "28286c07d6ec9d920060aa11a50e4cc2d8d484453626797dfbf42be053d6053d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategy/specialists/AgentAssistedStrategySpecialist.js",
+      "sha256": "4156a3142bdd9be789cefb6d351e99eafd3796d0517697669be9ead9400d58c7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategy/specialists/DirectionalSwingSpecialist.d.ts",
+      "sha256": "9c72d6c509422f2359c7a9785d7e4c499fcfb2393cc4d095fd2aefa2eba0bcbf"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategy/specialists/DirectionalSwingSpecialist.js",
+      "sha256": "b47d0e20794cbc69967351daf46e76385e28407d2751a905e4eddd889148d80d"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategy/specialists/FuturesScalpingSpecialist.d.ts",
+      "sha256": "25091b44bd7ecfa817c3f6af6241cfeb96a08aeb16300e86e994d0cd68da9e91"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/strategy/specialists/FuturesScalpingSpecialist.js",
+      "sha256": "b39324a6a9b687b23c25cc36760d3743d46aee32a9e1609a9f509918988ed7f4"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/telemetry/ExecutionLatencyTracker.d.ts",
+      "sha256": "99714b2097090eab47bbc18ea5bf6993fd3737f21f6e6a5b3e543a930c3525f7"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/telemetry/ExecutionLatencyTracker.js",
+      "sha256": "c4d10d174538ba90455f79549b3e7495892f0a164649336e104c0dd78e4eb3b2"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/telemetry/OperationalHealthScoringService.d.ts",
+      "sha256": "737c2ec1f4995fb7b0b89330ba8c7e490751973c1f5c945c26ba9a0722f23411"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/telemetry/OperationalHealthScoringService.js",
+      "sha256": "08bc7f8378cf04304b45c6c25cf685346dd81dda751c10e475d5bb2ef0ab534c"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/telemetry/ProviderObservabilityService.d.ts",
+      "sha256": "d514612c18d14fa1cc680163b64a4bd499991404752658dd62a52a7e99b21e5b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/telemetry/ProviderObservabilityService.js",
+      "sha256": "39b33fa986aaa974f24c0d9bc5c19b17e0a1c38a1a7d39c7da177686d9d38735"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/telemetry/RuntimeMetricsCollector.d.ts",
+      "sha256": "33199237755f4f2499f5157db01836ac222104ee0d959d9eccb1f202474b7b07"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/telemetry/RuntimeMetricsCollector.js",
+      "sha256": "57f8d45f1d82de25f57960ea326afcc49ef8b51df42e831b91df5d8c06a55b2a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/telemetry/RuntimeObservabilityService.d.ts",
+      "sha256": "83765e727172168dceaa8e6b88842be99dc5e4c152140eecdf758ca009f3d6b4"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/telemetry/RuntimeObservabilityService.js",
+      "sha256": "40475557cde166ed9bb18391c3f7ee2319b9ecad2f97545ea975526a608e9b28"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/telemetry/StrategyTelemetryAggregator.d.ts",
+      "sha256": "0cb1268a6ea14cb0b3709cee5a1c7931e5c0acc3f3374eee5772f502a4f02318"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/telemetry/StrategyTelemetryAggregator.js",
+      "sha256": "363df8413fa596a49a6196548046fa51016e097ae731afd7a6c12cebdae4980a"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/telemetry/TradingEventBus.d.ts",
+      "sha256": "124275a66b377b08bf2ec7c95a4b62d66e88d3a716e73e01cb1356befa783184"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/telemetry/TradingEventBus.js",
+      "sha256": "c3ac5b4fed1552efd3751fcb196380b30fa66b713ea37ed113bd5470f0d0f4fa"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/telemetry/continuous/ContinuousObservabilityCollector.d.ts",
+      "sha256": "06dbc6cd42467f7ae611a829abf47003d9358c1a9f6205cd62c19be29958ba5b"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/telemetry/continuous/ContinuousObservabilityCollector.js",
+      "sha256": "a03360f26e965e3fa9be03e7cbaaedafefdb9da4e5b407f452c06e2a3a519edb"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/telemetry/continuous/ContinuousSimulationRunner.d.ts",
+      "sha256": "a0e6728409ccd5eee430ce0e4b3533343b0eac18c17da3a77e6b40807e59c2cd"
+    },
+    {
+      "path": "dist/services/trading-core/trading-core/services/trading-core/src/telemetry/continuous/ContinuousSimulationRunner.js",
+      "sha256": "b9102e1fceb116cb58b7c65a62fe2a028d7c6a31d4474c1176a158ebf1fe7038"
+    },
+    {
+      "path": "trading-core/services/trading-core/runtime/binance-dev/Dockerfile",
+      "sha256": "91979a37d24f4709901644f3adf20e44329fef8363ab241d490750612b36f172"
+    },
+    {
+      "path": "trading-core/services/trading-core/runtime/binance-dev/Dockerfile.dockerignore",
+      "sha256": "28208f764e58ff65cddf0ff3e5800f0e91d6f7fa46e2c70481b9fe273b8c4809"
+    },
+    {
+      "path": "trading-core/services/trading-core/runtime/binance-dev/compiled.mjs",
+      "sha256": "f6a9227bc50f8c18d55637c3b354064681040e0dd968d5b0780a8860e6a85ead"
+    },
+    {
+      "path": "trading-core/services/trading-core/runtime/binance-dev/compose.offline.yml",
+      "sha256": "a1d46be7cc954bc93d0b285717a1cc531c91fd360a2a981c82ae17c0d6a85db1"
+    },
+    {
+      "path": "trading-core/services/trading-core/runtime/binance-dev/docker-adapter.mjs",
+      "sha256": "fc9e0131123e4469e793b796c9f61ed819488942cabc912f9e089ce287a7b175"
+    },
+    {
+      "path": "trading-core/services/trading-core/runtime/binance-dev/gateway.mjs",
+      "sha256": "412ac57dc06e383ece53ed2eba45e572dd5fcb11fb8cea8650b97307b2bbae1b"
+    },
+    {
+      "path": "trading-core/services/trading-core/runtime/binance-dev/physical-hard-stop.mjs",
+      "sha256": "6cd4a734dabea8eb45141b45ca5f6b22ae8cd78e6f5be1c749ebf462942450c2"
+    },
+    {
+      "path": "trading-core/services/trading-core/runtime/binance-dev/process-probe.py",
+      "sha256": "521ab137a045d2decf01889631c7c3a6907b8d9367ed03051dc3d25cf0b90e4b"
+    },
+    {
+      "path": "trading-core/services/trading-core/runtime/binance-dev/session.mjs",
+      "sha256": "a07666cdbc0f3339c9e82bbccff5e2ab101f0d6a08ec7db52d3aa5e840d5b9bf"
+    },
+    {
+      "path": "trading-core/services/trading-core/runtime/binance-dev/supervisor.mjs",
+      "sha256": "8f90937b4a976d62e64798b7c37038b4719bc24db4bd6c76d662a66bca90e2d7"
+    },
+    {
+      "path": "trading-core/services/trading-core/runtime/binance-dev/unix-probe.mjs",
+      "sha256": "c98b0cb5c145c9dcc77a7c0db12879f7978387bbb942fe4175e47e9b2bb8a07b"
+    },
+    {
+      "path": "trading-core/services/trading-core/runtime/binance-dev/unix-transport.mjs",
+      "sha256": "a7af184a5d4cfbc1fd95f40fb4b4fa6a2d264ea9800cafdba32ee7079a9a81af"
+    },
+    {
+      "path": "trading-core/services/trading-core/runtime/binance-dev/validate-compose.py",
+      "sha256": "5b682fcc43d1873964231c6b5bee5062be23ba18346601a4f93317c6f5254f65"
+    },
+    {
+      "path": "trading-core/services/trading-core/runtime/binance-dev/watchdog.mjs",
+      "sha256": "508cf5d1e29be2098b9d105cb0e4ca4fc76a7c445fe994bc33ad303e4fb7c89e"
+    },
+    {
+      "path": "trading-core/services/trading-core/runtime/binance-dev/worker.mjs",
+      "sha256": "b74efede9dccb331cd3a7bd1893675facc3e17a8d42263eeb8910cb78de13430"
+    }
+  ]
+}
