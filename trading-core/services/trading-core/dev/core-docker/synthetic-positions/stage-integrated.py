@@ -63,7 +63,8 @@ def main():
             item["entrypoint"] = [
                 "/usr/local/bin/node", "--permission", "--allow-fs-read=/opt/axodus-trial/product",
                 "--allow-fs-read=/publication", "--allow-fs-read=/producer", "--allow-fs-read=/trajectory",
-                "--allow-fs-read=/replies", "--allow-fs-write=/out",
+                "--allow-fs-read=/replies", "--allow-fs-read=/out/pcm.ready.json.tmp",
+                "--allow-fs-read=/out/lifecycle.ready.json.tmp", "--allow-fs-write=/out",
                 f"/{PRODUCT}/dev/core-docker/core-dev-worker.mjs",
                 "--qualification-readonly", "--synthetic-positions",
             ]

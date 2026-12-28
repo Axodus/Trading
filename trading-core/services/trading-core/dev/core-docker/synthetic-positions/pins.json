@@ -96,14 +96,14 @@
     }
   },
   "integratedCandidate": {
-    "status": "PREPARED_NOT_RUN",
-    "path": "trading-positions-volume.DWquhBbD",
-    "manifestSha256": "340f6ca2216809af8c1eb87ab81fcc567859ea294595ba92d21376e198df88d7",
+    "status": "SEALED_OFFLINE_MAILBOX_VALIDATED_AWAITING_NEW_TRIAL_AUTHORIZATION",
+    "path": "trading-positions-mailbox.enovElXv",
+    "manifestSha256": "f7a749af7c2ac8088b16e30ee2ec0423c34dce40d493bd144d5f53b1b3f2d96b",
     "productOverlay": {
-      "path": "trading-positions-volume.DWquhBbD/overlay",
+      "path": "trading-positions-mailbox.enovElXv/overlay",
       "sha256": "a79cc540973eef1caa0c50bc70a402c880513f48fd6497fa05b9c2ddbc38fca5"
     },
-    "inputSha256": "24ce4db03ba439c4843d19874d2fcc784472442c1e02c56c6ce3a8971120af77",
+    "inputSha256": "79c28601ccb51c3ffc5233fd9b6cd63d59736c68b0e9bef3544137843951ca59",
     "baseManifest": "sha256:40168539433ce47c04c4106f8ca42aee6f493cff42c08dede9e1f2ca0398b05b",
     "scenarioManifestSha256": "da1f171bc8debb5b7f17c7a84b93429a459a99c02fe3d84423c8abd3c52ba1f1",
     "sourceM1Sha256": "df8747e6f7aea27c741a6a832605cd67b3a9c5cd74a03f7a61e90ddb473e92aa",
@@ -111,8 +111,8 @@
     "images": {
       "core": {
         "archive": "core.oci.tar",
-        "archiveSha256": "8f5faec6659aca6c0f29edc63903c2fd167355a224459bccf4c06732db5a7c1c",
-        "config": "sha256:04e462729a6d2a9b1fb8f1b136351340268a6d9714141d4001062e75123c8bb7",
+        "archiveSha256": "62058a5349847efd866f428c01bfe1ace5e89421eff39c1bb8530180447d7787",
+        "config": "sha256:d00e8310c596e95d35ab08f1369a5c55e1a8b51a141e1b042b8c46441c6ff682",
         "entrypoint": [
           "/usr/local/bin/node",
           "--permission",
@@ -121,13 +121,15 @@
           "--allow-fs-read=/producer",
           "--allow-fs-read=/trajectory",
           "--allow-fs-read=/replies",
+          "--allow-fs-read=/out/pcm.ready.json.tmp",
+          "--allow-fs-read=/out/lifecycle.ready.json.tmp",
           "--allow-fs-write=/out",
           "/opt/axodus-trial/product/trading-core/services/trading-core/dev/core-docker/core-dev-worker.mjs",
           "--qualification-readonly",
           "--synthetic-positions"
         ],
         "files": 577,
-        "manifest": "sha256:e85c0bf58b5b6d83d6e8c75640fe046e37f49a360346d3b606c573060e8b1d2c",
+        "manifest": "sha256:f74c0f27bab12620cfb13b21f37367f7d9cc99a5c1298565ca29a118c16a5637",
         "user": "1001:1001"
       },
       "simulator": {

@@ -77,3 +77,15 @@ archives. trial-compose.py renders the final Compose from the OCI receipt.
 The bundle's execute-isolated.py is the future trial entry point for an
 explicitly authorized seal. It requires the pinned images to be locally
 available before running.
+
+## PCM and lifecycle marker correction
+
+The corrected-volume trial published CP01 and reached PCM_REQUESTED. Core failed
+closed before the simulator received the request. The resealed candidate grants
+the Node process read access to the two temporary marker files required as hard
+link sources. The runner still rejects duplicate publication, and the probe
+verified that unrelated files in /out remain unreadable.
+
+The pinned bundle records the marker probe, scenario verification and matching
+offline OCI rebuilds. End-to-end Positions acceptance is pending a new
+authorization for the resealed package.
