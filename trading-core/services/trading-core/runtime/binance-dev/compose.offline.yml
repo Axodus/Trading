@@ -1,0 +1,60 @@
+name: axodus-binance-dev-offline
+x-restrictions: &restrictions
+  image: ${AXODUS_DEV_RUNTIME_IMAGE:?qualified local image ID required}
+  pull_policy: never
+  user: "${AXODUS_DEV_UID:?UID required}:${AXODUS_DEV_GID:?GID required}"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  restart: "no"
+  init: true
+  network_mode: none
+  stop_grace_period: 5s
+  logging:
+    driver: none
+  environment:
+    NODE_ENV: production
+  labels:
+    axodus.session: ${AXODUS_DEV_SESSION_LABEL:?session label required}
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=16777216,mode=1777
+services:
+  gateway:
+    <<: *restrictions
+    cpus: 0.5
+    mem_limit: 268435456
+    memswap_limit: 268435456
+    pids_limit: 32
+    command: [node, /app/trading-core/services/trading-core/runtime/binance-dev/worker.mjs, gateway, /control/session.json]
+    volumes:
+      - type: bind
+        source: ${AXODUS_DEV_SESSION_DIR:?session directory required}/control
+        target: /control
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AXODUS_DEV_SESSION_DIR:?session directory required}/gateway
+        target: /gateway
+        bind: {create_host_path: false}
+  collector:
+    <<: *restrictions
+    cpus: 2.0
+    mem_limit: 1073741824
+    memswap_limit: 1073741824
+    pids_limit: 32
+    command: [node, /app/trading-core/services/trading-core/runtime/binance-dev/worker.mjs, collector, /control/session.json]
+    volumes:
+      - type: bind
+        source: ${AXODUS_DEV_SESSION_DIR:?session directory required}/control
+        target: /control
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AXODUS_DEV_SESSION_DIR:?session directory required}/gateway
+        target: /gateway
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AXODUS_DEV_SESSION_DIR:?session directory required}/artifacts
+        target: /artifacts
+        bind: {create_host_path: false}
