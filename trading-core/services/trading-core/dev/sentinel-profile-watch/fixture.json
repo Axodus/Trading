@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "profileId": "M30",
+  "source": "FIXED_SYNTHETIC",
+  "cycles": [
+    { "closeAt": "2026-12-03T12:00:00.000Z", "discover": ["PERSISTUSDT"] },
+    { "closeAt": "2026-12-03T12:30:00.000Z", "discover": ["PERSISTUSDT"] },
+    { "closeAt": "2026-12-03T13:00:00.000Z", "discover": ["NEWUSDT"] },
+    { "closeAt": "2026-12-03T13:30:00.000Z", "discover": [], "missingCandlesSymbol": "PERSISTUSDT" },
+    { "closeAt": "2026-12-03T14:00:00.000Z", "discover": [], "illiquidSymbol": "NEWUSDT" },
+    { "closeAt": "2026-12-03T14:30:00.000Z", "discover": [], "spikeSymbol": "PERSISTUSDT" },
+    { "closeAt": "2026-12-03T15:00:00.000Z", "discover": [], "spikeSymbol": "PERSISTUSDT" },
+    { "closeAt": "2026-12-03T15:30:00.000Z", "discover": [], "collectionFailure": true }
+  ]
+}
