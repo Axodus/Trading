@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "HOLD",
+  "status": "INTEGRATED_PREPARED_NOT_RUN",
   "platform": "linux/amd64",
   "historicalImages": {
     "producer": "sha256:40168539433ce47c04c4106f8ca42aee6f493cff42c08dede9e1f2ca0398b05b",
@@ -36,10 +36,15 @@
     "manifestSha256": "3376b66be5e5ba60fa74f8c718f8d203cb3cbcd4f8a3ac10a6f185bd5cc4c596"
   },
   "positiveRunPins": {
-    "producerScenario": null,
-    "coreProposalImage": null,
-    "isolatedNativeSimulatorImage": null,
-    "currentRunPositionsProjection": null
+    "producerScenario": "5ea827a8561dbe117525702dc42b724c876504868256fd203ec3d3b669b8da8d",
+    "coreProposalImage": "sha256:ed995f1ec4c52b3d3b0de2514c217dec2c70ac560ae9a4e7468e94e396f56305",
+    "isolatedNativeSimulatorImage": "sha256:e9fff4c315a9e6d5f01e597812509077bfba08024e74378b5b3189b8f438fe1a",
+    "currentRunPositionsProjection": {
+      "image": "sha256:ed995f1ec4c52b3d3b0de2514c217dec2c70ac560ae9a4e7468e94e396f56305",
+      "route": "GET /dashboard/data",
+      "module": "dev/dashboard/verify-positions.mjs",
+      "sha256": "b695ba914c62fa2f886bbdbac0f5f87162fc956e5d781ba20d42a0404f39e375"
+    }
   },
   "verifiedArchives": {
     "node26": {
@@ -87,6 +92,58 @@
         "user": "1001:1001",
         "files": 794,
         "behaviorScope": "NATIVE_PCM_VALIDATION_NOT_STARTED"
+      }
+    }
+  },
+  "integratedCandidate": {
+    "status": "PREPARED_NOT_RUN",
+    "path": "trading-positions-integrated.HU4qILT1",
+    "manifestSha256": "ecec86a8b612bb0672ff91a227d33ffc365d56fcc55ebcce7db4372b365590a9",
+    "productOverlay": {
+      "path": "trading-positions-causal.yAjm9hqh",
+      "sha256": "8ce1e20e65379c94019861c370ef064f1f38f95353d916cb09c055db6c050cba"
+    },
+    "inputSha256": "32bb0d2d9314fcd2a80bb50492e0af58221aff3246dcc60ffdfc49a8665027ac",
+    "baseManifest": "sha256:40168539433ce47c04c4106f8ca42aee6f493cff42c08dede9e1f2ca0398b05b",
+    "scenarioManifestSha256": "5ea827a8561dbe117525702dc42b724c876504868256fd203ec3d3b669b8da8d",
+    "sourceM1Sha256": "746b43538b651bf02b9ad9eec3b189b271d4e244487ecf3a9913a9ccf4454aa5",
+    "positionsEntrypoint": "dev/dashboard/verify-positions.mjs",
+    "images": {
+      "core": {
+        "archive": "core.oci.tar",
+        "archiveSha256": "32f209a7e8580b2ceeb80d3de8f3a88f725a6bb9db8914a1d96f8a0490189a71",
+        "config": "sha256:a80b52c542a80a4b2511427e30ca21b547bf8bd2e7df3509778b153ee5a54bbc",
+        "entrypoint": [
+          "/usr/local/bin/node",
+          "--permission",
+          "--allow-fs-read=/opt/axodus-trial/product",
+          "--allow-fs-read=/publication",
+          "--allow-fs-read=/producer",
+          "--allow-fs-read=/trajectory",
+          "--allow-fs-read=/replies",
+          "--allow-fs-write=/out",
+          "/opt/axodus-trial/product/trading-core/services/trading-core/dev/core-docker/core-dev-worker.mjs",
+          "--qualification-readonly",
+          "--synthetic-positions"
+        ],
+        "files": 577,
+        "manifest": "sha256:ed995f1ec4c52b3d3b0de2514c217dec2c70ac560ae9a4e7468e94e396f56305",
+        "user": "1001:1001"
+      },
+      "simulator": {
+        "archive": "simulator.oci.tar",
+        "archiveSha256": "02121d96c9e3bc3f6dbec1e05a3a7d53db7bc1346ba1a02817ebaa3074481ea2",
+        "config": "sha256:d5b1f69e6b175d59e238d6ed49b5be00df45cc486e768554ac8f5251cf01931e",
+        "entrypoint": [
+          "/runtime/bin/python3",
+          "-I",
+          "-S",
+          "-B",
+          "/opt/axodus-trial/product/trading-core/services/trading-core/dev/white-rabbit/position-simulator.py"
+        ],
+        "files": 796,
+        "manifest": "sha256:e9fff4c315a9e6d5f01e597812509077bfba08024e74378b5b3189b8f438fe1a",
+        "user": "1001:1001"
       }
     }
   }

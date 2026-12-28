@@ -1,7 +1,10 @@
 # Trading Docker trial through Positions
 
-**HOLD for an integrated run.** The staging command seals the known
-Sentinel/Compass, Trading Core, native Hummingbot and Dashboard inputs. The
+The integrated candidate is **prepared and unexecuted**. See
+[the final composition and image pins](CANDIDATE.md) for the sealed positive
+scenario. This document describes the separate CP05 reference preparation.
+The reference staging command seals the known Sentinel/Compass, Trading
+Core, native Hummingbot and Dashboard inputs. The
 Compose reference contains the two CP05 services with established entrypoints.
 Its `reference-only` profile is disabled by default. See the
 [product integration delta](INTEGRATION.md) for the agreement on the missing

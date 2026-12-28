@@ -1,6 +1,7 @@
 # Synthetic execution handoff to Positions
 
-**HOLD for the integrated run.** Rogerinho reviewed the source staging from
+This records the initial component handoff. See [the final candidate](CANDIDATE.md)
+for the integrated preparation over these components. Rogerinho reviewed the source staging from
 `91c89834591cd5ad726c6e69f5542260e4892b98` and confirmed the missing links below.
 The accepted CP05 negative path, the independent native simulation and the
 historical Positions projection remain reusable as separate evidence.

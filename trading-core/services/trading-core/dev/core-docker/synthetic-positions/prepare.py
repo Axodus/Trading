@@ -198,8 +198,8 @@ def main():
     require(out.parent == state, "Choose a new direct child of the dedicated state directory")
     out.mkdir(mode=0o700)
     pins = json.loads((HERE / "pins.json").read_bytes())
-    require(pins["status"] == "HOLD" and all(value is None for value in pins["positiveRunPins"].values()),
-            "This package only stages a held trial")
+    require(pins["status"] in {"HOLD", "INTEGRATED_PREPARED_NOT_RUN"},
+            "This package only stages the CP05 reference")
     for name in ("compose.yaml", "pins.json", "README.md", "prepare.py"):
         shutil.copyfile(HERE / name, out / name)
 
