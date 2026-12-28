@@ -49,7 +49,7 @@ export class ProfileWatchStore {
       if (!info.isFile() || info.uid !== process.getuid() || (info.mode & 0o777) !== 0o600
         || info.size > MAX_STATE_BYTES || info.nlink !== 1) throw new Error('STATE_FILE_INVALID');
       const state = JSON.parse(await handle.readFile('utf8'));
-      if (state?.schemaVersion !== 1 || !['FIXED_SYNTHETIC', 'SIMULATED_PUBLIC_REST'].includes(state?.source)
+      if (state?.schemaVersion !== 1 || !['FIXED_SYNTHETIC', 'SIMULATED_PUBLIC_REST', 'BINANCE_USDM_PUBLIC_REST'].includes(state?.source)
         || !state.profiles?.M30 || !Number.isSafeInteger(state.cursor) || state.cursor < 0
         || !state.profiles.M30.pairs || Array.isArray(state.profiles.M30.pairs)
         || typeof state.profiles.M30.pairs !== 'object'
@@ -178,7 +178,7 @@ function markUnavailable(pair, closeAt, reason, now) {
 }
 
 export function createProfileWatch({ store, fixture, clock = Date.now, evaluate = runOfflineSelection,
-  sourceFactory = null, collectCycle = null } = {}) {
+  sourceFactory = null, collectCycle = null, sourceMode: requestedSourceMode = null } = {}) {
   if (!store || !fixture || !Array.isArray(fixture.cycles)) throw new Error('OFFLINE_PROFILE_WATCH_CONFIGURATION_REQUIRED');
   if (sourceFactory && collectCycle) throw new Error('MULTIPLE_SOURCE_PATHS_NOT_ALLOWED');
   if (fixture.schemaVersion !== 1 || fixture.profileId !== M30_PROFILE || fixture.cycles.length > MAX_HISTORY) {
@@ -195,7 +195,9 @@ export function createProfileWatch({ store, fixture, clock = Date.now, evaluate 
     cycle.discover.forEach(assertSymbol);
   }
   const fixtureIdentity = fixture.identity ?? createHash('sha256').update(JSON.stringify(fixture)).digest('hex');
-  const sourceMode = collectCycle ? 'SIMULATED_PUBLIC_REST' : 'FIXED_SYNTHETIC';
+  const sourceMode = requestedSourceMode ?? (collectCycle ? 'SIMULATED_PUBLIC_REST' : 'FIXED_SYNTHETIC');
+  if (!['FIXED_SYNTHETIC', 'SIMULATED_PUBLIC_REST', 'BINANCE_USDM_PUBLIC_REST'].includes(sourceMode)
+    || (sourceMode === 'BINANCE_USDM_PUBLIC_REST' && !collectCycle)) throw new Error('SOURCE_MODE_INVALID');
 
   function verifyFixture(state) {
     if (state.fixtureIdentity !== null && state.fixtureIdentity !== fixtureIdentity) throw new Error('FIXTURE_IDENTITY_MISMATCH');
@@ -320,6 +322,7 @@ export function createProfileWatch({ store, fixture, clock = Date.now, evaluate 
       const coverage = { evaluated: [...evaluated].sort(), skipped: [...skipped.values()],
         unavailable, excluded, baseExcluded };
       profile.lastRound = { profileId: M30_PROFILE, closeAt: plan.closeAt, trigger,
+        runId: result.runId ?? null, authorizationId: result.authorizationId ?? null,
         status: publishedStatus, sourceEvaluationStatus: observation?.status ?? 'COLLECTION_FAILURE',
         parameterRevision: result.parameterRevision,
         snapshotId: observation?.snapshotId ?? null, marketSnapshotId: result.marketSnapshot?.snapshotId ?? null,
