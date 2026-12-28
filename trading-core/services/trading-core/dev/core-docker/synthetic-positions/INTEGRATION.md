@@ -53,3 +53,40 @@ The complete archive and source pins are in [pins.json](pins.json). The four
 positive-run entries remain unset because corresponding candidate artifacts
 have not been delivered. Archive verification was offline. There was no image
 import, build, pull, container start, or change to the workstation runtime.
+
+## Implemented and packaged components
+
+Rogerinho's sealed overlay implements the V2/PCM-to-lifecycle exchange
+contract and current-run Positions projection. The overlay rejects responses
+from another run, identity or plan mismatches, duplicate fills and closes
+larger than opened exposure. The existing dashboard uses the current-run
+projection when supplied by the Core. The historical projection stays
+separate.
+
+The selected CP05 case remains the negative control. Its sealed series and
+pair produce a legitimate rejection under the existing policy. The VI/PCM
+case and the NE event tape are independent references. They cannot provide
+a positive CP05 continuation. A positive scenario still needs a single
+provenance and timeline through its series, advisory and simulator events.
+
+Two OCI component archives are recorded in [pins.json](pins.json) with stage
+`COMPONENTS_HOLD`. The Core archive packages the current Positions sources
+and retains the CP05 planner-only entrypoint. The native archive packages the
+original, disconnected PCM receiver and its sixteen engine/API sources, with
+the pinned Python 3.12 and Pydantic inputs. The receiver validates the native
+configuration and leaves the executor in `NOT_STARTED`. These archives have
+no positive trial image assignment.
+
+`stage-components.py STATE OUTPUT` stages from the pinned references and
+overlay without invoking application code. `build-oci.py --base BASE
+--input INPUT_JSON --input-sha256 SHA256 OUTPUT` writes both archives from
+that staged input. Use fresh output paths. The receipts record OCI manifest,
+configuration and archive digests. Twice-assembled bytes matched. The
+verification also checked the OCI layers, ownership and modes, entrypoint
+syntax and availability of the selected Python shared libraries in the base
+layers. The archives were never imported or started.
+
+For final trial pins, the remaining product work is the worker invocation
+of the admitted-proposal exchange, a native driver for the resulting dynamic
+configuration and its event tape, and the Core-owned validated result passed
+to Positions. Those steps must share the same new scenario and identifiers.

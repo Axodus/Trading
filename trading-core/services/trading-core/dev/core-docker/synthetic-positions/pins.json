@@ -53,5 +53,41 @@
       "nodeVersion": "26.13.1",
       "layerCount": 4
     }
+  },
+  "selectedReferenceScenario": {
+    "case": "CP05",
+    "expected": "INSUFFICIENT_APPROVED_CONFIGURATIONS",
+    "pairDigest": "bdfe1e1d603d0d88590fc3c4f4b710717508e2bd6de6aa437ffc3d48970df79b",
+    "nativeLifecycle": "NOT_EXERCISED"
+  },
+  "currentPositionsOverlay": {
+    "path": "trading-positions-current.1TPMmDS1",
+    "manifestSha256": "e6854bedb71738341f363d96d5e1c3f9ab345a4cb36a000ddb2115a61c3c919c"
+  },
+  "verifiedComponentImages": {
+    "scope": "COMPONENTS_HOLD",
+    "path": "trading-positions-components.OA4NbOas",
+    "manifestSha256": "2cb7f2693c6dcdd122536832b093c0821b9307545cc71e8ec66c0904e05b9af0",
+    "inputSha256": "0e66835cc39d2cad337e451d3f971bc8885d92ef96103569e39e1e342a8cec83",
+    "images": {
+      "core": {
+        "archive": "core.oci.tar",
+        "archiveSha256": "4afa8e6070cf4baa2aee8dd7b942be1c16e649e3e59cca5f63ce215a698bb2a7",
+        "manifest": "sha256:8a27c8ec20c91c33b9101b4819cf2bdb74cd3f7639058d5d6e4d3e73807e4862",
+        "config": "sha256:b3dfea7d8aeaf0dbb6f2676a6939817a3d802a2e944b16b129e176530be05814",
+        "user": "1001:1001",
+        "files": 573,
+        "behaviorScope": "CP05_PLANNER_ONLY_WITH_POSITIONS_OVERLAY"
+      },
+      "simulator": {
+        "archive": "simulator.oci.tar",
+        "archiveSha256": "71a47cd48345c809b3ce0a67071d5939d1004089107582876e3e7b82db04029b",
+        "manifest": "sha256:8c847577d11e2164d831de3ccfe5067753e6aaeb75a3b6d50154f6109fa5815f",
+        "config": "sha256:7b2067bb18b91ca79510b9a25d1b8634081192b1c34db1feda2da87f81e6c09e",
+        "user": "1001:1001",
+        "files": 794,
+        "behaviorScope": "NATIVE_PCM_VALIDATION_NOT_STARTED"
+      }
+    }
   }
 }
