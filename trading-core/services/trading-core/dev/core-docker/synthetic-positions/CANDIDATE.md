@@ -13,6 +13,15 @@ same source supplies the Core's touch and next quote and the subsequent marks
 consumed by the simulator. The sealed A1 advisory is a synthetic rule, bound
 to the same source, instrument, side and cutoffs. No model response is assumed.
 
+The predecessor's single trial stopped before publication because 9,800,940
+USDT of 24-hour volume was below the existing threshold. This revision uses
+409 instead of 400 synthetic base units per M1 bar while preserving every
+price and timestamp. The offline selection returned ELIGIBLE/LONG at
+10,021,461.15 USDT. The Compass and Core qualification functions accepted the
+same-source evidence in a synthetic test envelope. The integrated flow
+through the RiskGateway, native simulator and Positions still requires a
+separately authorized trial.
+
 The unchanged risk arithmetic found a candidate entry of 60.8, quantity 7.48,
 stop 59.55, target 63.47024 and notional 454.784. The first mark above target
 in the sealed series is followed by a separate fill frame. These are static
@@ -52,13 +61,17 @@ images or reuses a prior attempt directory.
 
 See [pins.json](pins.json) for the complete image manifest, configuration and
 archive digests and for the sealed scenario and source references. The current
-bundle is trading-positions-integrated.HU4qILT1 under the Axodus state
+bundle is specified by integratedCandidate.path under the Axodus state
 directory. Check its SHA256SUMS and the staged SCENARIO.sha256 before the
 trial. Both OCI archives were reproduced byte for byte. Syntax, source
 integrity, compiled payload hashes and the effective Compose model were
 checked without running an application or connecting to the Docker daemon.
 
-stage-integrated.py reads the sealed Rogerinho overlay and the existing
+revise-volume.py derives the corrected overlay from the pinned predecessor
+overlay and verifies that only volume changed in the M1 series.
+check-volume-eligibility.mjs evaluates the staged fixture with Node's
+permission model and read access to the checker and staging only.
+stage-integrated.py reads the revised overlay and the existing
 component input pins. build-oci.py writes and verifies the candidate tar
 archives. trial-compose.py renders the final Compose from the OCI receipt.
 The bundle's execute-isolated.py is the future trial entry point for an
