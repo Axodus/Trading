@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "status": "HOLD",
+  "platform": "linux/amd64",
+  "historicalImages": {
+    "producer": "sha256:40168539433ce47c04c4106f8ca42aee6f493cff42c08dede9e1f2ca0398b05b",
+    "core": "sha256:98267f5aece89f2bc3f779100b24bd2fbf20c632e3af64dcc2ebb9cee71d4df4"
+  },
+  "cp05": {
+    "path": "trading-standalone-cp05.OCeSm4JB",
+    "manifests": {
+      "RECEIPT.sha256": "14c5d3701f73dad6c5e8e04abe6ff2cf84aeaab45b36f9731b1b698afd3d9607",
+      "SEALED.sha256": "fe951352e3531b3c18e0d993c9eff75a5049a939b4531e215578e9bb9336b719",
+      "STAGED.sha256": "9bf9240c6eaccf2c246709233fab251a3c3f4cf1bd23d12dd91eafacaa910def",
+      "cp01/SHA256SUMS": "f5eafd589084b148c6b77cdf49bda2df364c83b8877e1ddfa4358ff0c3ce9b9b"
+    },
+    "coreBuildTreeSha256": "c1c4b5b5c96cf41e92f44dcc6dae573b07b6e18b4bf76ca2f367a1503b692a9d",
+    "sourceSha256": "229e523ee55506b9c26a8f49b0d095e194d082ed6b9883b435b0189bcebf4783",
+    "pairDigest": "bdfe1e1d603d0d88590fc3c4f4b710717508e2bd6de6aa437ffc3d48970df79b",
+    "tradingSourceRevision": "cb2be55761b76ae1fe5df50dca9741b99bfd959c",
+    "imageVerifierSha256": "bf1e06f586ef17e2565bb57fe34e3f044dce64251e2e0533040fc178c98117fe"
+  },
+  "hummingbot": {
+    "engineRevision": "3a28e762b8a39cb5d57432e5eed9f50ec30b7425",
+    "apiRevision": "d171a714a709da44f5d0780f72bb323bf1b00617",
+    "simulationTradingRevision": "99fe3c45321acad701a61c1214bd77825cc5197f",
+    "simulationEvidencePath": "wr-ne01-06.4Pm9IUyb/evidence.json",
+    "simulationEvidenceSha256": "a6bce3d856202406e85726155a363824f12044f7836fc8437db4bddb7f720a38",
+    "lifecycleContractPath": "wr-lc01-05.N5pALH4A/contract.json",
+    "lifecycleContractSha256": "76c76687d7d0455337d11fff6b519b4fbb8726d1e2e02731e44923e543f73284",
+    "inertApiManifestPath": "wr-pcm01-05.Oxgw8IdK/delivery/SHA256SUMS",
+    "inertApiManifestSha256": "9ac532c0c2121b4f69a381ba0c59f186d1cb7270d2f28f9a5367918682136998"
+  },
+  "positions": {
+    "path": "trading-positions-return.wIrCPyTX",
+    "manifestSha256": "3376b66be5e5ba60fa74f8c718f8d203cb3cbcd4f8a3ac10a6f185bd5cc4c596"
+  },
+  "positiveRunPins": {
+    "producerScenario": null,
+    "coreProposalImage": null,
+    "isolatedNativeSimulatorImage": null,
+    "currentRunPositionsProjection": null
+  }
+}

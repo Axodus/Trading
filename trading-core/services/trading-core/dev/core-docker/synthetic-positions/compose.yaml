@@ -1,0 +1,92 @@
+name: axodus-trading-synthetic-${TRADING_REFERENCE_RUN_ID:?reference render needs a run ID}
+
+x-reference-isolation: &reference-isolation
+  profiles: [reference-only]
+  platform: linux/amd64
+  user: "1001:1001"
+  read_only: true
+  network_mode: none
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pull_policy: never
+  restart: "no"
+
+# This profile represents only the established CP05 negative path.
+# The simulator and current-run Positions have no interchangeable entrypoint.
+services:
+  producer:
+    <<: *reference-isolation
+    image: sha256:40168539433ce47c04c4106f8ca42aee6f493cff42c08dede9e1f2ca0398b05b
+    working_dir: /producer
+    entrypoint: [node]
+    command: [cp01.mjs, --synthetic-cp01, /cp01]
+    volumes:
+      - type: bind
+        source: ./assets/cp01
+        target: /producer
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./run/cp01
+        target: /cp01
+        bind: {create_host_path: false}
+
+  core:
+    <<: *reference-isolation
+    image: sha256:98267f5aece89f2bc3f779100b24bd2fbf20c632e3af64dcc2ebb9cee71d4df4
+    working_dir: /app/trading-core/services/trading-core
+    entrypoint: [node]
+    command:
+      - --permission
+      - --allow-fs-read=/app/trading-core/services/trading-core
+      - --allow-fs-read=/product
+      - --allow-fs-read=/trajectory
+      - --allow-fs-read=/cp01/cp01.json
+      - scripts/core-dev-worker.mjs
+      - --qualification-readonly
+      - --synthetic-causal
+    environment:
+      AXODUS_CORE_DEV_MODE: simulation_only
+      AXODUS_FED_M1_TRANSPORT_ENABLED: "0"
+      AXODUS_RUNTIME_READONLY: "1"
+      AXODUS_WR_QUALIFICATION_PROFILE: M15
+      AXODUS_WR_QUALIFICATION_READS: "1"
+      TRADING_ENV: local
+      AXODUS_CAUSAL_RUN_ID: ${TRADING_REFERENCE_RUN_ID:?reference render needs a run ID}
+      WR_COMPILED_ROOT: /product/dist/services/trading-core/trading-core/services/trading-core/src/
+    volumes:
+      - type: bind
+        source: ./run/cp01/cp01.json
+        target: /cp01/cp01.json
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./assets/cp01/inputs/source-m1.json
+        target: /trajectory/source-m1.json
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./assets/trajectory/receipt.json
+        target: /trajectory/receipt.json
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./assets/trajectory/candidate-and-quote.json
+        target: /trajectory/candidate-and-quote.json
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./assets/product
+        target: /product
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./assets/product/trading-core/services/trading-core/dev/white-rabbit
+        target: /app/trading-core/services/trading-core/white-rabbit
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./assets/product/trading-core/services/trading-core/dev/dashboard/correlated-publication
+        target: /app/trading-core/services/trading-core/dashboard/correlated-publication
+        read_only: true
+        bind: {create_host_path: false}
