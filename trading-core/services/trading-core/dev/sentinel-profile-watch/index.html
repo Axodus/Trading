@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentinel · Profile Watch DEV</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #101620; color: #e9f1f5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #172331; border-bottom: 1px solid #2e4352; padding: 22px max(22px, calc((100vw - 1240px)/2)); }
+    .brand { color: #74d8ba; font-size: 12px; font-weight: 800; letter-spacing: .18em; }
+    h1 { margin: 8px 0 4px; font-size: clamp(26px, 4vw, 40px); letter-spacing: -.04em; }
+    .sub { color: #9db3bf; margin: 0; }
+    main { max-width: 1284px; padding: 28px 22px 60px; margin: auto; }
+    .toolbar, .cards, .tabs { display: flex; gap: 12px; flex-wrap: wrap; align-items: stretch; }
+    .toolbar { align-items: center; justify-content: space-between; margin-bottom: 22px; }
+    .actions { display: flex; gap: 10px; align-items: center; }
+    select, button { font: inherit; border-radius: 9px; padding: 11px 14px; }
+    select { background: #182a36; color: #e9f1f5; border: 1px solid #48616e; }
+    button { cursor: pointer; border: 1px solid #65c7a9; background: #69d5b0; color: #0b1b1c; font-weight: 750; }
+    button:disabled { opacity: .5; cursor: wait; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 22px; }
+    .card, .panel { background: #18232e; border: 1px solid #2b4250; border-radius: 14px; }
+    .card { padding: 17px; }
+    .label { color: #9bb0bc; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+    .value { font-size: 18px; font-weight: 700; margin-top: 7px; overflow-wrap: anywhere; }
+    .tabs { margin: 0 0 12px; }
+    .tabs button { background: #1a2b36; color: #bad0d7; border-color: #2e4653; }
+    .tabs button.active { background: #265849; color: #e9fff5; border-color: #68cfae; }
+    .panel { overflow: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 960px; text-align: left; }
+    th, td { border-bottom: 1px solid #2c4050; padding: 13px 12px; vertical-align: top; }
+    th { color: #9db7c1; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    td { font-size: 13px; }
+    .badge { display: inline-block; border-radius: 999px; padding: 4px 9px; font-weight: 800; font-size: 11px; background: #31414d; }
+    .ELIGIBLE { background: #215846; color: #b6f8df; }
+    .WATCH { background: #655025; color: #ffe7ac; }
+    .STALE, .SUSPENDED { background: #613942; color: #ffd4da; }
+    .EXCLUDED { background: #3c4650; color: #cbd5dd; }
+    .muted, #notice { color: #a4bac4; }
+    #notice { min-height: 24px; margin: 14px 2px; }
+    .foot { margin-top: 18px; font-size: 12px; color: #8fa8b3; }
+    details { margin-top: 18px; }
+    summary { cursor: pointer; font-weight: 700; }
+    #history { padding-left: 20px; color: #b9d0d7; }
+    #history li { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <header><div class="brand">AXODUS · SENTINEL</div><h1>Profile Watch</h1><p class="sub">DEV replay with fixed synthetic data. No public collection or order execution.</p></header>
+  <main>
+    <div class="toolbar"><div class="actions"><label for="profile">Profile</label><select id="profile"><option value="M30">M30 · pilot</option></select></div><button id="refresh" type="button">Refresh now</button></div>
+    <div class="cards">
+      <div class="card"><div class="label">Source and data health</div><div class="value" id="health">—</div></div>
+      <div class="card"><div class="label">Last round</div><div class="value" id="last">—</div></div>
+      <div class="card"><div class="label">Next observation</div><div class="value" id="next">—</div></div>
+      <div class="card"><div class="label">Profile coverage</div><div class="value" id="coverage">—</div></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Pair lists">
+      <button data-tab="eligible" class="active" type="button">Eligible</button>
+      <button data-tab="watch" type="button">Watching</button>
+      <button data-tab="new" type="button">New candidates</button>
+    </div>
+    <div class="panel"><table><thead><tr><th>Pair</th><th>Status</th><th>Confirmations</th><th>Reason</th><th>Change</th><th>Last observation</th><th>Age</th><th>Profile</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <details><summary>Round history</summary><ol id="history"></ol></details>
+    <p id="notice" role="status"></p>
+    <p class="foot">M30 applies only to this pilot. The replay is historical and never actionable market eligibility. No artificial Top N is added to an empty list.</p>
+  </main>
+  <script>
+    const profile = document.getElementById('profile');
+    const tbody = document.getElementById('rows');
+    const notice = document.getElementById('notice');
+    const history = document.getElementById('history');
+    const refresh = document.getElementById('refresh');
+    let tab = 'eligible'; let current = null;
+    const stateLabel = { ELIGIBLE: 'Eligible', WATCH: 'Watching', STALE: 'Stale', SUSPENDED: 'Suspended', EXCLUDED: 'Excluded' };
+    const changeLabel = { ENTROU: 'Entered', FICOU: 'Stayed', FICOU_CONDICIONAL: 'Stayed conditionally',
+      SAIU: 'Exited', SUSPENSO: 'Suspended', EXCLUIDO: 'Excluded', EM_OBSERVACAO: 'Watching',
+      DADOS_INSUFICIENTES: 'Insufficient data' };
+    const reasonLabel = value => ({ 'volatility:persistent-closed-30m': 'Persistent M30 movement',
+      'volatility:single-candle-concentration': 'Isolated M30 spike', 'liquidity:window-filter-failed': 'Liquidity filter failed',
+      'book:spread-or-depth-filter-failed': 'Spread or depth filter failed', 'candles:insufficient-closed-30m-window': 'Insufficient closed M30 candles',
+      'data:stale-or-invalid': 'Stale or invalid data', 'data:insufficient-closed-volume-window': 'Insufficient closed volume window',
+      'liquidity:passed-before-volatility-ranking': 'Liquidity passed', 'eligibility:critical-filter-suspension': 'Critical filter suspension',
+      'operator:suspended': 'Operator suspension', 'rotation:awaiting-confirmations': 'Awaiting confirmations',
+      'rotation:confirmation-met': 'Confirmation reached', 'rotation:critical-filter-exit': 'Critical filter exit',
+      'rotation:provisional-conditional-retention': 'Conditional retention',
+      'rotation:provisional-consecutive-degradation-exit': 'Consecutive degradation exit',
+      'rotation:retained': 'Retained', 'collection:failure': 'Collection failed',
+      'data:not-collected': 'Not collected', 'watch:observation-unavailable': 'Observation unavailable',
+      'watch:critical-filter-suspension': 'Critical filter suspension',
+      'watch:conditional-retention': 'Retained conditionally after one degradation',
+      'watch:consecutive-degradation-exit': 'Exited after two degradations',
+      'watch:isolated-spike': 'Isolated spike under observation',
+      'watch:two-of-three-confirmed': 'Two of three distinct closes confirmed',
+      'watch:awaiting-confirmation': 'Awaiting another closed-candle confirmation' })[value] ?? 'Unrecognized reason';
+    const statusLabel = { SUCCESS_WITH_CANDIDATES: 'Candidates available', SUCCESS_NO_ELIGIBLE_CANDIDATES: 'No eligible candidates',
+      INSUFFICIENT_OR_STALE_DATA: 'Insufficient or stale data', COLLECTION_FAILURE: 'Collection failed' };
+    const healthLabel = { NOT_OBSERVED: 'Not observed', VALID_DATA: 'Valid data', PARTIAL_OR_STALE: 'Partial or stale data',
+      COLLECTION_FAILURE: 'Collection failed', HISTORICAL_OBSERVATION_EXPIRED: 'Historical observation expired' };
+    const errorLabel = { CYCLE_ALREADY_RUNNING_OR_UNRECOVERED: 'A round is running or its lock needs review.',
+      FIXTURE_IDENTITY_MISMATCH: 'The fixture changed; this history cannot be reused.',
+      STATE_SCHEMA_INVALID: 'Stored state is invalid.', PROFILE_NOT_AVAILABLE: 'Profile unavailable.',
+      ORIGIN_NOT_ALLOWED: 'This action is available only from the local Sentinel page.' };
+    const readableError = value => errorLabel[value] ?? 'The request could not be completed.';
+    const displayTime = value => value ? new Date(value).toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }) : '—';
+    const displayAge = value => value === null ? '—' : `${Math.floor(value / 60000)} min`;
+    function textCell(row, value) { const cell = row.insertCell(); cell.textContent = String(value ?? '—'); return cell; }
+    function render(state) {
+      current = state;
+      document.getElementById('health').textContent = `Fixed synthetic · ${healthLabel[state.health] ?? 'Unknown'}`
+        + (state.scheduleFailure ? ` · Schedule stopped: ${readableError(state.scheduleFailure)}` : '');
+      document.getElementById('last').textContent = displayTime(state.lastRound?.closeAt);
+      document.getElementById('next').textContent = displayTime(state.nextRoundAt);
+      document.getElementById('coverage').textContent = state.lastRound ? `${state.lastRound.evaluatedCount}/${state.lastRound.universeCount}` : '—';
+      const candidates = new Set(state.newCandidates);
+      const rows = state.rows.filter(item => tab === 'eligible' ? item.state === 'ELIGIBLE'
+        : tab === 'new' ? candidates.has(item.symbol) : item.state !== 'ELIGIBLE');
+      tbody.replaceChildren();
+      if (!rows.length) { const row = tbody.insertRow(); const cell = row.insertCell(); cell.colSpan = 8; cell.className = 'muted'; cell.textContent = 'No pairs in this list.'; }
+      for (const item of rows) {
+        const row = tbody.insertRow();
+        textCell(row, item.symbol);
+        const stateCell = textCell(row, stateLabel[item.state] ?? 'Unknown'); stateCell.className = `badge ${item.state}`;
+        textCell(row, `${item.confirmations ?? 0}/${item.confirmationWindow ?? 3}`);
+        textCell(row, (item.reasons ?? []).map(reasonLabel).join(', ') || '—');
+        textCell(row, item.state === 'STALE' && item.historicalState === 'ELIGIBLE' ? 'Observation expired' : changeLabel[item.change] ?? '—');
+        textCell(row, displayTime(item.lastObservedAt));
+        textCell(row, displayAge(item.observationAgeMs));
+        textCell(row, item.profileId);
+      }
+      history.replaceChildren();
+      for (const round of [...state.history].reverse()) {
+        const item = document.createElement('li');
+        const changes = round.changes.map(change => `${change.symbol}: ${stateLabel[change.state] ?? 'Unknown'} (${changeLabel[change.change] ?? 'Changed'})`).join('; ');
+        item.textContent = `${displayTime(round.closeAt)} · ${statusLabel[round.status] ?? 'Outcome unknown'} · ${changes || 'No pairs'}`;
+        history.append(item);
+      }
+      notice.textContent = state.lastRound ? `${statusLabel[state.lastRound.status] ?? 'Outcome unknown'} · ${state.lastRound.trigger === 'SCHEDULE' ? 'Scheduled' : 'Manual'} · ${state.parameterRevision ?? 'Version unavailable'} · historical replay only` : 'Awaiting first observation.';
+    }
+    async function getState() { const response = await fetch(`/api/state?profile=${encodeURIComponent(profile.value)}`); if (!response.ok) throw new Error(`State unavailable (${response.status})`); render(await response.json()); }
+    refresh.addEventListener('click', async () => {
+      refresh.disabled = true;
+      try {
+        const response = await fetch(`/api/refresh?profile=${encodeURIComponent(profile.value)}`, { method: 'POST' });
+        const data = await response.json(); if (!response.ok) throw new Error(readableError(data.error));
+        render(data.state); notice.textContent += ` · ${data.cycle === 'NO_NEW_OBSERVATION' ? 'No new observation' : 'Round recorded'}`;
+      } catch (error) { notice.textContent = String(error); }
+      finally { refresh.disabled = false; }
+    });
+    document.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', () => {
+      tab = button.dataset.tab;
+      document.querySelectorAll('[data-tab]').forEach(item => item.classList.toggle('active', item === button));
+      if (current) render(current);
+    }));
+    profile.addEventListener('change', () => getState().catch(error => { notice.textContent = String(error); }));
+    getState().catch(error => { notice.textContent = String(error); });
+  </script>
+</body>
+</html>
