@@ -9,7 +9,8 @@ const baseline = {
   condorRevision: 'd89e74f2e3e273bea102c64e4977118e6a88084f',
   apiClientRevision: 'dae015a3c513879ed06a55cf2b2c10e5772c0962',
   apiClientVersion: 'v1.5.9',
-  apiServerRevision: '2494e847538bb7b819495cbc30eb4ef828feaacd',
+  apiServerRevision: 'd171a714a709da44f5d0780f72bb323bf1b00617',
+  hummingbotCoreRevision: '3a28e762b8a39cb5d57432e5eed9f50ec30b7425',
 };
 
 const now = () => new Date('2026-09-17T12:00:00.000Z');

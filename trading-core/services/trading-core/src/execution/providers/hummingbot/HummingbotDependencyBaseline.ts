@@ -10,7 +10,11 @@ export const AXODUS_HUMMINGBOT_DEPENDENCY_BASELINE = Object.freeze({
   }),
   apiServer: Object.freeze({
     repository: 'https://github.com/Axodus/hummingbot-api',
-    revision: '2494e847538bb7b819495cbc30eb4ef828feaacd',
+    revision: 'd171a714a709da44f5d0780f72bb323bf1b00617',
+  }),
+  hummingbotCore: Object.freeze({
+    repository: 'https://github.com/Axodus/tradingbot',
+    revision: '3a28e762b8a39cb5d57432e5eed9f50ec30b7425',
   }),
 } as const);
 
@@ -30,6 +34,7 @@ export function assertHummingbotBaseline(
     apiClientRevision: string;
     apiClientVersion: string;
     apiServerRevision: string;
+    hummingbotCoreRevision: string;
   },
 ): void {
   const expected = AXODUS_HUMMINGBOT_DEPENDENCY_BASELINE;
@@ -38,6 +43,7 @@ export function assertHummingbotBaseline(
     actual.apiClientRevision === expected.apiClient.revision ? undefined : `client revision ${actual.apiClientRevision}`,
     actual.apiClientVersion === expected.apiClient.version ? undefined : `client version ${actual.apiClientVersion}`,
     actual.apiServerRevision === expected.apiServer.revision ? undefined : `server revision ${actual.apiServerRevision}`,
+    actual.hummingbotCoreRevision === expected.hummingbotCore.revision ? undefined : `core revision ${actual.hummingbotCoreRevision}`,
   ].filter((value): value is string => value !== undefined);
 
   if (mismatches.length > 0) {

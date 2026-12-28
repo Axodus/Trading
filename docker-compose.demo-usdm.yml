@@ -1,0 +1,35 @@
+name: axodus-demo-usdm
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: axodus_demo_one_shot
+      POSTGRES_USER: axodus_demo_one_shot
+      POSTGRES_PASSWORD: local_isolated_db_only
+    volumes: [demo_order_pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U axodus_demo_one_shot -d axodus_demo_one_shot"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  run:
+    build:
+      context: ./trading-core
+      dockerfile: services/trading-core/dev/sandbox-usdm/Dockerfile
+    depends_on:
+      db: { condition: service_healthy }
+    user: "${AXODUS_DEMO_UID:?set AXODUS_DEMO_UID}:${AXODUS_DEMO_GID:?set AXODUS_DEMO_GID}"
+    environment:
+      AXODUS_DEMO_ORDER_OPT_IN: ONE_SHOT
+      HOME: /home/node
+    volumes:
+      - ${HOME}/.config/axodus/binance-usdm-demo.json:/home/node/.config/axodus/binance-usdm-demo.json:ro
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 512m
+    cpus: 1.0
+volumes:
+  demo_order_pg:

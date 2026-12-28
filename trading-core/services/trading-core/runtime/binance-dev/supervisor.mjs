@@ -3,10 +3,13 @@ import { open, lstat } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import { prepareSession, loadSession, readJson, heartbeat, finishSession, recoverSession, recoverByIdentity } from './session.mjs';
+import { armPhysicalHardStop } from './physical-hard-stop.mjs';
 import { DockerSessionAdapter } from './docker-adapter.mjs';
 
-export async function superviseOffline({ root, authorization, image, adapter = new DockerSessionAdapter(image), launchWatchdog, now = Date.now }) {
+export async function superviseOffline({ root, authorization, image, adapter = new DockerSessionAdapter(image), launchWatchdog, now = Date.now, hardStopOptions = {} }) {
   const session = await prepareSession({ root, authorization, now: now(), environmentVariableNames: Object.keys(process.env) });
+  const guard = armPhysicalHardStop(session, adapter, { ...hardStopOptions, now, role: 'supervisor',
+    finalize: () => finishSession(session, adapter, 'HARD_STOP', now()) });
   let timer, child, childExit, interrupted = false;
   const interrupt = () => { interrupted = true; void heartbeat(session, 'INTERRUPTED').catch(() => {}); };
   process.once('SIGTERM', interrupt); process.once('SIGINT', interrupt);
@@ -26,7 +29,7 @@ export async function superviseOffline({ root, authorization, image, adapter = n
     childExit.then(() => { watchdogFailed = true; if (!startupComplete) interrupt(); }, () => { watchdogFailed = true; interrupt(); });
     await heartbeat(session, 'STARTING', now());
     timer = setInterval(() => { void heartbeat(session, interrupted ? 'INTERRUPTED' : 'STARTING').catch(() => { interrupted = true; }); }, 500);
-    await adapter.start(session);
+    await Promise.race([adapter.start(session), guard.done.then(() => { throw new Error('PHYSICAL_STOP_DURING_START'); })]);
     try { await lstat(join(session.directory, 'control', 'outcome.json')); throw new Error('SESSION_ALREADY_TERMINATED_DURING_START'); }
     catch (error) { if (error.code !== 'ENOENT') throw error; }
     if (watchdogFailed || interrupted || now() >= session.plannedDeadline) throw new Error('SESSION_START_ABORTED');
@@ -34,13 +37,15 @@ export async function superviseOffline({ root, authorization, image, adapter = n
     clearInterval(timer);
     await heartbeat(session, 'RUNNING', now());
     timer = setInterval(() => { void heartbeat(session, interrupted ? 'INTERRUPTED' : 'RUNNING').catch(() => { interrupted = true; }); }, 500);
-    await childExit;
+    await Promise.race([childExit, guard.done]);
+    if (guard.fired) return await guard.done;
     try { return await readJson(join(session.directory, 'control', 'outcome.json')); }
-    catch { return finishSession(session, adapter, 'WATCHDOG_INTERRUPTED', now()); }
+    catch { return await finishSession(session, adapter, 'WATCHDOG_INTERRUPTED', now()); }
   } catch (error) {
-    return finishSession(session, adapter, 'SUPERVISOR_FAILURE', now());
+    if (guard.fired) return await guard.done;
+    return await finishSession(session, adapter, 'SUPERVISOR_FAILURE', now());
   } finally {
-    clearInterval(timer); process.removeListener('SIGTERM', interrupt); process.removeListener('SIGINT', interrupt);
+    guard.cancel(); clearInterval(timer); process.removeListener('SIGTERM', interrupt); process.removeListener('SIGINT', interrupt);
   }
 }
 

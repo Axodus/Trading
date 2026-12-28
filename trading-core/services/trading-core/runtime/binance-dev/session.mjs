@@ -3,6 +3,7 @@ import { mkdir, lstat, realpath, open, readFile, readdir, rename, unlink, link }
 import { createHash, randomUUID } from 'node:crypto';
 import { join, resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
+import { armPhysicalHardStop, requirePhysicalLaunchWindow } from './physical-hard-stop.mjs';
 import { BINANCE_DEV_RUNTIME_CONTRACT as contract, assertBinanceDevSessionAuthorization, BinanceDevSessionLedger } from './compiled.mjs';
 
 export async function safeDirectory(path, create = false) {
@@ -39,6 +40,7 @@ export function deadlines(consumedAt, authorization) {
 export async function prepareSession({ root, authorization, now = Date.now(), targetEnvironment = 'DEV', environmentVariableNames = [], mode = 'OFFLINE_FIXTURE' }) {
   assertBinanceDevSessionAuthorization(authorization, targetEnvironment, now, environmentVariableNames);
   if (mode !== 'OFFLINE_FIXTURE') throw new Error('SESSION_NETWORK_NOT_AUTHORIZED');
+  requirePhysicalLaunchWindow(deadlines(new Date(now).toISOString(), authorization), now);
   authorization = { ...authorization };
   await safeDirectory(root); await safeDirectory(join(root, 'ledger'), true); await safeDirectory(join(root, 'sessions'), true);
   const project = sessionProject(authorization), token = randomUUID();
@@ -132,18 +134,23 @@ export async function verifyArtifacts(session) {
   } catch (error) { return { valid: false, integrity: 'PARTIAL', reason: error.code ?? error.message }; }
 }
 
-export async function finishSession(session, adapter, reason, now = Date.now()) {
+export async function finishSession(session, adapter, reason, now = Date.now(), options = {}) {
   const terminalFile = join(session.directory, 'control', 'outcome.json');
   // Cleanup is scoped and idempotent even if two surviving controllers race.
   let cleanup = false, cleanupError;
-  try { await adapter.cleanup(session); cleanup = true; } catch (error) { cleanupError = error.message; }
+  try { await adapter.cleanup(session, options); cleanup = true; } catch (error) { cleanupError = error.message; }
+  if (options.recovery && !cleanup) throw new Error(`RECOVERY_CLEANUP_FAILED: ${cleanupError}`);
+  await session.physicalStopCompletion;
   let outcome;
   try { outcome = await readJson(terminalFile); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   if (!outcome) {
     const integrity = await verifyArtifacts(session);
-    const complete = cleanup && reason === 'NORMAL_EXIT' && now >= session.plannedDeadline && now < session.hardDeadline && integrity.normalTermination && integrity.valid && integrity.integrity === 'COMPLETE' && integrity.booksLive && integrity.hasTrades;
-    const result = !cleanup ? 'CLEANUP_FAILED' : complete ? 'COMPLETED' : reason === 'HARD_STOP' ? 'HARD_STOP' : 'FAILED';
-    outcome = { schemaVersion: '1', project: session.project, token: session.token, mode: 'OFFLINE_FIXTURE', reason, result, integrity, cleanup, cleanupError: cleanupError ?? null, stoppedAt: new Date(now).toISOString() };
+    await session.physicalStopCompletion;
+    const enforcement = session.hardStopEnforcement;
+    if (enforcement) reason = 'HARD_STOP';
+    const complete = cleanup && !enforcement && reason === 'NORMAL_EXIT' && now >= session.plannedDeadline && now < session.hardDeadline && integrity.normalTermination && integrity.valid && integrity.integrity === 'COMPLETE' && integrity.booksLive && integrity.hasTrades;
+    const result = !cleanup || enforcement?.status === 'FAILED' ? 'CLEANUP_FAILED' : complete ? 'COMPLETED' : reason === 'HARD_STOP' ? 'HARD_STOP' : 'FAILED';
+    outcome = { schemaVersion: '1', project: session.project, token: session.token, mode: 'OFFLINE_FIXTURE', reason, result, integrity, cleanup, cleanupError: cleanupError ?? null, stoppedAt: new Date(now).toISOString(), ...(enforcement ? { enforcement } : {}), ...(session.cleanupEvidence ? { cleanupEvidence: session.cleanupEvidence } : {}) };
     try { await durableJson(terminalFile, outcome, true); }
     catch (error) { if (error.code !== 'EEXIST') throw error; outcome = await readJson(terminalFile); }
   }
@@ -164,19 +171,52 @@ export async function finishSession(session, adapter, reason, now = Date.now()) 
 }
 
 export async function recoverSession(session, adapter, now = Date.now()) {
-  // Recovery may only clean up. It never starts or repeats a consumed session.
-  return finishSession(session, adapter, 'SUPERVISOR_INTERRUPTED', now);
+  // Return the original outcome for existing callers, with a separate receipt.
+  const terminalFile = join(session.directory, 'control', 'outcome.json');
+  let originalOutcome;
+  try { originalOutcome = await readJson(terminalFile); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  if (originalOutcome && (originalOutcome.project !== session.project || originalOutcome.token !== session.token
+    || !['COMPLETED', 'FAILED', 'HARD_STOP', 'CLEANUP_FAILED'].includes(originalOutcome.result))) throw new Error('RECOVERY_ORIGINAL_TERMINAL_INVALID');
+  const protectedFiles = [join(session.directory, 'control', 'outcome.json'),
+    join(session.root, 'ledger', `authorization-${session.authorization.authorizationId}.json`),
+    join(session.root, 'ledger', `run-${session.authorization.runId}.json`),
+    join(session.root, 'ledger', `terminal-${session.authorization.authorizationId}.json`)];
+  const before = {};
+  for (const path of protectedFiles) {
+    try { before[path] = (await digestFile(path)).sha256; }
+    catch (error) { if (error.code !== 'ENOENT') throw error; }
+  }
+  const receipt = { schemaVersion: '1', project: session.project, token: session.token,
+    recoveredAt: new Date(now).toISOString(), recoveryResult: 'FAILED', resourcesAbsent: false,
+    originalSessionResult: originalOutcome?.result ?? null, originalIntegrity: originalOutcome?.integrity ?? null,
+    terminalPreserved: false, protectedSha256: before };
+  try {
+    const outcome = await finishSession(session, adapter, 'SUPERVISOR_INTERRUPTED', now, { recovery: true });
+    if (originalOutcome && JSON.stringify(outcome) !== JSON.stringify(originalOutcome)) throw new Error('RECOVERY_ORIGINAL_TERMINAL_CHANGED');
+    for (const [path, digest] of Object.entries(before)) {
+      if ((await digestFile(path)).sha256 !== digest) throw new Error('RECOVERY_TERMINAL_OR_LEDGER_CHANGED');
+    }
+    receipt.recoveryResult = 'PASS_RECOVERY'; receipt.resourcesAbsent = true; receipt.terminalPreserved = true;
+    await durableJson(join(session.directory, 'control', `recovery-${randomUUID()}.json`), receipt, true);
+    return outcome;
+  } catch (error) {
+    receipt.error = error.message;
+    await durableJson(join(session.directory, 'control', `recovery-${randomUUID()}.json`), receipt, true);
+    throw error;
+  }
 }
 
 export async function watchSession(session, adapter, { now = Date.now, monotonic = () => performance.now(), sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), heartbeatTimeoutMs = 2500, setTimer = setTimeout, clearTimer = clearTimeout } = {}) {
-  const wallStart = now(), monoStart = monotonic(); let stopping = false, ended = false, hardTimer;
-  const hardStop = new Promise((resolve, reject) => {
-    hardTimer = setTimer(() => { ended = true; void finishSession(session, adapter, 'HARD_STOP', Math.max(now(), session.hardDeadline)).then(resolve, reject); }, Math.max(0, session.hardDeadline - wallStart));
-  });
+  const wallStart = now(), monoStart = monotonic(); let stopping = false, ended = false;
+  const clockNow = () => Math.max(now(), wallStart + monotonic() - monoStart);
+  const guard = armPhysicalHardStop(session, adapter, { now: clockNow, setTimer, clearTimer,
+    finalize: () => { ended = true; return finishSession(session, adapter, 'HARD_STOP', clockNow()); } });
+  const hardStop = guard.done;
   const monitor = async () => {
   while (!ended) {
     const clock = Math.max(now(), wallStart + monotonic() - monoStart);
-    if (clock >= session.hardDeadline) return finishSession(session, adapter, 'HARD_STOP', clock);
+    if (clock >= guard.plan.forceAt) return guard.trigger();
     let usage, beat, state;
     try {
       usage = await artifactUsage(join(session.directory, 'artifacts'));
@@ -203,7 +243,7 @@ export async function watchSession(session, adapter, { now = Date.now, monotonic
   return hardStop;
   };
   try { return await Promise.race([monitor(), hardStop]); }
-  finally { ended = true; clearTimer(hardTimer); }
+  finally { ended = true; guard.cancel(); }
 }
 
 export async function recoverByIdentity(root, authorizationId, runId, adapter, now = Date.now()) {

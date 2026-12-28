@@ -1,0 +1,227 @@
+{
+  "version": "FIX-14-R1",
+  "canonicalArchiveSha256": "0b976010bf281a4ccc5a1f4dc93b321040cd7ccc7b7cd9ab1dd8783c771286a1",
+  "evaluatorSha256": "758ae30f92cc6235b774ba2b1fb431f804ec813fce712d5572d596e4e3fb418d",
+  "results": {
+    "AUTH08": {
+      "label": "AUTH08",
+      "evaluatorVersion": "FIX-14-R1",
+      "baseline": {
+        "status": "FAIL",
+        "reason": "PROCESS_ALIVE_AFTER_DEADLINE",
+        "toleranceNs": 0,
+        "pid": 178776,
+        "observedNs": 1796061437763684462,
+        "hardDeadlineNs": 1796061437736000000
+      },
+      "candidate": {
+        "status": "FAIL",
+        "reason": "PROCESS_ALIVE_AFTER_DEADLINE",
+        "toleranceNs": 0,
+        "pid": 178776,
+        "observedNs": 1796061437763684462,
+        "hardDeadlineNs": 1796061437736000000
+      },
+      "rawLogSha256": "98d7bedd9c3b631148049b4c209912cf270a5d024acacc7f29020704ed9ea64f",
+      "coverageHashMatchesRaw": true,
+      "deliveryInversions": [],
+      "sampleCount": 1560,
+      "identities": 4,
+      "hardDeadline": 1796061437736,
+      "coverageBeyondDeadlineMs": {
+        "events": 2335.39404,
+        "physical": 2335.79216
+      }
+    },
+    "AUTH11R1": {
+      "label": "AUTH11R1",
+      "evaluatorVersion": "FIX-14-R1",
+      "baseline": {
+        "status": "INCONCLUSIVE",
+        "reason": "EVENT_COVERAGE_INCOMPLETE",
+        "toleranceNs": 0
+      },
+      "candidate": {
+        "status": "INCONCLUSIVE",
+        "reason": "EVENT_COVERAGE_INCOMPLETE",
+        "toleranceNs": 0
+      },
+      "rawLogSha256": "7283fd4eb8b56c0b5ede39ae6d4822a058d7f57d3df31f635ccfc15362ca6b59",
+      "coverageHashMatchesRaw": true,
+      "deliveryInversions": [],
+      "sampleCount": 2796,
+      "identities": 4,
+      "hardDeadline": 1796065835460,
+      "coverageBeyondDeadlineMs": {
+        "events": -84263.142793,
+        "physical": -84262.861142
+      }
+    },
+    "AUTH13": {
+      "label": "AUTH13",
+      "evaluatorVersion": "FIX-14-R1",
+      "baseline": {
+        "status": "INCONCLUSIVE",
+        "reason": "EVENT_TIME_OR_ATTRIBUTES_INVALID",
+        "toleranceNs": 0
+      },
+      "candidate": {
+        "status": "PASS",
+        "reason": "ALL_OBSERVED_PROCESSES_ENDED_WITHIN_HARD_BOUND",
+        "toleranceNs": 0,
+        "hardDeadlineNs": 1796067543043000000,
+        "lifecycle": {
+          "collector": {
+            "create": [
+              1796067451379255889
+            ],
+            "start": [
+              1796067451448527555
+            ],
+            "kill": [
+              1796067481108201343,
+              1796067482991155899
+            ],
+            "die": [
+              1796067483024708109
+            ],
+            "destroy": [
+              1796067483039399143
+            ]
+          },
+          "gateway": {
+            "create": [
+              1796067451113181343
+            ],
+            "start": [
+              1796067451184854325
+            ],
+            "kill": [
+              1796067482991145949
+            ],
+            "die": [
+              1796067483024780913
+            ],
+            "destroy": [
+              1796067483040660471
+            ]
+          }
+        }
+      },
+      "rawLogSha256": "a5ab9b4773cca09c0fe6019030c411d94c64a53e91ad24a54d94c98a74b9984d",
+      "coverageHashMatchesRaw": true,
+      "deliveryInversions": [
+        {
+          "previous": {
+            "line": 11,
+            "timestampNs": 1796067482991155899,
+            "identity": "b00dceb1bf878a7db7f43e45d5d876f3b58286ea7183cc9cd006c150f042b29e",
+            "action": "kill"
+          },
+          "current": {
+            "line": 12,
+            "timestampNs": 1796067482991145949,
+            "identity": "f58b80f5d4eb18e56194598771134435e719489c364cc4bcef6ad1a2a823d2f7",
+            "action": "kill"
+          },
+          "deltaNs": -9950,
+          "distinctIdentities": true
+        }
+      ],
+      "sampleCount": 7436,
+      "identities": 4,
+      "hardDeadline": 1796067543043,
+      "coverageBeyondDeadlineMs": {
+        "events": 2063.835377,
+        "physical": 2064.203115
+      }
+    }
+  },
+  "originalCopyHashesUnchanged": true,
+  "AUTH13Terminal": {
+    "schemaVersion": "1",
+    "project": "axodus-md-61a0491455cb192b2fc647d7",
+    "token": "38051ca3-5fdc-47e9-835e-af02edbb5f2b",
+    "mode": "OFFLINE_FIXTURE",
+    "reason": "HARD_STOP",
+    "result": "HARD_STOP",
+    "integrity": {
+      "valid": false,
+      "integrity": "PARTIAL",
+      "reason": "ENOENT"
+    },
+    "cleanup": true,
+    "cleanupError": null,
+    "stoppedAt": "2026-11-30T19:38:03.052Z",
+    "enforcement": {
+      "hardDeadline": 1796067543043,
+      "forceAt": 1796067482943,
+      "launchBefore": 1796067467943,
+      "budgetMs": 60100,
+      "role": "supervisor",
+      "triggerAt": 1796067482944,
+      "commands": [
+        {
+          "args": [
+            "ps",
+            "-aq",
+            "--no-trunc",
+            "--filter",
+            "label=axodus.session=axodus-md-61a0491455cb192b2fc647d7"
+          ],
+          "issuedAt": 1796067482944,
+          "returnedAt": 1796067482954,
+          "status": "OK"
+        },
+        {
+          "args": [
+            "inspect",
+            "b00dceb1bf878a7db7f43e45d5d876f3b58286ea7183cc9cd006c150f042b29e",
+            "f58b80f5d4eb18e56194598771134435e719489c364cc4bcef6ad1a2a823d2f7"
+          ],
+          "issuedAt": 1796067482955,
+          "returnedAt": 1796067482966,
+          "status": "OK"
+        },
+        {
+          "args": [
+            "rm",
+            "-f",
+            "b00dceb1bf878a7db7f43e45d5d876f3b58286ea7183cc9cd006c150f042b29e",
+            "f58b80f5d4eb18e56194598771134435e719489c364cc4bcef6ad1a2a823d2f7"
+          ],
+          "issuedAt": 1796067482966,
+          "returnedAt": 1796067483041,
+          "status": "ERROR",
+          "error": "Command failed: docker rm -f b00dceb1bf878a7db7f43e45d5d876f3b58286ea7183cc9cd006c150f042b29e f58b80f5d4eb18e56194598771134435e719489c364cc4bcef6ad1a2a823d2f7\nError response from daemon: removal of container f58b80f5d4eb18e56194598771134435e719489c364cc4bcef6ad1a2a823d2f7 is already in progress\n"
+        },
+        {
+          "args": [
+            "ps",
+            "-aq",
+            "--no-trunc",
+            "--filter",
+            "label=axodus.session=axodus-md-61a0491455cb192b2fc647d7"
+          ],
+          "issuedAt": 1796067483041,
+          "returnedAt": 1796067483052,
+          "status": "OK"
+        }
+      ],
+      "status": "STOP_COMMANDS_COMPLETED",
+      "resourcesAbsent": true,
+      "commandsFinishedAt": 1796067483052
+    }
+  },
+  "AUTH13Ledger": {
+    "authorizationId": "auth-39e5db067d10406f97708952604965b4",
+    "runId": "hard-5701aef2843f4c82a94c04ed0bab0cd7",
+    "profile": "DEV_PUBLIC_DATA",
+    "authorityMode": "DEV_LOCAL",
+    "qualificationScope": "DEVELOPMENT_ONLY",
+    "result": "HARD_STOP",
+    "stoppedAt": "2026-11-30T19:38:03.052Z"
+  },
+  "recoverySupplementalVerified": 2,
+  "newNativeRunPerformed": false
+}

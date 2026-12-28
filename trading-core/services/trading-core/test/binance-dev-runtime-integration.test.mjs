@@ -10,6 +10,7 @@ import { collectFixture } from '../runtime/binance-dev/worker.mjs';
 import { prepareSession, loadSession, heartbeat, finishSession, recoverSession, watchSession, deadlines, readJson, verifyArtifacts, recoverByIdentity, sessionProject } from '../runtime/binance-dev/session.mjs';
 import { createHash } from 'node:crypto';
 import { DockerSessionAdapter, assertLaunchWindow } from '../runtime/binance-dev/docker-adapter.mjs';
+import { PHYSICAL_STOP_BUDGET_MS } from '../runtime/binance-dev/physical-hard-stop.mjs';
 import { superviseOffline } from '../runtime/binance-dev/supervisor.mjs';
 import { BinancePilotArtifactSink, BinanceDevSessionLedger } from '../runtime/binance-dev/compiled.mjs';
 const time = Date.parse('2026-11-30T12:00:00.000Z');
@@ -17,6 +18,7 @@ const auth = (changes = {}) => ({ schemaVersion: '1', authorizationId: 'a1', run
 async function fixture(work) { const root = await mkdtemp(join(tmpdir(), 'axodus-md03-')); await chmod(root, 0o700); try { return await work(root); } finally { await rm(root, { recursive: true, force: true }); } }
 class Adapter {
   state = { collector: 'running', gateway: 'running', exitCode: 0 }; cleanups = 0; stops = 0; starts = 0;
+  async forceStop() { this.state.collector = 'absent'; this.state.gateway = 'absent'; }
   async start() { this.starts++; }
   async inspect() { return { ...this.state }; }
   async stopCollector() { this.stops++; this.state.collector = 'exited'; }
@@ -124,6 +126,25 @@ describe('DEV integration 03 — offline contracts and lifecycle', () => {
     const retry = await recoverSession(session, new Adapter(), time + 2000); assert.equal(retry.result, 'CLEANUP_FAILED');
     await assert.rejects(() => readFile(join(root, 'active.json')), /ENOENT/);
   }));
+  it('recovers CLEANUP_FAILED resources while preserving the original terminal and writing a separate recovery receipt', async () => fixture(async (root) => {
+    const session = await prepareSession({ root, authorization: auth(), now: time });
+    const original = await finishSession(session, { async cleanup() { throw new Error('removal in progress'); } }, 'HARD_STOP', time + 100);
+    assert.equal(original.result, 'CLEANUP_FAILED');
+    const originalBytes = await readFile(join(session.directory, 'control', 'outcome.json'));
+    await recoverSession(session, new Adapter(), time + 200);
+    await recoverSession(session, new Adapter(), time + 300);
+    assert.deepEqual(await readFile(join(session.directory, 'control', 'outcome.json')), originalBytes);
+    const receipts = (await readdir(join(session.directory, 'control'))).filter((name) => name.startsWith('recovery-'));
+    assert.equal(receipts.length, 2);
+    for(const name of receipts){
+      const receipt = await readJson(join(session.directory, 'control', name));
+      assert.equal(receipt.originalSessionResult, 'CLEANUP_FAILED');
+      assert.equal(receipt.recoveryResult, 'PASS_RECOVERY');
+      assert.equal(receipt.resourcesAbsent, true);
+      assert.equal(receipt.terminalPreserved, true);
+    }
+    assert.equal((await readJson(join(root, 'ledger', 'terminal-a1.json'))).result, 'CLEANUP_FAILED');
+  }));
   it('terminates on supervisor heartbeat loss independently of the collector', async () => fixture(async (root) => {
     const session = await prepareSession({ root, authorization: auth({ durationMs: 10000 }), now: time });
     const outcome = await watchSession(session, new Adapter(), { now: () => time + 3000, monotonic: () => 0 });
@@ -131,7 +152,7 @@ describe('DEV integration 03 — offline contracts and lifecycle', () => {
   }));
   it('applies hard stop from original deadline even when wall clock rolls backwards', async () => fixture(async (root) => {
     const session = await prepareSession({ root, authorization: auth(), now: time }); let tick = 0;
-    const outcome = await watchSession(session, new Adapter(), { now: () => time, monotonic: () => tick++ ? 122000 : 0 });
+    const outcome = await watchSession(session, new Adapter(), { now: () => time, monotonic: () => tick++ ? session.hardDeadline - time - PHYSICAL_STOP_BUDGET_MS : 0 });
     assert.equal(outcome.result, 'HARD_STOP');
   }));
   it('fails closed on 1.75 GiB usage observed by the external watchdog', async () => fixture(async (root) => {
@@ -165,7 +186,7 @@ describe('DEV integration 03 — offline contracts and lifecycle', () => {
   }));
   it('integrates the worker through its Unix transport and gateway using an in-memory HTTP boundary', async () => fixture(async (root) => {
     const start = Date.now();
-    const authorization = auth({ issuedAt: new Date(start - 1000).toISOString(), expiresAt: new Date(start + 60000).toISOString(), durationMs: 350 });
+    const authorization = auth({ issuedAt: new Date(start - 1000).toISOString(), expiresAt: new Date(start + 120000).toISOString(), durationMs: 350 });
     const session = await prepareSession({ root, authorization, now: start });
     const handler = createGatewayHandler(createFixtureUpstream()), requests = [];
     const request = (options, callback) => {
@@ -260,5 +281,40 @@ describe('DEV integration 03 — offline contracts and lifecycle', () => {
     const adapter = new DockerSessionAdapter('sha256:' + '0'.repeat(64), async (args) => { calls.push(args); return { stdout: args[0] === 'ps' ? id : JSON.stringify([{ Config: { Labels: { 'axodus.session': 'foreign' } }, State: {} }]) }; });
     await assert.rejects(() => adapter.cleanup({ project }), /OWNERSHIP_MISMATCH/);
     assert.equal(calls.some((args) => args[0] === 'rm'), false);
+  });
+  it('reconciles a concurrent removal within the existing bounded cleanup window', async () => {
+    let exists = true, removals = 0, polls = 0, clock = 0;
+    const id = 'c'.repeat(64), project = 'axodus-md-race';
+    const run = async (args) => {
+      if (args[0] === 'ps' && args[1] === '-aq') return { stdout: exists ? id : '' };
+      if (args[0] === 'inspect') return { stdout: JSON.stringify([{ Id: id, Image: 'sha256:' + 'a'.repeat(64), Config: { Labels: {
+        'axodus.session': project, 'com.docker.compose.project': project, 'com.docker.compose.service': 'collector'
+      } }, State: { Status: 'running', ExitCode: 0 } }]) };
+      if (args[0] === 'rm') { removals++; if (removals === 1) throw Object.assign(new Error('removal in progress'), { stderr: 'removal in progress' }); exists = false; return { stdout: id }; }
+      if (args[0] === 'ps' && args.includes('--format')) {
+        polls++;
+        return { stdout: exists ? JSON.stringify({ ID: id, Labels: `axodus.session=${project},com.docker.compose.project=${project}` }) : '' };
+      }
+      throw new Error(`unexpected ${args.join(' ')}`);
+    };
+    const trace = { commands: [] };
+    const adapter = new DockerSessionAdapter('sha256:' + 'a'.repeat(64), run, () => clock,
+      { monotonic: () => clock, sleep: async (ms) => { clock += ms; } });
+    await adapter.forceStop({ project, hardDeadline: 10000 }, trace);
+    assert.equal(trace.resourcesAbsent, true); assert.equal(trace.remainingIds.length, 0);
+    assert.ok(polls >= 2); assert.equal(removals, 2);
+  });
+  it('accepts independently inventoried absence when a peer finishes before inspection', async () => {
+    const id='d'.repeat(64), project='axodus-md-peer-finished'; let rmCalled=false;
+    const adapter=new DockerSessionAdapter('sha256:'+'a'.repeat(64), async (args) => {
+      if(args[0]==='ps' && args[1]==='-aq')return {stdout:id};
+      if(args[0]==='inspect')throw Object.assign(new Error('No such container'),{stderr:'No such container'});
+      if(args[0]==='ps' && args.includes('--format'))return {stdout:''};
+      if(args[0]==='rm'){rmCalled=true;throw new Error('must not remove uninspected identity');}
+      throw new Error('unexpected command');
+    });
+    const trace={commands:[]};
+    await adapter.forceStop({project,hardDeadline:Date.now()+10000},trace);
+    assert.equal(trace.resourcesAbsent,true);assert.equal(rmCalled,false);
   });
 });
