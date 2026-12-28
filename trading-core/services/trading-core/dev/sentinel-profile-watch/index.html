@@ -94,11 +94,18 @@
       'watch:consecutive-degradation-exit': 'Exited after two degradations',
       'watch:isolated-spike': 'Isolated spike under observation',
       'watch:two-of-three-confirmed': 'Two of three distinct closes confirmed',
-      'watch:awaiting-confirmation': 'Awaiting another closed-candle confirmation' })[value] ?? 'Unrecognized reason';
+      'watch:awaiting-confirmation': 'Awaiting another closed-candle confirmation',
+      'watch:evidence-invalid': 'Observation evidence invalid',
+      'candles:noncanonical-close': 'Latest closed candle does not match this M30 close',
+      'budget:not-reevaluated': 'Not re-evaluated within the five-pair budget',
+      'collection:cancellation-inconclusive': 'Collection cancellation unconfirmed',
+      'base:market-filter': 'Excluded by the base market filter' })[value] ?? 'Unrecognized reason';
     const statusLabel = { SUCCESS_WITH_CANDIDATES: 'Candidates available', SUCCESS_NO_ELIGIBLE_CANDIDATES: 'No eligible candidates',
-      INSUFFICIENT_OR_STALE_DATA: 'Insufficient or stale data', COLLECTION_FAILURE: 'Collection failed' };
+      INSUFFICIENT_OR_STALE_DATA: 'Insufficient or stale data', COLLECTION_FAILURE: 'Collection failed',
+      CANCELLATION_INCONCLUSIVE: 'Cancellation unconfirmed' };
     const healthLabel = { NOT_OBSERVED: 'Not observed', VALID_DATA: 'Valid data', PARTIAL_OR_STALE: 'Partial or stale data',
-      COLLECTION_FAILURE: 'Collection failed', HISTORICAL_OBSERVATION_EXPIRED: 'Historical observation expired' };
+      COLLECTION_FAILURE: 'Collection failed', CANCELLATION_INCONCLUSIVE: 'Cancellation unconfirmed',
+      HISTORICAL_OBSERVATION_EXPIRED: 'Historical observation expired' };
     const errorLabel = { CYCLE_ALREADY_RUNNING_OR_UNRECOVERED: 'A round is running or its lock needs review.',
       FIXTURE_IDENTITY_MISMATCH: 'The fixture changed; this history cannot be reused.',
       STATE_SCHEMA_INVALID: 'Stored state is invalid.', PROFILE_NOT_AVAILABLE: 'Profile unavailable.',

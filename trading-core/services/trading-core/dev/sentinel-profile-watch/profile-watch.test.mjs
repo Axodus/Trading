@@ -42,6 +42,40 @@ test('three distinct observations discover, watch, admit, and retain without dup
   assert.match(raw, /M30:PERSISTUSDT:2026-12-03T12:00:00\.000Z/);
 }));
 
+test('two favorable votes across three distinct closes admit after one valid noncritical negative', async () => workspace(async (root) => {
+  const original = await loadFixture(fixturePath);
+  const fixture = { schemaVersion: 1, profileId: 'M30', cycles: original.cycles.slice(0, 3).map((cycle, index) => ({
+    closeAt: cycle.closeAt, discover: ['PERSISTUSDT'], ...(index === 1 ? { spikeSymbol: 'PERSISTUSDT' } : {}),
+  })) };
+  const watch = createProfileWatch({ store: new ProfileWatchStore(root), fixture });
+  for (let index = 0; index < 3; index++) await watch.runCycle('MANUAL', closeAt(fixture, index));
+  const pair = (await watch.getState(closeAt(fixture, 2))).rows[0];
+  assert.equal(pair.state, 'ELIGIBLE');
+  assert.equal(pair.confirmations, 2);
+  assert.deepEqual(pair.votes.map((vote) => vote.pass), [true, false, true]);
+  assert.equal(new Set(pair.votes.map((vote) => vote.id)).size, 3);
+}));
+
+test('a favorable label on an older closed candle cannot create a vote for the current close', async () => workspace(async (root) => {
+  const original = await loadFixture(fixturePath);
+  const fixture = { schemaVersion: 1, profileId: 'M30', cycles: [
+    { closeAt: original.cycles[0].closeAt, discover: ['PERSISTUSDT'] },
+  ] };
+  const close = closeAt(fixture, 0);
+  const watch = createProfileWatch({ store: new ProfileWatchStore(root), fixture,
+    evaluate: async () => ({ parameterRevision: 'pilot-m30-offline-fixture-v2', history: [{
+      candleCutoffAt: fixture.cycles[0].closeAt, status: 'SUCCESS_WITH_CANDIDATES',
+      coverage: { evaluatedCount: 1 }, rows: [{ symbol: 'PERSISTUSDT',
+        closedCandleCloseTime: close - 1_800_001,
+        reasons: ['liquidity:passed-before-volatility-ranking', 'volatility:persistent-closed-30m'] }],
+    }] }) });
+  await watch.runCycle('MANUAL', close);
+  const row = (await watch.getState(close)).rows[0];
+  assert.equal(row.state, 'STALE');
+  assert.deepEqual(row.votes, []);
+  assert.equal(row.reasons.includes('candles:noncanonical-close'), true);
+}));
+
 test('restart preserves votes; gap is not a negative vote; critical failure suspends immediately', async () => workspace(async (root) => {
   const fixture = await loadFixture(fixturePath);
   const store = new ProfileWatchStore(root);
@@ -52,7 +86,7 @@ test('restart preserves votes; gap is not a negative vote; critical failure susp
   let state = await watch.getState(closeAt(fixture, 3));
   const persist = state.rows.find((row) => row.symbol === 'PERSISTUSDT');
   assert.equal(persist.state, 'STALE');
-  assert.equal(persist.confirmations, 2);
+  assert.equal(persist.confirmations, 3);
   assert.equal(persist.votes.some((vote) => vote.closeAt === fixture.cycles[3].closeAt), false);
   assert.equal(state.rows.find((row) => row.symbol === 'NEWUSDT').state, 'ELIGIBLE');
   await watch.runCycle('MANUAL', closeAt(fixture, 4));
@@ -153,6 +187,8 @@ test('new candidates exclude first-observation liquidity failures and missing da
   assert.deepEqual(state.newCandidates, ['GOODUSDT']);
   assert.equal(state.rows.find((row) => row.symbol === 'ILLIQUIDUSDT').state, 'EXCLUDED');
   assert.equal(state.rows.find((row) => row.symbol === 'MISSUSDT').state, 'STALE');
+  assert.equal(state.lastRound.coverage.excluded.some((item) => item.symbol === 'ILLIQUIDUSDT'), true);
+  assert.equal(state.lastRound.coverage.unavailable.some((item) => item.symbol === 'MISSUSDT'), true);
   assert.equal(state.lastRound.status, 'INSUFFICIENT_OR_STALE_DATA');
 }));
 

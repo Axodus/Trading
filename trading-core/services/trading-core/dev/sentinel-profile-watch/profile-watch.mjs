@@ -49,7 +49,7 @@ export class ProfileWatchStore {
       if (!info.isFile() || info.uid !== process.getuid() || (info.mode & 0o777) !== 0o600
         || info.size > MAX_STATE_BYTES || info.nlink !== 1) throw new Error('STATE_FILE_INVALID');
       const state = JSON.parse(await handle.readFile('utf8'));
-      if (state?.schemaVersion !== 1 || state?.source !== 'FIXED_SYNTHETIC'
+      if (state?.schemaVersion !== 1 || !['FIXED_SYNTHETIC', 'SIMULATED_PUBLIC_REST'].includes(state?.source)
         || !state.profiles?.M30 || !Number.isSafeInteger(state.cursor) || state.cursor < 0
         || !state.profiles.M30.pairs || Array.isArray(state.profiles.M30.pairs)
         || typeof state.profiles.M30.pairs !== 'object'
@@ -102,7 +102,7 @@ function updatePair(previous, row, profileId, closeAt, now) {
     votes: [], state: 'WATCH', everEligible: false, degradationStreak: 0 };
   const priorState = pair.state;
   const closeMs = Date.parse(closeAt);
-  pair.votes = pair.votes.filter((vote) => Date.parse(vote.closeAt) > closeMs - 3 * M30_MS);
+  if (pair.lastCycleAt && Date.parse(pair.lastCycleAt) >= closeMs) return pair;
   const duplicate = pair.votes.some((vote) => vote.id === voteIdentity(profileId, row.symbol, closeAt));
   if (duplicate) return pair;
   const reasons = row.reasons ?? [];
@@ -111,23 +111,31 @@ function updatePair(previous, row, profileId, closeAt, now) {
     || reason.startsWith('book:spread-or-depth-filter-failed'));
   const pass = reasons.includes('volatility:persistent-closed-30m');
   const peak = reasons.includes('volatility:single-candle-concentration');
+  const closedCandleValid = row.closedCandleCloseTime === closeMs - 1;
+  const evidenceInvalid = unavailable || !closedCandleValid || !(critical || pass || peak);
+  pair.lastCycleAt = closeAt;
+  pair.lastProcessedObservationId = voteIdentity(profileId, row.symbol, closeAt);
   pair.lastAttemptAt = closeAt;
   pair.reasons = reasons.filter((reason) => !reason.startsWith('rotation:'));
   pair.rank = row.rank ?? null;
   pair.lastMetrics = { volume1hUSDT: row.quoteVolumeByWindow?.['1h'] ?? null,
     volume4hUSDT: row.quoteVolumeByWindow?.['4h'] ?? null, spreadBps: row.spreadBps ?? null,
     depthUSDT: row.depthNotional ?? null, volatilityM30: row.volatility30m ?? null };
-  if (unavailable) {
+  if (evidenceInvalid) {
     pair.state = 'STALE';
     pair.change = 'DADOS_INSUFICIENTES';
     pair.freshness = 'UNAVAILABLE';
     pair.degradationStreak = 0;
-    pair.reasons.push('watch:observation-unavailable');
+    pair.reasons.push(unavailable ? 'watch:observation-unavailable'
+      : !closedCandleValid ? 'candles:noncanonical-close' : 'watch:evidence-invalid');
   } else {
+    pair.votes = pair.votes.filter((vote) => Date.parse(vote.closeAt) > closeMs - 3 * M30_MS);
+    pair.lastClosedCandleCloseTime = row.closedCandleCloseTime;
     pair.lastObservedAt = closeAt;
     pair.freshness = 'VALID';
     pair.votes.push({ id: voteIdentity(profileId, row.symbol, closeAt), profileId,
-      symbol: row.symbol, closeAt, pass: pass && !critical });
+      symbol: row.symbol, closeAt, closedCandleCloseTime: row.closedCandleCloseTime,
+      pass: pass && !critical });
     if (critical) {
       pair.votes = pair.votes.slice(-1);
       pair.state = pair.everEligible ? 'SUSPENDED' : 'EXCLUDED';
@@ -157,20 +165,22 @@ function updatePair(previous, row, profileId, closeAt, now) {
 }
 
 function markUnavailable(pair, closeAt, reason, now) {
-  pair.votes = pair.votes.filter((vote) => Date.parse(vote.closeAt) > Date.parse(closeAt) - 3 * M30_MS);
+  if (pair.lastCycleAt && Date.parse(pair.lastCycleAt) >= Date.parse(closeAt)) return;
   pair.state = 'STALE';
   pair.change = 'DADOS_INSUFICIENTES';
   pair.freshness = 'UNAVAILABLE';
   pair.degradationStreak = 0;
   pair.reasons = [reason];
-  pair.lastAttemptAt = closeAt;
+  pair.lastCycleAt = closeAt;
+  pair.lastProcessedObservationId = voteIdentity(pair.profileId, pair.symbol, closeAt);
   pair.confirmations = pair.votes.filter((vote) => vote.pass).length;
   pair.updatedAt = now;
 }
 
 export function createProfileWatch({ store, fixture, clock = Date.now, evaluate = runOfflineSelection,
-  sourceFactory = null } = {}) {
+  sourceFactory = null, collectCycle = null } = {}) {
   if (!store || !fixture || !Array.isArray(fixture.cycles)) throw new Error('OFFLINE_PROFILE_WATCH_CONFIGURATION_REQUIRED');
+  if (sourceFactory && collectCycle) throw new Error('MULTIPLE_SOURCE_PATHS_NOT_ALLOWED');
   if (fixture.schemaVersion !== 1 || fixture.profileId !== M30_PROFILE || fixture.cycles.length > MAX_HISTORY) {
     throw new Error('OFFLINE_FIXTURE_INVALID');
   }
@@ -178,14 +188,18 @@ export function createProfileWatch({ store, fixture, clock = Date.now, evaluate 
   for (const cycle of fixture.cycles) {
     if (!Number.isFinite(Date.parse(cycle.closeAt)) || !Array.isArray(cycle.discover)) throw new Error('OFFLINE_FIXTURE_INVALID');
     const close = Date.parse(cycle.closeAt);
-    if (close <= lastClose || close % M30_MS !== 0) throw new Error('OFFLINE_FIXTURE_CLOSE_INVALID');
+    if (close <= lastClose || close % M30_MS !== 0 || cycle.closeAt !== new Date(close).toISOString()) {
+      throw new Error('OFFLINE_FIXTURE_CLOSE_INVALID');
+    }
     lastClose = close;
     cycle.discover.forEach(assertSymbol);
   }
   const fixtureIdentity = fixture.identity ?? createHash('sha256').update(JSON.stringify(fixture)).digest('hex');
+  const sourceMode = collectCycle ? 'SIMULATED_PUBLIC_REST' : 'FIXED_SYNTHETIC';
 
   function verifyFixture(state) {
     if (state.fixtureIdentity !== null && state.fixtureIdentity !== fixtureIdentity) throw new Error('FIXTURE_IDENTITY_MISMATCH');
+    if (state.cursor > 0 && state.source !== sourceMode) throw new Error('SOURCE_MODE_MISMATCH');
   }
 
   async function getState(now = clock()) {
@@ -207,71 +221,126 @@ export function createProfileWatch({ store, fixture, clock = Date.now, evaluate 
       asOfAt: new Date(now).toISOString(), operationallyActionable: false,
       parameterRevision: profile.lastRound?.parameterRevision ?? null,
       lastRound: profile.lastRound, nextRoundAt: next?.closeAt ?? null,
-      health: publishedHealth, rows, history: profile.history,
+      health: publishedHealth, haltReason: state.haltReason ?? null, rows, history: profile.history,
       newCandidates: profile.lastRound?.newCandidates ?? [], cursor: state.cursor };
   }
 
   async function runCycle(trigger = 'MANUAL', at = clock()) {
     return store.cycle(async (state) => {
       verifyFixture(state);
+      if (state.haltReason) throw new Error('WATCH_PROGRESS_HALTED');
       const plan = fixture.cycles[state.cursor];
       if (!plan) return { changed: false, status: 'NO_NEW_OBSERVATION', state };
       const closeMs = Date.parse(plan.closeAt);
-      if (trigger === 'SCHEDULE' && at < closeMs) return { changed: false, status: 'NOT_DUE', state };
+      if (at < closeMs) return { changed: false, status: 'NOT_DUE', state };
       const profile = state.profiles.M30;
       if (profile.lastRound && closeMs <= Date.parse(profile.lastRound.closeAt)) {
         throw new Error('CLOSE_TIME_NOT_INCREASING');
       }
       const tracked = Object.keys(profile.pairs);
-      const symbols = [...new Set([...plan.discover, ...tracked])].sort();
+      const fixtureSymbols = [...new Set([...plan.discover, ...tracked])].sort();
+      if (fixtureSymbols.length > MAX_PAIRS) throw new Error('TRACKED_PAIR_BUDGET_EXCEEDED');
+      const result = collectCycle
+        ? await collectCycle({ evaluatedAt: closeMs, trackedPairs: structuredClone(profile.pairs),
+          roundIndex: state.cursor, profileId: M30_PROFILE, plan: structuredClone(plan) })
+        : await evaluate({ closeTimes: [closeMs], symbols: fixtureSymbols,
+          spikeSymbol: plan.spikeSymbol, illiquidSymbol: plan.illiquidSymbol,
+          missingCandlesSymbol: plan.missingCandlesSymbol, collectionFailure: plan.collectionFailure,
+          ...(sourceFactory ? { sourceFactory: (cutoff) => sourceFactory({ cutoff, symbols: fixtureSymbols, plan, profileId: M30_PROFILE }),
+            sourceLabel: 'INJECTED_OFFLINE_SOURCE' } : {}) });
+      const discovered = collectCycle ? result.discoveredSymbols ?? [] : plan.discover;
+      if (!Array.isArray(discovered)) throw new Error('DISCOVERY_EVIDENCE_INVALID');
+      discovered.forEach(assertSymbol);
+      // Base discovery is coverage evidence; only detailed observations become new tracked pairs.
+      const selected = collectCycle ? result.allocation?.selected ?? [] : discovered;
+      if (collectCycle && (!Array.isArray(selected) || selected.some((symbol) => !discovered.includes(symbol)))) {
+        throw new Error('DISCOVERY_ALLOCATION_INVALID');
+      }
+      const collectionFailed = !result.history?.[0] || ['COLLECTION_FAILURE', 'CANCELLATION_INCONCLUSIVE']
+        .includes(result.history[0].status);
+      const symbols = [...new Set([...(collectionFailed && collectCycle ? [] : selected), ...tracked])].sort();
       if (symbols.length > MAX_PAIRS) throw new Error('TRACKED_PAIR_BUDGET_EXCEEDED');
-      const result = await evaluate({ closeTimes: [closeMs], symbols,
-        spikeSymbol: plan.spikeSymbol, illiquidSymbol: plan.illiquidSymbol,
-        missingCandlesSymbol: plan.missingCandlesSymbol, collectionFailure: plan.collectionFailure,
-        ...(sourceFactory ? { sourceFactory: (cutoff) => sourceFactory({ cutoff, symbols, plan, profileId: M30_PROFILE }),
-          sourceLabel: 'INJECTED_OFFLINE_SOURCE' } : {}) });
       const observation = result.history[0];
+      if (observation?.rows?.length && observation.candleCutoffAt !== plan.closeAt) {
+        throw new Error('CANDLE_CUTOFF_IDENTITY_MISMATCH');
+      }
       const now = new Date(at).toISOString();
       const before = new Set(tracked);
       const evaluated = new Set();
-      if (observation?.status !== 'COLLECTION_FAILURE') {
+      const failed = !observation || observation.status === 'COLLECTION_FAILURE'
+        || observation.status === 'CANCELLATION_INCONCLUSIVE';
+      if (!failed) {
         for (const row of observation?.rows ?? []) {
+          if (!symbols.includes(row.symbol) || evaluated.has(row.symbol)) throw new Error('EVALUATION_IDENTITY_INVALID');
           evaluated.add(row.symbol);
           profile.pairs[row.symbol] = updatePair(profile.pairs[row.symbol], row, M30_PROFILE, plan.closeAt, now);
         }
+      }
+      const skipped = new Map((result.allocation?.skipped ?? []).map((item) => [item.symbol, item]));
+      if (result.allocation && (skipped.size !== result.allocation.skipped.length
+        || [...skipped.values()].some((item) => !discovered.includes(item.symbol)
+          || result.allocation.selected.includes(item.symbol)
+          || item.reason !== 'BUDGET_NOT_REEVALUATED'))) {
+        throw new Error('BUDGET_EVIDENCE_INVALID');
       }
       for (const symbol of symbols) {
         if (evaluated.has(symbol)) continue;
         if (!profile.pairs[symbol]) profile.pairs[symbol] = { symbol, profileId: M30_PROFILE,
           discoveredAt: plan.closeAt, votes: [], everEligible: false, confirmations: 0, confirmationWindow: 3 };
         markUnavailable(profile.pairs[symbol], plan.closeAt,
-          observation?.status === 'COLLECTION_FAILURE' ? 'collection:failure' : 'data:not-collected', now);
+          failed ? observation?.status === 'CANCELLATION_INCONCLUSIVE'
+            ? 'collection:cancellation-inconclusive' : 'collection:failure'
+            : skipped.has(symbol) ? 'budget:not-reevaluated' : 'data:not-collected', now);
       }
-      const newCandidates = [...new Set(plan.discover.filter((symbol) => !before.has(symbol)
+      const newCandidates = [...new Set(discovered.filter((symbol) => !before.has(symbol)
         && profile.pairs[symbol]?.freshness === 'VALID'
         && profile.pairs[symbol]?.reasons?.includes('volatility:persistent-closed-30m')
         && !profile.pairs[symbol]?.reasons?.some((reason) => reason.startsWith('liquidity:window-filter-failed')
           || reason.startsWith('book:spread-or-depth-filter-failed'))))];
-      profile.health = observation?.status === 'COLLECTION_FAILURE' ? 'COLLECTION_FAILURE'
+      profile.health = failed ? observation?.status === 'CANCELLATION_INCONCLUSIVE'
+        ? 'CANCELLATION_INCONCLUSIVE' : 'COLLECTION_FAILURE'
         : (observation?.status === 'INSUFFICIENT_OR_STALE_DATA' || evaluated.size < symbols.length)
           ? 'PARTIAL_OR_STALE' : 'VALID_DATA';
       const publishedEligible = Object.values(profile.pairs).some((pair) => pair.state === 'ELIGIBLE');
       const insufficient = Object.values(profile.pairs).some((pair) => pair.state === 'STALE');
-      const publishedStatus = observation?.status === 'COLLECTION_FAILURE' ? 'COLLECTION_FAILURE'
+      const publishedStatus = failed ? observation?.status === 'CANCELLATION_INCONCLUSIVE'
+        ? 'CANCELLATION_INCONCLUSIVE' : 'COLLECTION_FAILURE'
         : publishedEligible ? 'SUCCESS_WITH_CANDIDATES'
           : (profile.health === 'PARTIAL_OR_STALE' || insufficient) ? 'INSUFFICIENT_OR_STALE_DATA'
             : 'SUCCESS_NO_ELIGIBLE_CANDIDATES';
+      const excluded = (observation?.rows ?? []).filter((row) => row.reasons?.some((reason) =>
+        reason.startsWith('liquidity:window-filter-failed') || reason.startsWith('book:spread-or-depth-filter-failed')))
+        .map((row) => ({ symbol: row.symbol, reasons: row.reasons.filter((reason) =>
+          reason.startsWith('liquidity:') || reason.startsWith('book:')) }));
+      const baseExcluded = (result.marketSnapshot?.instruments ?? []).filter((item) =>
+        item.detail?.reason === 'BASE_MARKET_FILTER').map((item) => ({ symbol: item.instrument.symbol,
+          reason: 'BASE_MARKET_FILTER' }));
+      const unavailable = symbols.filter((symbol) => profile.pairs[symbol].state === 'STALE'
+        && !skipped.has(symbol)).map((symbol) => ({ symbol, reasons: profile.pairs[symbol].reasons }));
+      const coverage = { evaluated: [...evaluated].sort(), skipped: [...skipped.values()],
+        unavailable, excluded, baseExcluded };
       profile.lastRound = { profileId: M30_PROFILE, closeAt: plan.closeAt, trigger,
         status: publishedStatus, sourceEvaluationStatus: observation?.status ?? 'COLLECTION_FAILURE',
         parameterRevision: result.parameterRevision,
-        snapshotId: observation?.snapshotId ?? null, universeCount: symbols.length,
+        snapshotId: observation?.snapshotId ?? null, marketSnapshotId: result.marketSnapshot?.snapshotId ?? null,
+        acquisitionPolicyRevision: result.allocation?.policyRevision ?? null,
+        universeCount: collectCycle ? new Set([...discovered, ...tracked]).size : symbols.length, coverage,
         evaluatedCount: observation?.coverage?.evaluatedCount ?? 0,
         newCandidates, finishedAt: now };
-      profile.history.push({ ...profile.lastRound,
-        changes: symbols.map((symbol) => ({ symbol, state: profile.pairs[symbol].state,
+      const { coverage: detailedCoverage, ...roundSummary } = profile.lastRound;
+      profile.history.push({ ...roundSummary, coverage: detailedCoverage,
+        changes: [...evaluated].map((symbol) => ({ symbol, state: profile.pairs[symbol].state,
           change: profile.pairs[symbol].change, confirmations: profile.pairs[symbol].confirmations })) });
       profile.history = profile.history.slice(-MAX_HISTORY);
+      // Retain exact per-round reasons while respecting the fixed private state-file budget.
+      while (profile.history.length > 1 && Buffer.byteLength(JSON.stringify(state)) > MAX_STATE_BYTES) {
+        profile.history.shift();
+      }
+      if (observation?.status === 'CANCELLATION_INCONCLUSIVE' || result.cancellation === 'INCONCLUSIVE') {
+        state.haltReason = 'CANCELLATION_INCONCLUSIVE';
+      }
       state.fixtureIdentity = fixtureIdentity;
+      state.source = sourceMode;
       state.cursor += 1;
       return { changed: true, status: profile.lastRound.status, state };
     });
